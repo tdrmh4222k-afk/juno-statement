@@ -1396,8 +1396,8 @@
       out.width = Math.max(1, Math.round(box.w * scale));
       out.height = Math.max(1, Math.round(box.h * scale));
       var c = out.getContext('2d');
-      c.fillStyle = '#ffffff';
-      c.fillRect(0, 0, out.width, out.height);
+      /* transparent background: only the ink is kept, so the signature sits on the
+         statement's paper without a white box around it */
       c.setTransform(scale, 0, 0, scale, -box.x * scale, -box.y * scale);
       for (var i = 0; i < this.strokes.length; i++) this.drawStroke(c, this.strokes[i], 1);
       return out.toDataURL('image/png');
