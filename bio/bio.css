@@ -199,7 +199,8 @@ svg { display: block; }
 }
 
 @media (min-width: 700px) {
-  .portrait { width: 156px; height: 156px; margin-bottom: 26px; }
+  .portrait { width: 168px; height: 168px; margin-bottom: 26px; }
+  h1 { font-size: 34px; }
 }
 
 h1 {
