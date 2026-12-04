@@ -200,7 +200,6 @@ svg { display: block; }
 
 @media (min-width: 700px) {
   .portrait { width: 168px; height: 168px; margin-bottom: 26px; }
-  h1 { font-size: 34px; }
 }
 
 h1 {
@@ -210,6 +209,10 @@ h1 {
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--ink);
+}
+
+@media (min-width: 700px) {
+  h1 { font-size: 34px; }
 }
 
 .role {
