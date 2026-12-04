@@ -4,36 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#faf7f2">
+<meta name="description" content="JUNO HAIR 명동예술극장점 · 박사무엘 스타일리스트 메뉴 & 가격표 — Hair Clinic, Scalp Care, Head Spa">
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta name="apple-mobile-web-app-title" content="JUNO 메뉴">
-<title>JUNO HAIR 메뉴 &amp; 가격표</title>
+<title>JUNO HAIR · 메뉴 &amp; 가격표</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Nanum+Myeongjo:wght@400;700&amp;family=Italianno&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
+<div class="frame" aria-hidden="true"></div>
+
 <header class="top">
   <div class="top-in">
-    <div class="lockup">
+    <a class="lockup" href="#top">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
-        <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
-        <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
       </svg>
       <span class="brand">JUNO HAIR</span>
       <span class="x">×</span>
       <span class="name">박사무엘</span>
-    </div>
-    <div class="sub">
-      <span>STYLIST SAMUEL PARK</span>
-      <span class="dot">·</span>
-      <span data-i18n="meta.place">명동예술극장점</span>
-    </div>
+    </a>
 
     <div class="langs" role="group" aria-label="Language / 언어">
       <button type="button" class="lang" data-lang="ko">한국어</button>
@@ -42,52 +40,105 @@
       <button type="button" class="lang" data-lang="ja">日本語</button>
     </div>
   </div>
+
+  <nav class="tabs" aria-label="Menu sections">
+    <a class="tab" href="#price" data-tab="price"></a>
+    <a class="tab" href="#clinic" data-tab="clinic"></a>
+    <a class="tab" href="#scalp" data-tab="scalp"></a>
+    <a class="tab" href="#headspa" data-tab="headspa"></a>
+  </nav>
 </header>
 
-<main class="wrap">
+<main id="top">
 
   <section class="hero">
-    <p class="kicker" id="m-kicker">JUNO HAIR · OUR MENU</p>
+    <span class="wm" aria-hidden="true">juno hair</span>
+    <p class="kicker" id="m-kicker">JUNO HAIR · MYEONGDONG</p>
     <h1 class="display" id="m-title">메뉴 &amp; 가격표</h1>
     <p class="hero-sub" id="m-sub"></p>
     <div class="orn" aria-hidden="true"><i></i><span></span><i></i></div>
+    <p class="hero-index" id="m-index"></p>
   </section>
 
-  <section class="panel price-panel" aria-labelledby="m-price-head">
+  <section class="sec" id="price" aria-labelledby="m-price-head">
     <h2 class="sr-only" id="m-price-head">Price</h2>
-    <ul class="price-list" id="m-prices"></ul>
-    <p class="fine" id="m-note"></p>
-    <p class="member-line" id="m-member"></p>
+    <div class="plate">
+      <div class="plate-in">
+        <div class="plate-head" aria-hidden="true"><i></i><span>PRICE</span><i></i></div>
+        <ul class="price-list" id="m-prices"></ul>
+        <p class="fine" id="m-note"></p>
+        <div class="member-wrap">
+          <p class="member-line" id="m-member"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="block" aria-labelledby="m-clinic-title">
+  <section class="sec" id="clinic" aria-labelledby="m-clinic-title">
     <div class="sec-head">
       <span class="sec-meta" id="m-clinic-kicker">HAIR CLINIC</span>
-      <h2 id="m-clinic-title"></h2>
+      <h2 class="h2" id="m-clinic-title">헤어 클리닉 메뉴</h2>
+      <div class="orn orn--left" aria-hidden="true"><span></span><i></i></div>
     </div>
     <div class="clinic-grid" id="m-clinic"></div>
   </section>
 
-  <section class="block" aria-labelledby="m-care-title">
+  <section class="sec" id="scalp" aria-labelledby="m-scalp-title">
     <div class="sec-head">
-      <span class="sec-meta">CARE PROCESS</span>
-      <h2 id="m-care-title"></h2>
+      <span class="sec-meta">THE RITUAL · 01</span>
+      <h2 class="h2" id="m-scalp-title">두피 케어</h2>
+      <div class="orn orn--left" aria-hidden="true"><span></span><i></i></div>
     </div>
-    <div class="care-cols">
-      <article class="care-card">
-        <header class="care-head">
-          <h3 id="m-scalp-title"></h3>
-          <span class="steps-n" id="m-scalp-count"></span>
-        </header>
+
+    <div class="ritual">
+      <div class="ritual-media">
+        <figure class="media media--portrait">
+          <img src="assets/scalp.jpg" width="631" height="698" loading="lazy" decoding="async"
+               alt="Scalp care ritual at JUNO HAIR Myeongdong">
+        </figure>
+        <p class="lineup-label">SIGNATURE LINE · HAYASHI</p>
+        <div class="lineup">
+          <figure><img src="assets/products/hayashi-shampoo.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/hayashi-conditioner.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/hayashi-plus.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/hayashi-ample.png" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+
+      <div class="ritual-body">
+        <p class="ritual-meta"><span class="steps-n" id="m-scalp-count"></span></p>
         <ol class="steps" id="m-scalp"></ol>
-      </article>
-      <article class="care-card">
-        <header class="care-head">
-          <h3 id="m-headspa-title"></h3>
-          <span class="steps-n" id="m-headspa-count"></span>
-        </header>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="headspa" aria-labelledby="m-headspa-title">
+    <div class="sec-head">
+      <span class="sec-meta">THE RITUAL · 02</span>
+      <h2 class="h2" id="m-headspa-title">헤드 스파</h2>
+      <div class="orn orn--left" aria-hidden="true"><span></span><i></i></div>
+    </div>
+
+    <div class="ritual ritual--flip">
+      <div class="ritual-media">
+        <figure class="media media--portrait media--tall">
+          <img src="assets/headspa.jpg" width="407" height="661" loading="lazy" decoding="async"
+               alt="Head spa ritual at JUNO HAIR Myeongdong">
+        </figure>
+        <p class="lineup-label">SIGNATURE LINE · STEM CELL AROMA</p>
+        <div class="lineup lineup--5">
+          <figure><img src="assets/products/spa-shampoo.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/spa-scrub.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/spa-serum.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/spa-tonic.png" alt="" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/products/spa-oil.png" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+
+      <div class="ritual-body">
+        <p class="ritual-meta"><span class="steps-n" id="m-headspa-count"></span></p>
         <ol class="steps" id="m-headspa"></ol>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -95,6 +146,7 @@
     <div class="orn" aria-hidden="true"><i></i><span></span><i></i></div>
     <p class="foot-brand">JUNO HAIR <span class="x">×</span> <span class="name">박사무엘</span></p>
     <p class="foot-line">MYEONGDONG THEATER · SEOUL</p>
+    <p class="foot-note">STYLIST SAMUEL PARK · MENU</p>
   </footer>
 
 </main>

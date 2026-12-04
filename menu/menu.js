@@ -1,11 +1,33 @@
 /* JUNO HAIR Myeongdong — customer-facing menu page.
-   Read-only: price list, hair clinic, scalp care and head spa steps.
-   All text comes from ../data.js (window.JUNO_I18N), four languages. */
+   Read-only: price list, hair clinic, scalp care and head spa rituals.
+   All copy comes from ../data.js (window.JUNO_I18N), four languages. */
 (function (global) {
   'use strict';
 
   var D = global.JUNO_I18N || {};
   var LANGS = ['ko', 'en', 'zh', 'ja'];
+
+  /* Section tabs + hero index, per language (short navigational labels). */
+  var NAV = {
+    ko: ['가격', '헤어 클리닉', '두피 케어', '헤드 스파'],
+    en: ['Price', 'Hair Clinic', 'Scalp Care', 'Head Spa'],
+    zh: ['价格', '头发护理', '头皮护理', '头部水疗'],
+    ja: ['料金', 'ヘアクリニック', '頭皮ケア', 'ヘッドスパ']
+  };
+
+  /* Hair clinic visuals, in the order of the clinic entries in data.js.
+     products: in-salon products cropped from the salon's own product photos. */
+  var CLINIC_IMG = [
+    { src: 'assets/clinic-bunyadi.jpg', w: 622, h: 467, kicker: 'BASIC CARE', products: [] },
+    {
+      src: 'assets/clinic-shiseido.jpg', w: 1322, h: 991, kicker: 'DEEP REPAIR',
+      products: ['shiseido-offclear', 'shiseido-uptex', 'shiseido-infill']
+    },
+    {
+      src: 'assets/clinic-rebuild.jpg', w: 1002, h: 752, kicker: 'PROTEIN CLINIC',
+      products: ['rebuild-es', 'rebuild-k', 'rebuild-a', 'rebuild-d', 'rebuild-p']
+    }
+  ];
 
   var lang = 'ko';
   try {
@@ -13,8 +35,8 @@
     if (saved && D[saved]) lang = saved;
   } catch (e) {}
 
-  function $(sel) { return document.querySelector(sel); }
-  function clear(el) { if (el) el.textContent = ''; }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   function text(sel, value) {
     var el = $(sel);
@@ -28,25 +50,24 @@
     return { name: s.slice(0, m.index), desc: s.slice(m.index + m[0].length) };
   }
 
+  function el(tag, className, textContent) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (textContent != null) node.textContent = textContent;
+    return node;
+  }
+
   function renderPrices(M) {
     var ul = $('#m-prices');
     if (!ul) return;
     ul.textContent = '';
     (M.items || []).forEach(function (it) {
-      var li = document.createElement('li');
-      li.className = 'price-row';
+      var li = el('li', 'price-row');
 
-      var name = document.createElement('span');
-      name.className = 'price-name';
-      name.textContent = it.n;
-
-      var dots = document.createElement('span');
-      dots.className = 'dotline';
+      var name = el('span', 'price-name', it.n);
+      var dots = el('span', 'dotline');
       dots.setAttribute('aria-hidden', 'true');
-
-      var amount = document.createElement('span');
-      amount.className = 'price-amount';
-      amount.textContent = it.p;
+      var amount = el('span', 'price-amount', it.p);
 
       li.appendChild(name);
       li.appendChild(dots);
@@ -60,27 +81,44 @@
     if (!host) return;
     host.textContent = '';
     (M.clinic || []).forEach(function (item, i) {
-      var card = document.createElement('article');
-      card.className = 'clinic-card';
+      var meta = CLINIC_IMG[i] || {};
+      var card = el('article', 'clinic');
 
-      var num = document.createElement('div');
-      num.className = 'num';
-      num.textContent = '0' + (i + 1);
+      var fig = el('figure', 'media');
+      var img = document.createElement('img');
+      img.src = meta.src || '';
+      img.alt = item.n + ' — ' + (item.t || '');
+      if (meta.w) { img.width = meta.w; img.height = meta.h; }
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      fig.appendChild(img);
+      fig.appendChild(el('span', 'num', ('0' + (i + 1)).slice(-2)));
 
-      var h3 = document.createElement('h3');
-      h3.textContent = item.n;
+      var body = el('div', 'clinic-body');
+      body.appendChild(el('span', 'clinic-kicker', meta.kicker || ''));
+      body.appendChild(el('h3', '', item.n));
+      body.appendChild(el('span', 'clinic-sub', item.t || ''));
+      body.appendChild(el('p', 'clinic-desc', item.d || ''));
 
-      var sub = document.createElement('div');
-      sub.className = 'csub';
-      sub.textContent = item.t;
+      var products = meta.products || [];
+      if (products.length) {
+        body.appendChild(el('p', 'lineup-label', 'IN-SALON LINE'));
+        var strip = el('div', 'clinic-lineup');
+        products.forEach(function (name) {
+          var tile = el('figure');
+          var pImg = document.createElement('img');
+          pImg.src = 'assets/products/' + name + '.png';
+          pImg.alt = '';
+          pImg.loading = 'lazy';
+          pImg.decoding = 'async';
+          tile.appendChild(pImg);
+          strip.appendChild(tile);
+        });
+        body.appendChild(strip);
+      }
 
-      var p = document.createElement('p');
-      p.textContent = item.d;
-
-      card.appendChild(num);
-      card.appendChild(h3);
-      card.appendChild(sub);
-      card.appendChild(p);
+      card.appendChild(fig);
+      card.appendChild(body);
       host.appendChild(card);
     });
   }
@@ -92,27 +130,13 @@
     (steps || []).forEach(function (step, i) {
       var parts = splitStep(step);
 
-      var li = document.createElement('li');
-      if (!parts.desc) li.className = 'solo';
+      var li = el('li', parts.desc ? '' : 'solo');
+      li.appendChild(el('span', 'n', ('0' + (i + 1)).slice(-2)));
 
-      var n = document.createElement('span');
-      n.className = 'n';
-      n.textContent = String(i + 1).padStart(2, '0');
+      var body = el('span');
+      body.appendChild(el('span', 's-name', parts.name));
+      if (parts.desc) body.appendChild(el('span', 's-desc', parts.desc));
 
-      var body = document.createElement('span');
-      var name = document.createElement('span');
-      name.className = 's-name';
-      name.textContent = parts.name;
-      body.appendChild(name);
-
-      if (parts.desc) {
-        var desc = document.createElement('span');
-        desc.className = 's-desc';
-        desc.textContent = parts.desc;
-        body.appendChild(desc);
-      }
-
-      li.appendChild(n);
       li.appendChild(body);
       ol.appendChild(li);
     });
@@ -124,13 +148,30 @@
     }
   }
 
-  function renderLangs() {
-    var buttons = document.querySelectorAll('.lang');
-    for (var i = 0; i < buttons.length; i++) {
-      var on = buttons[i].getAttribute('data-lang') === lang;
-      buttons[i].classList.toggle('active', on);
-      buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  function renderNav() {
+    var labels = NAV[lang] || NAV.ko;
+    var keys = ['price', 'clinic', 'scalp', 'headspa'];
+    keys.forEach(function (key, i) {
+      var tab = $('.tab[data-tab="' + key + '"]');
+      if (tab) tab.textContent = labels[i];
+    });
+
+    var index = $('#m-index');
+    if (index) {
+      index.textContent = '';
+      labels.forEach(function (label, i) {
+        if (i) index.appendChild(el('em', '', '·'));
+        index.appendChild(document.createTextNode(label));
+      });
     }
+  }
+
+  function renderLangs() {
+    $$('.lang').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   function render() {
@@ -141,20 +182,21 @@
     document.documentElement.setAttribute('lang', lang);
     document.title = 'JUNO HAIR · ' + (M.title || 'Menu');
 
-    var place = document.querySelectorAll('[data-i18n="meta.place"]');
-    for (var i = 0; i < place.length; i++) if (meta.place) place[i].textContent = meta.place;
+    $$('[data-i18n="meta.place"]').forEach(function (node) {
+      if (meta.place) node.textContent = meta.place;
+    });
 
-    text('#m-kicker', M.kicker || 'JUNO HAIR · OUR MENU');
+    text('#m-kicker', M.kicker || 'JUNO HAIR · MYEONGDONG');
     text('#m-title', M.title || '');
     text('#m-sub', M.sub || '');
     text('#m-note', M.priceNote || '');
     text('#m-member', M.memberLine || '');
     text('#m-clinic-kicker', M.clinicKicker || 'HAIR CLINIC');
     text('#m-clinic-title', M.clinicTitle || '');
-    text('#m-care-title', [M.scalpTitle, M.headSpaTitle].filter(Boolean).join(' · '));
     text('#m-scalp-title', M.scalpTitle || '');
     text('#m-headspa-title', M.headSpaTitle || '');
 
+    renderNav();
     renderPrices(M);
     renderClinic(M);
     renderSteps('#m-scalp', M.scalp, '#m-scalp-count', M);
@@ -167,19 +209,45 @@
     lang = code;
     try { if (global.localStorage) global.localStorage.setItem('juno.lang', code); } catch (e) {}
     render();
-    if (global.scrollTo) global.scrollTo({ top: 0, behavior: 'smooth' });
-    else if (global.scrollTo) global.scrollTo(0, 0);
+    updateActiveTab();
+  }
+
+  /* ---------------- active section tab ---------------- */
+
+  var sectionIds = ['price', 'clinic', 'scalp', 'headspa'];
+
+  function updateActiveTab() {
+    var current = sectionIds[0];
+    var mark = 130;
+    sectionIds.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (!node) return;
+      if (node.getBoundingClientRect().top - mark <= 0) current = id;
+    });
+    $$('.tab').forEach(function (tab) {
+      tab.classList.toggle('active', tab.getAttribute('data-tab') === current);
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    global.requestAnimationFrame(function () {
+      updateActiveTab();
+      ticking = false;
+    });
   }
 
   function init() {
-    var buttons = document.querySelectorAll('.lang');
-    for (var i = 0; i < buttons.length; i++) {
-      (function (btn) {
-        btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
-      })(buttons[i]);
-    }
+    $$('.lang').forEach(function (btn) {
+      btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+    });
+
     render();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
+    updateActiveTab();
+    global.addEventListener('scroll', onScroll, { passive: true });
+    global.addEventListener('resize', updateActiveTab);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
