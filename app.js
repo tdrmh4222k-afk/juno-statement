@@ -1,0 +1,2095 @@
+/* JUNO HAIR Myeongdong — menu, detailed order statement, Apple Pencil signature.
+   Pure helpers are exposed on window.Juno so they can be checked outside the page. */
+(function (global) {
+  'use strict';
+
+  var I18N = global.JUNO_I18N || {};
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+
+  var SANS = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", sans-serif';
+  var SERIF = '"Bodoni Moda", Georgia, "Times New Roman", serif';
+
+  var MEMBERSHIP = [
+    { key: 'none', rate: 0 },
+    { key: 'blue', rate: 0.10 },
+    { key: 'red', rate: 0.15 },
+    { key: 'black', rate: 0.20 }
+  ];
+
+  var PREMIUM = [
+    { key: 'none', rate: 0, amount: 0 },
+    { key: 'p2m', rate: 0.15, amount: 2000000 },
+    { key: 'p1m', rate: 0.15, amount: 1000000 },
+    { key: 'p500', rate: 0.10, amount: 500000 }
+  ];
+
+  var PACKAGE = [
+    { key: 'none', rate: 0 },
+    { key: 's20', rate: 0.20 },
+    { key: 's10', rate: 0.15 },
+    { key: 's5', rate: 0.10 }
+  ];
+
+  /* ---------------- pure helpers ---------------- */
+
+  function nf(n) {
+    var v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function parseMoney(value) {
+    var s = String(value == null ? '' : value).replace(/[^\d]/g, '');
+    if (!s) return 0;
+    if (s.length > 12) s = s.slice(0, 12);
+    return parseInt(s, 10) || 0;
+  }
+
+  function findOption(list, key) {
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return list[0];
+  }
+
+  function membershipRate(key) {
+    return findOption(MEMBERSHIP, key).rate;
+  }
+
+  function computeRow(row, memRate, list, keyField) {
+    var base = Math.max(0, Math.round(Number(row && row.base) || 0));
+    var memDisc = Math.round(base * (memRate || 0));
+    var opt = findOption(list, row && row[keyField]);
+    var benDisc = Math.round(base * (opt ? opt.rate : 0));
+    var after = (row && row.manual)
+      ? Math.max(0, Math.round(Number(row.after) || 0))
+      : Math.max(0, base - memDisc - benDisc);
+    return { base: base, memDisc: memDisc, benDisc: benDisc, after: after, benefit: opt ? opt.key : 'none' };
+  }
+
+  function computeTotals(rows1, rows2, membershipKey) {
+    var rate = membershipRate(membershipKey);
+    var t1 = 0, t2 = 0, i;
+    for (i = 0; i < (rows1 || []).length; i++) t1 += computeRow(rows1[i], rate, PREMIUM, 'premKey').after;
+    for (i = 0; i < (rows2 || []).length; i++) t2 += computeRow(rows2[i], rate, PACKAGE, 'pkgKey').after;
+    return { table1: t1, table2: t2, treatment: t1 + t2 };
+  }
+
+  /* A saved statement carries its own amounts; only fill gaps by calculating. */
+  function normalizeRow(row, kind, memRate) {
+    if (!row) return null;
+    var list = kind === 'premium' ? PREMIUM : PACKAGE;
+    var keyField = kind === 'premium' ? 'premKey' : 'pkgKey';
+    var base = Math.max(0, Math.round(Number(row.base) || 0));
+    var opt = findOption(list, row[keyField]);
+    var memDisc = row.memDisc != null ? Math.max(0, Math.round(Number(row.memDisc) || 0)) : Math.round(base * (memRate || 0));
+    var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * opt.rate);
+    var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc);
+    return {
+      svc: String(row.svc || ''), base: base, memDisc: memDisc, benDisc: benDisc, after: after,
+      premKey: row.premKey || 'none', pkgKey: row.pkgKey || 'none'
+    };
+  }
+
+  function sumRows(rows) {
+    var total = 0;
+    for (var i = 0; i < (rows || []).length; i++) total += Math.max(0, Math.round(Number(rows[i] && rows[i].after) || 0));
+    return total;
+  }
+
+  function t(path, lang) {
+    var code = lang || 'ko';
+    var node = I18N[code] || I18N.ko || {};
+    var parts = String(path).split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (node == null) break;
+      node = node[parts[i]];
+    }
+    if (node == null && I18N.ko) {
+      node = I18N.ko;
+      for (var j = 0; j < parts.length; j++) {
+        if (node == null) break;
+        node = node[parts[j]];
+      }
+    }
+    return node;
+  }
+
+  function dateParts(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3] };
+  }
+
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function formatDate(iso, lang) {
+    var p = dateParts(iso);
+    if (!p) return '';
+    if (lang === 'en') return MON[p.m - 1] + ' ' + p.d + ', ' + p.y;
+    if (lang === 'ko') return p.y + '년 ' + p.m + '월 ' + p.d + '일';
+    return p.y + '年' + p.m + '月' + p.d + '日';
+  }
+
+  function isoToday() {
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + mm + '-' + dd;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function fill(str, vars) {
+    return String(str == null ? '' : str).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars && vars[k] != null ? vars[k] : m;
+    });
+  }
+
+  /* ---------------- statement → PNG ---------------- */
+
+  function setFont(c, size, weight, family, italic) {
+    c.font = (italic ? 'italic ' : '') + (weight || 400) + ' ' + size + 'px ' + family;
+  }
+
+  function wrapText(c, text, maxW, size, weight, family) {
+    setFont(c, size, weight || 400, family || SANS);
+    var lines = [];
+    String(text == null ? '' : text).split(/\n/).forEach(function (paragraph) {
+      var words = paragraph.split(/\s+/).filter(function (w) { return w.length; });
+      if (!words.length) { lines.push(''); return; }
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var word = words[i];
+        var candidate = line ? line + ' ' + word : word;
+        if (c.measureText(candidate).width <= maxW) { line = candidate; continue; }
+
+        if (c.measureText(word).width > maxW) {
+          /* a token wider than the box (CJK sentence, long word): break it by character,
+             continuing from whatever is already on this line */
+          var chars = Array.from(word);
+          var cursor = line ? line + ' ' : '';
+          for (var j = 0; j < chars.length; j++) {
+            if (cursor && c.measureText(cursor + chars[j]).width > maxW) {
+              lines.push(cursor.replace(/\s+$/, ''));
+              cursor = '';
+            }
+            cursor += chars[j];
+          }
+          line = cursor;
+          continue;
+        }
+
+        lines.push(line);
+        line = word;
+      }
+      if (line) lines.push(line);
+    });
+    return lines;
+  }
+
+  function fitText(c, text, maxW, size, weight, family) {
+    setFont(c, size, weight || 400, family || SANS);
+    var str = String(text == null ? '' : text);
+    if (c.measureText(str).width <= maxW) return str;
+    var out = str;
+    while (out.length > 1 && c.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+    return out + '…';
+  }
+
+  function drawStatement(rec, opts) {
+    opts = opts || {};
+    var lang = I18N[rec.lang] ? rec.lang : 'ko';
+    var L = I18N[lang] || {};
+    var F = L.form || {};
+    var scale = opts.scale || 2;
+    var make = opts.makeCanvas || function () { return document.createElement('canvas'); };
+    var sigImg = opts.signatureImage || null;
+
+    var INK = '#1d1d1b', INK2 = '#3d3a34', MUTED = '#8b8578', GOLD = '#a9854f',
+      GOLD_SOFT = '#d9c49b', LINE = '#ded3bd', LINE_SOFT = '#e9e0cd',
+      BAND = '#f7f2e6', PAPER = '#fffdf8';
+
+    var W = 1240, MARGIN = 64, CW = W - MARGIN * 2;
+
+    /* measurement */
+    var probe = make();
+    probe.width = 8; probe.height = 8;
+    var pc = probe.getContext('2d');
+
+    var memRate = membershipRate(rec.membership);
+    var rows1 = (rec.rows1 || []).slice(0, 8).map(function (r) { return normalizeRow(r, 'premium', memRate); });
+    var rows2 = (rec.rows2 || []).slice(0, 8).map(function (r) { return normalizeRow(r, 'package', memRate); });
+    while (rows1.length < 3) rows1.push(null);
+    while (rows2.length < 2) rows2.push(null);
+
+    var noteW = 404;
+    var note1 = wrapText(pc, F.note1 || '', noteW, 10, 400, SANS);
+    var note2 = wrapText(pc, F.note2 || '', noteW, 10, 400, SANS);
+    var memoText = String(rec.memo || '').trim();
+    var memoLines = memoText ? wrapText(pc, memoText, noteW, 10.5, 400, SANS).slice(0, 5) : [];
+
+    var THEAD = 56, ROW = 46, TFOOT = 44, GAP = 26;
+
+    var yBrand = MARGIN;
+    var yRule = yBrand + 86;
+    var yInfo = yRule + 32;
+    var yTable1 = yInfo + 110;
+    var yTable2 = yTable1 + THEAD + rows1.length * ROW + TFOOT + GAP;
+    var yTotal = yTable2 + THEAD + rows2.length * ROW + TFOOT + 26;
+    var yPay = yTotal + 58 + 26;
+
+    var payH = 34 + 3 * 40 + 44;
+    var notesH = 8 + note1.length * 15 + 10 + note2.length * 15 + 22 + 16 + Math.max(3, memoLines.length) * 16 + 16;
+    var blockH = Math.max(payH, notesH);
+
+    var yAgree = yPay + blockH + 36;
+    var ySign = yAgree + 80;
+    var yLegal = ySign + 122;
+    var yFooter = yLegal + 40;
+    var height = yFooter + 64;
+
+    var cvs = make();
+    cvs.width = Math.round(W * scale);
+    cvs.height = Math.round(height * scale);
+    var c = cvs.getContext('2d');
+    c.scale(scale, scale);
+    c.fillStyle = PAPER;
+    c.fillRect(0, 0, W, height);
+
+    /* ---- text helpers ---- */
+    function txt(str, x, y, o) {
+      o = o || {};
+      setFont(c, o.size || 12, o.weight || 400, o.family || SANS, o.italic);
+      c.fillStyle = o.color || INK;
+      c.textBaseline = 'alphabetic';
+      c.textAlign = 'left';
+      var tracking = o.tracking || 0;
+      if (!tracking) {
+        c.textAlign = o.align || 'left';
+        c.fillText(String(str), x, y);
+        return;
+      }
+      var chars = Array.from(String(str));
+      var total = 0, i;
+      for (i = 0; i < chars.length; i++) total += c.measureText(chars[i]).width + (i < chars.length - 1 ? tracking : 0);
+      var cx = o.align === 'right' ? x - total : o.align === 'center' ? x - total / 2 : x;
+      for (i = 0; i < chars.length; i++) {
+        c.fillText(chars[i], cx, y);
+        cx += c.measureText(chars[i]).width + tracking;
+      }
+    }
+
+    function hline(x1, x2, y, color, width) {
+      c.beginPath();
+      c.moveTo(x1, y);
+      c.lineTo(x2, y);
+      c.strokeStyle = color || LINE;
+      c.lineWidth = width || 1;
+      c.stroke();
+    }
+
+    function goldRule(y) {
+      var g = c.createLinearGradient(MARGIN, 0, W - MARGIN, 0);
+      g.addColorStop(0, GOLD);
+      g.addColorStop(0.55, GOLD);
+      g.addColorStop(1, 'rgba(169,133,79,0.12)');
+      c.beginPath();
+      c.moveTo(MARGIN, y);
+      c.lineTo(W - MARGIN, y);
+      c.strokeStyle = g;
+      c.lineWidth = 1.4;
+      c.stroke();
+    }
+
+    function scissors(x, y, s) {
+      c.save();
+      c.strokeStyle = GOLD;
+      c.lineWidth = 1.25;
+      c.beginPath(); c.arc(x + s * 0.2, y + s * 0.78, s * 0.19, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(x + s * 0.2, y + s * 0.22, s * 0.19, 0, Math.PI * 2); c.stroke();
+      c.beginPath();
+      c.moveTo(x + s * 0.33, y + s * 0.71); c.lineTo(x + s * 0.94, y + s * 0.07);
+      c.moveTo(x + s * 0.33, y + s * 0.29); c.lineTo(x + s * 0.94, y + s * 0.93);
+      c.stroke();
+      c.restore();
+    }
+
+    /* ---- brand lockup ---- */
+    scissors(MARGIN, yBrand + 4, 22);
+
+    var brandX = MARGIN + 30;
+    var brandSize = 42;
+    setFont(c, brandSize, 600, SERIF);
+    txt('JUNO HAIR', brandX, yBrand + 40, { size: brandSize, weight: 600, family: SERIF, tracking: 2.4 });
+    var brandW = 0;
+    Array.from('JUNO HAIR').forEach(function (ch, i, arr) {
+      brandW += c.measureText(ch).width + (i < arr.length - 1 ? 2.4 : 0);
+    });
+
+    var xMark = brandX + brandW + 22;
+    txt('×', xMark, yBrand + 34, { size: 22, family: SERIF, color: GOLD });
+
+    setFont(c, 23, 700, SANS);
+    var timesW = 22;
+    txt(L.meta ? L.meta.stylistKo || '박사무엘' : '박사무엘', xMark + timesW + 14, yBrand + 38, { size: 23, weight: 700, family: SANS, color: INK });
+
+    txt('STYLIST ' + ((L.meta && L.meta.stylistEn) || 'SAMUEL PARK') + '  ·  ' + ((L.meta && L.meta.place) || '명동예술극장점'),
+      brandX, yBrand + 68, { size: 9.5, weight: 600, color: GOLD, tracking: 2.2 });
+
+    /* document title, right */
+    txt(F.title || '', W - MARGIN, yBrand + 32, { size: 25, weight: 700, align: 'right' });
+    txt(formatDate(rec.date, lang), W - MARGIN, yBrand + 58, { size: 11.5, color: MUTED, align: 'right' });
+
+    goldRule(yRule);
+
+    /* ---- client / stylist / membership / date ---- */
+    function infoCell(x, y, label, value, w) {
+      txt(label, x, y, { size: 9, weight: 600, color: MUTED, tracking: 1.4 });
+      txt(fitText(c, value, w, 14.5, 600, SANS), x, y + 26, { size: 14.5, weight: 600 });
+      hline(x, x + w, y + 34, LINE);
+    }
+
+    var infoW = (CW - 40) / 2;
+    infoCell(MARGIN, yInfo, F.customer || '', rec.customer || '', infoW);
+    infoCell(MARGIN + infoW + 40, yInfo, F.designer || '', rec.designer || '', infoW);
+
+    var memLabel = F.none || 'None';
+    if (rec.membership === 'blue') memLabel = 'Blue 10%';
+    if (rec.membership === 'red') memLabel = 'Red 15%';
+    if (rec.membership === 'black') memLabel = 'Black 20%';
+    var memText = memLabel;
+
+    infoCell(MARGIN, yInfo + 56, F.membership || '', memText, infoW);
+    infoCell(MARGIN + infoW + 40, yInfo + 56, F.date || '', formatDate(rec.date, lang), infoW);
+
+    /* ---- tables ---- */
+    var COLS1 = [
+      { w: 372, align: 'left' },
+      { w: 148, align: 'right' },
+      { w: 168, align: 'right' },
+      { w: 258, align: 'right' },
+      { w: 166, align: 'right' }
+    ];
+    var COLS2 = [
+      { w: 372, align: 'left' },
+      { w: 148, align: 'right' },
+      { w: 168, align: 'right' },
+      { w: 258, align: 'right' },
+      { w: 166, align: 'right' }
+    ];
+
+    function colX(cols, index) {
+      var x = MARGIN;
+      for (var i = 0; i < index; i++) x += cols[i].w;
+      return x;
+    }
+
+    function drawTable(yTop, cols, headers, rows, totalLabel, totalValue, kind) {
+      var x = MARGIN;
+      var wsum = 0;
+      cols.forEach(function (col) { wsum += col.w; });
+
+      c.fillStyle = BAND;
+      c.fillRect(x, yTop, wsum, THEAD);
+
+      for (var i = 0; i < cols.length; i++) {
+        var hx = colX(cols, i);
+        var col = cols[i];
+        var pad = 10;
+        var tx = col.align === 'right' ? hx + col.w - pad : hx + pad;
+        var lines = String(headers[i] || '').split('\n');
+        var lineH = 12;
+        var baseY = yTop + THEAD / 2 - ((lines.length - 1) * lineH) / 2 + 3.5;
+        for (var li = 0; li < lines.length; li++) {
+          txt(lines[li], tx, baseY + li * lineH, { size: 9.5, weight: 600, color: MUTED, align: col.align === 'right' ? 'right' : 'left' });
+        }
+      }
+
+      hline(MARGIN, MARGIN + wsum, yTop, LINE);
+      hline(MARGIN, MARGIN + wsum, yTop + THEAD, '#cbbfa5', 1.2);
+
+      for (var r = 0; r < rows.length; r++) {
+        var ry = yTop + THEAD + r * ROW;
+        var row = rows[r];
+        var mid = ry + ROW / 2;
+        if (r % 2 === 1) {
+          c.fillStyle = 'rgba(247, 242, 230, 0.42)';
+          c.fillRect(MARGIN, ryRounded(ry), wsum, ROW);
+        }
+        if (row && (row.svc || row.base || row.after)) {
+          /* service */
+          var svc = fitText(c, row.svc || '', cols[0].w - 20, 12.5, 500, SANS);
+          txt(svc, MARGIN + 10, mid + 4.5, { size: 12.5, weight: 500 });
+
+          var base = Math.max(0, Math.round(Number(row.base) || 0));
+
+          /* base amount */
+          var bx = colX(cols, 1) + cols[1].w - 10;
+          txt(base ? nf(base) : '', bx, mid + 4.5, { size: 12.5, align: 'right', color: base ? INK : MUTED });
+
+          /* membership discount */
+          var mx = colX(cols, 2) + cols[2].w - 10;
+          var memDisc = Math.max(0, Math.round(Number(row.memDisc) || 0));
+          txt(memDisc ? '-' + nf(memDisc) : '–', mx, mid + 4.5, { size: 12, align: 'right', color: memDisc ? INK2 : MUTED });
+
+          /* benefit (premium / package) */
+          var bxp = colX(cols, 3) + cols[3].w - 10;
+          var keyField = kind === 'premium' ? 'premKey' : 'pkgKey';
+          var optList = kind === 'premium' ? PREMIUM : PACKAGE;
+          var opt = findOption(optList, row[keyField]);
+          var ben = Math.max(0, Math.round(Number(row.benDisc) || 0));
+          if (opt && opt.key !== 'none') {
+            var labels = (kind === 'premium' ? F.premiumOptions : F.packageOptions) || [];
+            var idx = optList.indexOf(opt);
+            txt(fitText(c, labels[idx] || '', cols[3].w - 20, 8.5, 500, SANS), bxp, mid - 3, { size: 8.5, weight: 500, color: GOLD, align: 'right' });
+            txt('-' + nf(ben), bxp, mid + 12, { size: 12, align: 'right', color: INK2 });
+          } else {
+            txt('–', bxp, mid + 4.5, { size: 12, align: 'right', color: MUTED });
+          }
+
+          /* after */
+          var ax = colX(cols, 4) + cols[4].w - 10;
+          var after = Math.max(0, Math.round(Number(row.after) || 0));
+          txt(after ? nf(after) : '', ax, mid + 4.5, { size: 13, weight: 700, align: 'right' });
+        }
+        hline(MARGIN, MARGIN + wsum, ry + ROW, LINE_SOFT);
+      }
+
+      var footY = yTop + THEAD + rows.length * ROW;
+      c.fillStyle = '#f3ecdc';
+      c.fillRect(MARGIN, footY, wsum, TFOOT);
+      hline(MARGIN, MARGIN + wsum, footY, '#cbbfa5', 1.2);
+      txt(totalLabel || '', MARGIN + wsum - cols[4].w - 14, footY + TFOOT / 2 + 4, {
+        size: 11, weight: 600, color: INK2, align: 'right'
+      });
+      txt(nf(totalValue) + '  ' + (F.unit || ''), MARGIN + wsum - 10, footY + TFOOT / 2 + 5, {
+        size: 14.5, weight: 700, align: 'right'
+      });
+    }
+
+    /* odd row tint helper (rounded float guard) */
+    function ryRounded(v) { return v; }
+
+    var totals = { table1: sumRows(rows1), table2: sumRows(rows2) };
+    totals.treatment = totals.table1 + totals.table2;
+
+    drawTable(yTable1, COLS1,
+      [F.col.service, F.col.base, F.col.mem, F.col.prem, F.col.after],
+      rows1, F.subtotal, totals.table1, 'premium');
+
+    drawTable(yTable2, COLS2,
+      [F.col.service, F.col.base, F.col.mem, F.col.pkg, F.col.after],
+      rows2, F.subtotal, totals.table2, 'package');
+
+    /* ---- grand total ---- */
+    c.fillStyle = '#f1e8d6';
+    c.fillRect(MARGIN, yTotal, CW, 54);
+    hline(MARGIN, MARGIN + CW, yTotal, '#c9bda2', 1.2);
+    hline(MARGIN, MARGIN + CW, yTotal + 54, '#c9bda2', 1.2);
+    txt(F.totalTreatment || '', MARGIN + 18, yTotal + 34, { size: 12.5, weight: 600, color: INK2 });
+    txt(nf(totals.treatment) + '  ' + (F.unit || ''), MARGIN + CW - 18, yTotal + 36, { size: 19, weight: 700, align: 'right' });
+
+    /* ---- payments + notes ---- */
+    var payW = 588;
+    var payX = MARGIN;
+    var notesX = MARGIN + payW + 24;
+    var notesW = CW - payW - 24;
+
+    c.strokeStyle = LINE;
+    c.lineWidth = 1;
+    c.strokeRect(payX, yPay, payW, payH);
+
+    c.fillStyle = BAND;
+    c.fillRect(payX + 0.5, yPay + 0.5, payW - 1, 33);
+
+    txt(F.payment || '', payX + 12, yPay + 22, { size: 10, weight: 700, color: INK2 });
+    txt(F.amount || '', payX + payW - 12, yPay + 22, { size: 10, weight: 700, color: INK2, align: 'right' });
+
+    var payRows = [
+      [F.regular, (rec.payments && rec.payments.regular) || 0],
+      [F.premiumPay, (rec.payments && rec.payments.premium) || 0],
+      [F.packagePay, (rec.payments && rec.payments.package) || 0]
+    ];
+
+    for (var pi = 0; pi < payRows.length; pi++) {
+      var py = yPay + 34 + pi * 40;
+      if (pi < payRows.length) hline(payX, payX + payW, py, LINE_SOFT);
+      txt(payRows[pi][0] || '', payX + 12, py + 25, { size: 11, color: INK2 });
+      txt(payRows[pi][1] ? nf(payRows[pi][1]) : '', payX + payW - 12, py + 25, { size: 12, weight: 600, align: 'right' });
+    }
+
+    var totalPay = (Number(rec.payments && rec.payments.regular) || 0) +
+      (Number(rec.payments && rec.payments.premium) || 0) +
+      (Number(rec.payments && rec.payments.package) || 0);
+
+    var pty = yPay + 34 + 3 * 40;
+    hline(payX, payX + payW, pty, '#cbbfa5', 1);
+    c.fillStyle = '#faf4e7';
+    c.fillRect(payX + 0.5, pty + 0.5, payW - 1, 43);
+    txt(F.totalPay || '', payX + 12, pty + 27, { size: 11, weight: 700 });
+    txt(nf(totalPay) + '  ' + (F.unit || ''), payX + payW - 12, pty + 28, { size: 14.5, weight: 700, align: 'right' });
+
+    /* notes */
+    c.strokeStyle = LINE;
+    c.strokeRect(notesX, yPay, notesW, payH);
+    var ny = yPay + 20;
+    note1.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 15; });
+    ny += 6;
+    note2.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 15; });
+
+    ny += 20;
+    txt((F.memo || 'MEMO') + (rec.ack ? '   ✓ ' + (F.ack || '') : ''), notesX + 12, ny, { size: 9.5, weight: 700, color: MUTED, tracking: 0.8 });
+    ny += 16;
+    if (memoLines.length) {
+      memoLines.forEach(function (line) {
+        txt(line, notesX + 12, ny, { size: 10.5, color: INK2 });
+        ny += 16;
+      });
+    } else {
+      for (var ml = 0; ml < 3; ml++) {
+        hline(notesX + 12, notesX + notesW - 12, ny + 1, LINE_SOFT);
+        ny += 16;
+      }
+    }
+
+    /* ---- agreement ---- */
+    var agreeLines = wrapText(pc, F.agreement || '', CW - 160, 14.5, 600, SANS);
+    setFont(c, 14.5, 600, SANS);
+    var agreeTop = yAgree;
+    agreeLines.forEach(function (line, i) {
+      txt(line, W / 2, agreeTop + i * 21, { size: 14.5, weight: 600, align: 'center' });
+    });
+
+    /* ---- signature block ---- */
+    var sigBoxW = 330, sigBoxH = 118;
+    var sigX = W - MARGIN - sigBoxW;
+    var sigY = ySign;
+
+    c.strokeStyle = LINE;
+    c.strokeRect(sigX, sigY, sigBoxW, sigBoxH);
+    txt(F.signature || 'Signature', sigX + 10, sigY + 17, { size: 8.5, color: MUTED, tracking: 1.2 });
+
+    if (sigImg && sigImg.width) {
+      var pad = 8;
+      var availW = sigBoxW - pad * 2;
+      var availH = sigBoxH - 26 - pad;
+      var ratio = Math.min(availW / sigImg.width, availH / sigImg.height);
+      var dw = sigImg.width * ratio, dh = sigImg.height * ratio;
+      c.drawImage(sigImg, sigX + (sigBoxW - dw) / 2, sigY + 22 + (availH - dh) / 2, dw, dh);
+    }
+
+    txt((F.date || '') + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 40, { size: 12, color: INK2 });
+    txt((F.signName || '') + ' : ' + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 74, { size: 13, weight: 600 });
+
+    /* ---- legal + footer ---- */
+    var legalLines = wrapText(pc, F.legal || '', CW - 40, 9.5, 400, SANS);
+    legalLines.forEach(function (line, i) {
+      txt(line, W / 2, yLegal + i * 13, { size: 9.5, color: MUTED, align: 'center' });
+    });
+
+    goldRule(yFooter);
+    txt('JUNO HAIR', W / 2 - 42, yFooter + 26, { size: 11, weight: 600, family: SERIF, tracking: 1.6, color: INK, align: 'right' });
+    txt('×', W / 2, yFooter + 26, { size: 10, family: SERIF, color: GOLD, align: 'center' });
+    txt((L.meta && L.meta.stylistKo) || '박사무엘', W / 2 + 42, yFooter + 26, { size: 11, weight: 700, color: INK });
+
+    return cvs;
+  }
+
+  global.Juno = {
+    LANGS: LANGS,
+    MEMBERSHIP: MEMBERSHIP,
+    PREMIUM: PREMIUM,
+    PACKAGE: PACKAGE,
+    nf: nf,
+    parseMoney: parseMoney,
+    membershipRate: membershipRate,
+    findOption: findOption,
+    computeRow: computeRow,
+    computeTotals: computeTotals,
+    formatDate: formatDate,
+    drawStatement: drawStatement,
+    wrapText: wrapText
+  };
+
+  /* =========================================================
+     DOM app
+     ========================================================= */
+
+  if (typeof document === 'undefined' || !document.getElementById) return;
+
+  var D = I18N;
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function lsGet(k) { try { return global.localStorage ? global.localStorage.getItem(k) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (global.localStorage) global.localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return global.sessionStorage ? global.sessionStorage.getItem(k) : null; } catch (e) { return null; } }
+  function ssSet(k, v) { try { if (global.sessionStorage) global.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  var lang = lsGet('juno.lang');
+  if (!D[lang]) lang = 'ko';
+
+  var state = {
+    lang: lang,
+    tab: ssGet('juno.tab') || 'menu',
+    customer: '',
+    designer: '박사무엘 (Samuel Park)',
+    membership: 'none',
+    date: isoToday(),
+    rows1: [],
+    rows2: [],
+    pay: { regular: 0, premium: 0, package: 0, premiumAuto: true },
+    memo: '',
+    ack: false,
+    signName: '',
+    signNameTouched: false,
+    signature: null,
+    thumb: null,
+    sigImg: null,
+    total1: 0,
+    total2: 0,
+    lastSavedId: null,
+    savedCount: 0,
+    savedTotal: 0,
+    lastSaved: []
+  };
+
+  var uid = 0;
+  function newRow() {
+    uid += 1;
+    return { key: 'r' + Date.now().toString(36) + '-' + uid, svc: '', base: 0, premKey: 'none', pkgKey: 'none', manual: false, after: 0, memDisc: 0, benDisc: 0 };
+  }
+
+  function T(path) { return t(path, state.lang); }
+  function F() { return (D[state.lang] || D.ko).form || {}; }
+
+  /* ---------------- static text ---------------- */
+
+  function applyI18n(root) {
+    $$('[data-i18n]', root).forEach(function (el) {
+      var val = T(el.getAttribute('data-i18n'));
+      if (typeof val === 'string') el.textContent = val;
+    });
+    document.documentElement.setAttribute('lang', state.lang);
+    if (D[state.lang] && D[state.lang].meta) document.title = D[state.lang].meta.title;
+  }
+
+  function renderLangButtons() {
+    $$('.lang').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === state.lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ---------------- menu ---------------- */
+
+  function renderMenu() {
+    var M = (D[state.lang] || D.ko).menu;
+    var unit = F().unit || '';
+
+    var ul = $('#price-list');
+    ul.innerHTML = '';
+    M.items.forEach(function (it) {
+      var li = document.createElement('li');
+      var row = document.createElement('div');
+      row.className = 'price-row';
+
+      var name = document.createElement('span');
+      name.className = 'price-name';
+      name.textContent = it.n;
+
+      var dots = document.createElement('span');
+      dots.className = 'dotline';
+
+      var amount = document.createElement('span');
+      amount.className = 'price-amount';
+      amount.textContent = it.p;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'add-btn';
+      btn.textContent = '+';
+      btn.setAttribute('aria-label', M.add + ' — ' + it.n);
+      btn.addEventListener('click', function () { addFromMenu(it.n, it.min, true); });
+
+      row.appendChild(name);
+      row.appendChild(dots);
+      row.appendChild(amount);
+      row.appendChild(btn);
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+
+    $('#price-note').textContent = M.priceNote;
+    $('#member-line').textContent = M.memberLine;
+
+    var grid = $('#clinic-grid');
+    grid.innerHTML = '';
+    M.clinic.forEach(function (item, i) {
+      var card = document.createElement('article');
+      card.className = 'clinic-card';
+
+      var num = document.createElement('div');
+      num.className = 'num';
+      num.textContent = '0' + (i + 1);
+
+      var h3 = document.createElement('h3');
+      h3.textContent = item.n;
+
+      var sub = document.createElement('div');
+      sub.className = 'sub';
+      sub.textContent = item.t;
+
+      var p = document.createElement('p');
+      p.textContent = item.d;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ghost';
+      btn.textContent = '＋ ' + M.add;
+      btn.addEventListener('click', function () { addFromMenu(item.n, 0, false); });
+
+      card.appendChild(num);
+      card.appendChild(h3);
+      card.appendChild(sub);
+      card.appendChild(p);
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+
+    $('#care-title').textContent = M.scalpTitle + ' · ' + M.headSpaTitle;
+
+    var care = $('#care-grid');
+    care.innerHTML = '';
+    care.appendChild(careCard(M.scalpTitle, M.scalp, 150000, M));
+    care.appendChild(careCard(M.headSpaTitle, M.headSpa, 250000, M));
+
+    function careCard(title, steps, price, MM) {
+      var card = document.createElement('article');
+      card.className = 'care';
+
+      var top = document.createElement('div');
+      top.className = 'care-top';
+
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'care-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+
+      var h3 = document.createElement('h3');
+      h3.textContent = title;
+
+      var count = document.createElement('span');
+      count.className = 'steps-n';
+      count.textContent = fill(MM.stepsFmt, { n: steps.length });
+
+      var chev = document.createElement('span');
+      chev.className = 'chev';
+      chev.textContent = '▾';
+
+      toggle.appendChild(h3);
+      toggle.appendChild(count);
+      toggle.appendChild(chev);
+
+      var priceEl = document.createElement('div');
+      priceEl.className = 'care-price';
+      priceEl.textContent = nf(price) + (F().unit || '');
+
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'add-btn';
+      add.textContent = '+';
+      add.setAttribute('aria-label', MM.add + ' — ' + title);
+      add.addEventListener('click', function () { addFromMenu(title, price, true); });
+
+      top.appendChild(toggle);
+      top.appendChild(priceEl);
+      top.appendChild(add);
+
+      var body = document.createElement('div');
+      body.className = 'care-body';
+      body.hidden = true;
+
+      var ol = document.createElement('ol');
+      ol.className = 'steps';
+      steps.forEach(function (s) {
+        var li = document.createElement('li');
+        li.textContent = s;
+        ol.appendChild(li);
+      });
+
+      body.appendChild(ol);
+
+      toggle.addEventListener('click', function () {
+        var open = !card.classList.contains('open');
+        card.classList.toggle('open', open);
+        body.hidden = !open;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      card.appendChild(top);
+      card.appendChild(body);
+      return card;
+    }
+  }
+
+  function addFromMenu(name, price, hasPrice) {
+    var row = null;
+    for (var i = 0; i < state.rows1.length; i++) {
+      var candidate = state.rows1[i];
+      if (!candidate.svc && !candidate.base) { row = candidate; break; }
+    }
+    if (!row) {
+      row = newRow();
+      state.rows1.push(row);
+    }
+    row.svc = name;
+    row.base = price || 0;
+    row.manual = false;
+    buildTable(1);
+    recalcAll();
+    saveDraftSoon();
+    var msg = fill(T('toast.added'), { name: name });
+    if (hasPrice) msg += '\n' + T('toast.rangeFilled');
+    toast(msg);
+  }
+
+  /* ---------------- form tables ---------------- */
+
+  function renderThead(n) {
+    var f = F();
+    var cols = [f.col.service, f.col.base, f.col.mem, n === 1 ? f.col.prem : f.col.pkg, f.col.after, ''];
+    var host = $('#thead' + n);
+    host.innerHTML = '';
+    cols.forEach(function (label) {
+      var d = document.createElement('div');
+      d.textContent = label;
+      host.appendChild(d);
+    });
+  }
+
+  function optionsHTML(n, row) {
+    var f = F();
+    var list = n === 1 ? PREMIUM : PACKAGE;
+    var labels = (n === 1 ? f.premiumOptions : f.packageOptions) || [];
+    var key = n === 1 ? row.premKey : row.pkgKey;
+    return list.map(function (opt, i) {
+      return '<option value="' + opt.key + '"' + (opt.key === key ? ' selected' : '') + '>' + esc(labels[i] || opt.key) + '</option>';
+    }).join('');
+  }
+
+  function rowNode(row, n) {
+    var f = F();
+    var el = document.createElement('div');
+    el.className = 'row';
+    el.setAttribute('data-key', row.key);
+    el.innerHTML =
+      '<div class="cell c-svc"><label>' + esc(f.col.service) + '</label>' +
+      '<input class="in js-svc" type="text" placeholder="' + esc(f.svcPlaceholder || '') + '" value="' + esc(row.svc) + '" aria-label="' + esc(f.col.service) + '"></div>' +
+      '<div class="cell c-base"><label>' + esc(f.col.base) + '</label>' +
+      '<div class="moneybox"><input class="in num js-base" inputmode="numeric" value="' + (row.base ? nf(row.base) : '') + '" aria-label="' + esc(f.col.base) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
+      '<div class="cell c-mem"><label>' + esc(f.col.mem) + '</label><span class="calc js-memdisc">–</span></div>' +
+      '<div class="cell c-benefit"><label>' + esc(n === 1 ? f.col.prem : f.col.pkg) + '</label>' +
+      '<div class="benefit-cell"><span class="selwrap"><select class="sel js-benefit" aria-label="' + esc(n === 1 ? f.col.prem : f.col.pkg) + '">' + optionsHTML(n, row) + '</select></span>' +
+      '<span class="benefit-amt js-benamt">–</span></div></div>' +
+      '<div class="cell c-after"><label>' + esc(f.col.after) + '</label>' +
+      '<div class="moneybox"><input class="in num js-after" inputmode="numeric" value="' + (row.after ? nf(row.after) : '') + '" aria-label="' + esc(f.col.after) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
+      '<div class="cell c-del"><button type="button" class="x js-del" aria-label="' + esc(f.delRow) + '">×</button></div>';
+    return el;
+  }
+
+  function buildTable(n) {
+    var rows = n === 1 ? state.rows1 : state.rows2;
+    var host = $('#rows' + n);
+    host.innerHTML = '';
+    rows.forEach(function (row) { host.appendChild(rowNode(row, n)); });
+    renderThead(n);
+  }
+
+  function buildRows() {
+    buildTable(1);
+    buildTable(2);
+  }
+
+  function findRow(n, key) {
+    var rows = n === 1 ? state.rows1 : state.rows2;
+    for (var i = 0; i < rows.length; i++) if (rows[i].key === key) return rows[i];
+    return null;
+  }
+
+  function rowOf(el) {
+    var rowEl = el.closest ? el.closest('.row') : null;
+    if (!rowEl) return null;
+    var host = rowEl.parentNode;
+    var n = host && host.id === 'rows1' ? 1 : 2;
+    var row = findRow(n, rowEl.getAttribute('data-key'));
+    return row ? { n: n, row: row, el: rowEl } : null;
+  }
+
+  function renderMembership() {
+    var f = F();
+    var host = $('#member-chips');
+    host.innerHTML = '';
+    [[ 'none', f.none || 'None' ], [ 'blue', 'Blue 10%' ], [ 'red', 'Red 15%' ], [ 'black', 'Black 20%' ]].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.membership === pair[0] ? ' active' : '');
+      b.textContent = pair[1];
+      b.setAttribute('aria-pressed', state.membership === pair[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        state.membership = pair[0];
+        state.rows1.forEach(function (r) { r.manual = false; });
+        state.rows2.forEach(function (r) { r.manual = false; });
+        renderMembership();
+        recalcAll();
+        saveDraftSoon();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  /* ---------------- calculations ---------------- */
+
+  function setMoney(sel, value) {
+    var el = $(sel);
+    if (el) el.textContent = nf(value);
+  }
+
+  function recalcAll() {
+    var rate = membershipRate(state.membership);
+
+    state.rows1.forEach(function (row) {
+      var c = computeRow(row, rate, PREMIUM, 'premKey');
+      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.after = c.after;
+    });
+    state.rows2.forEach(function (row) {
+      var c = computeRow(row, rate, PACKAGE, 'pkgKey');
+      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.after = c.after;
+    });
+
+    syncPremiumPay();
+
+    var totals = computeTotals(state.rows1, state.rows2, state.membership);
+    state.total1 = totals.table1;
+    state.total2 = totals.table2;
+
+    setMoney('#sub1', totals.table1);
+    setMoney('#sub2', totals.table2);
+    setMoney('#total-treatment', totals.treatment);
+    setMoney('#pay-total', (state.pay.regular || 0) + (state.pay.premium || 0) + (state.pay.package || 0));
+
+    updateTabCount();
+    reflectRows();
+    refreshUnits();
+  }
+
+  function refreshUnits() {
+    $$('.moneybox').forEach(function (box) {
+      var input = box.querySelector('input');
+      if (!input) return;
+      box.classList.toggle('is-empty', !String(input.value || '').trim());
+    });
+  }
+
+  function updateTabCount() {
+    var badge = $('#tab-count');
+    if (!badge) return;
+    var used = state.rows1.concat(state.rows2).filter(function (r) { return r.svc || r.base; }).length;
+    badge.textContent = used ? String(used) : '';
+    badge.hidden = !used;
+  }
+
+  function reflectRows() {
+    [1, 2].forEach(function (n) {
+      var rows = n === 1 ? state.rows1 : state.rows2;
+      var host = $('#rows' + n);
+      if (!host) return;
+      rows.forEach(function (row) {
+        var el = host.querySelector('[data-key="' + row.key + '"]');
+        if (!el) return;
+        var mem = el.querySelector('.js-memdisc');
+        if (mem) {
+          mem.textContent = row.memDisc ? '-' + nf(row.memDisc) : '–';
+          mem.classList.toggle('zero', !row.memDisc);
+        }
+        var ben = el.querySelector('.js-benamt');
+        if (ben) {
+          ben.textContent = row.benDisc ? '-' + nf(row.benDisc) : '–';
+          ben.classList.toggle('zero', !row.benDisc);
+        }
+        var after = el.querySelector('.js-after');
+        if (after && document.activeElement !== after) after.value = row.after ? nf(row.after) : '';
+      });
+    });
+  }
+
+  function syncPremiumPay() {
+    var tiers = {};
+    state.rows1.forEach(function (row) {
+      var opt = findOption(PREMIUM, row.premKey);
+      if (opt && opt.amount) tiers[opt.amount] = true;
+    });
+    var keys = Object.keys(tiers);
+    var suggested = keys.length === 1 ? Number(keys[0]) : 0;
+    if (state.pay.premiumAuto) {
+      state.pay.premium = suggested;
+      var el = $('#pay-premium');
+      if (el && document.activeElement !== el) el.value = suggested ? nf(suggested) : '';
+    }
+  }
+
+  /* ---------------- draft ---------------- */
+
+  var draftTimer = null;
+  function saveDraftSoon() {
+    if (draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraft, 350);
+  }
+
+  function saveDraft() {
+    try {
+      ssSet('juno.draft.v1', JSON.stringify({
+        customer: state.customer,
+        designer: state.designer,
+        membership: state.membership,
+        date: state.date,
+        rows1: state.rows1,
+        rows2: state.rows2,
+        pay: state.pay,
+        memo: state.memo,
+        ack: state.ack,
+        signName: state.signName,
+        signNameTouched: state.signNameTouched
+      }));
+    } catch (e) {}
+  }
+
+  function restoreDraft() {
+    var raw = ssGet('juno.draft.v1');
+    if (!raw) return;
+    try {
+      var d = JSON.parse(raw);
+      if (!d) return;
+      ['customer', 'designer', 'membership', 'date', 'memo', 'signName'].forEach(function (k) {
+        if (typeof d[k] === 'string') state[k] = d[k];
+      });
+      if (typeof d.ack === 'boolean') state.ack = d.ack;
+      if (typeof d.signNameTouched === 'boolean') state.signNameTouched = d.signNameTouched;
+      if (d.pay && typeof d.pay === 'object') {
+        state.pay.regular = Number(d.pay.regular) || 0;
+        state.pay.premium = Number(d.pay.premium) || 0;
+        state.pay.package = Number(d.pay.package) || 0;
+        state.pay.premiumAuto = d.pay.premiumAuto !== false;
+      }
+      if (Array.isArray(d.rows1) && d.rows1.length) state.rows1 = d.rows1.map(hydrateRow);
+      if (Array.isArray(d.rows2) && d.rows2.length) state.rows2 = d.rows2.map(hydrateRow);
+    } catch (e) {}
+  }
+
+  function hydrateRow(r) {
+    var row = newRow();
+    row.svc = String(r.svc || '');
+    row.base = Math.max(0, Number(r.base) || 0);
+    row.premKey = PREMIUM.some(function (o) { return o.key === r.premKey; }) ? r.premKey : 'none';
+    row.pkgKey = PACKAGE.some(function (o) { return o.key === r.pkgKey; }) ? r.pkgKey : 'none';
+    row.manual = !!r.manual;
+    row.after = Math.max(0, Number(r.after) || 0);
+    return row;
+  }
+
+  /* ---------------- inputs ---------------- */
+
+  function syncInputs() {
+    $('#f-customer').value = state.customer;
+    $('#f-designer').value = state.designer;
+    $('#f-date').value = state.date;
+    $('#f-signname').value = state.signName;
+    $('#f-memo').value = state.memo;
+    $('#f-ack').checked = !!state.ack;
+    $('#pay-regular').value = state.pay.regular ? nf(state.pay.regular) : '';
+    $('#pay-premium').value = state.pay.premium ? nf(state.pay.premium) : '';
+    $('#pay-package').value = state.pay.package ? nf(state.pay.package) : '';
+    renderDocDate();
+  }
+
+  function renderDocDate() {
+    var el = $('#doc-date');
+    if (el) el.textContent = formatDate(state.date, state.lang);
+  }
+
+  function onRowsInput(e) {
+    var input = e.target;
+    if (!input || !input.classList) return;
+    var ctx = rowOf(input);
+    if (!ctx) return;
+
+    if (input.classList.contains('js-svc')) {
+      ctx.row.svc = input.value;
+      saveDraftSoon();
+      return;
+    }
+    if (input.classList.contains('js-base')) {
+      ctx.row.base = parseMoney(input.value);
+      ctx.row.manual = false;
+      recalcAll();
+      saveDraftSoon();
+      return;
+    }
+    if (input.classList.contains('js-after')) {
+      ctx.row.after = parseMoney(input.value);
+      ctx.row.manual = true;
+      recalcAll();
+      saveDraftSoon();
+    }
+  }
+
+  function onRowsChange(e) {
+    var target = e.target;
+    if (!target) return;
+
+    if (target.classList && target.classList.contains('js-benefit')) {
+      var ctx = rowOf(target);
+      if (!ctx) return;
+      if (ctx.n === 1) ctx.row.premKey = target.value;
+      else ctx.row.pkgKey = target.value;
+      ctx.row.manual = false;
+      recalcAll();
+      saveDraftSoon();
+      return;
+    }
+
+    if (target.classList && (target.classList.contains('js-base') || target.classList.contains('js-after'))) {
+      var value = parseMoney(target.value);
+      target.value = value ? nf(value) : '';
+    }
+  }
+
+  function onRowsClick(e) {
+    var btn = e.target.closest ? e.target.closest('.js-del') : null;
+    if (!btn) return;
+    var ctx = rowOf(btn);
+    if (!ctx) return;
+    var rows = ctx.n === 1 ? state.rows1 : state.rows2;
+    if (rows.length <= 1) {
+      /* keep at least one line, just empty it */
+      ctx.row.svc = '';
+      ctx.row.base = 0;
+      ctx.row.after = 0;
+      ctx.row.manual = false;
+      recalcAll();
+      buildTable(ctx.n);
+      saveDraftSoon();
+      return;
+    }
+    var idx = rows.indexOf(ctx.row);
+    if (idx >= 0) rows.splice(idx, 1);
+    buildTable(ctx.n);
+    recalcAll();
+    saveDraftSoon();
+  }
+
+  /* ---------------- signature pad ---------------- */
+
+  var pad = {
+    canvas: null,
+    ctx: null,
+    strokes: [],
+    current: null,
+    dpr: 1,
+    w: 300,
+    h: 190,
+    ready: false,
+
+    init: function () {
+      this.canvas = $('#pad');
+      if (!this.canvas || !this.canvas.getContext) return;
+      this.ctx = this.canvas.getContext('2d');
+      this.ready = true;
+      var self = this;
+      this.resize();
+      if (global.ResizeObserver) {
+        new global.ResizeObserver(function () { self.resize(); }).observe(this.canvas);
+      }
+      global.addEventListener('resize', function () { self.resize(); });
+      global.addEventListener('orientationchange', function () { setTimeout(function () { self.resize(); }, 250); });
+
+      this.canvas.addEventListener('pointerdown', function (e) { self.down(e); });
+      this.canvas.addEventListener('pointermove', function (e) { self.move(e); });
+      this.canvas.addEventListener('pointerup', function (e) { self.up(e); });
+      this.canvas.addEventListener('pointercancel', function (e) { self.up(e); });
+      this.canvas.addEventListener('pointerleave', function (e) { self.up(e); });
+      this.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    },
+
+    resize: function () {
+      if (!this.ready) return;
+      var rect = this.canvas.getBoundingClientRect();
+      var dpr = Math.min(3, Math.max(1, global.devicePixelRatio || 1));
+      var w = Math.max(1, Math.round(rect.width));
+      var h = Math.max(1, Math.round(rect.height));
+      if (!w || !h) return;
+      if ((w !== this.w || h !== this.h) && this.strokes.length) {
+        var sx = w / (this.w || w);
+        var sy = h / (this.h || h);
+        this.strokes.forEach(function (stroke) {
+          stroke.forEach(function (p) { p.x *= sx; p.y *= sy; });
+        });
+      }
+      this.w = w;
+      this.h = h;
+      this.dpr = dpr;
+      var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+      if (this.canvas.width !== pw || this.canvas.height !== ph) {
+        this.canvas.width = pw;
+        this.canvas.height = ph;
+      }
+      this.redraw();
+    },
+
+    point: function (e) {
+      var rect = this.canvas.getBoundingClientRect();
+      var pressure = null;
+      if (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0) pressure = e.pressure;
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        t: (e.timeStamp || (global.performance ? global.performance.now() : Date.now())),
+        pr: pressure,
+        w: 2.1
+      };
+    },
+
+    widthFor: function (prev, p) {
+      var w;
+      if (p.pr != null) {
+        w = 1.0 + 2.8 * Math.min(1, Math.max(0, p.pr));
+      } else if (prev) {
+        var dt = Math.max(1, p.t - prev.t);
+        var dist = Math.sqrt(Math.pow(p.x - prev.x, 2) + Math.pow(p.y - prev.y, 2));
+        var v = dist / dt;
+        w = 2.8 - 1.15 * Math.min(1, v * 1.6);
+      } else {
+        w = 2.1;
+      }
+      if (prev && prev.w) w = prev.w * 0.6 + w * 0.4;
+      return Math.max(0.85, Math.min(3.8, w));
+    },
+
+    down: function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      if (this.canvas.setPointerCapture) {
+        try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      var p = this.point(e);
+      p.w = this.widthFor(null, p);
+      this.current = [p];
+      this.strokes.push(this.current);
+      this.redraw();
+      markSigned(true);
+    },
+
+    move: function (e) {
+      if (!this.current) return;
+      e.preventDefault();
+      var events = (e.getCoalescedEvents && e.pointerType !== 'mouse') ? e.getCoalescedEvents() : [e];
+      for (var i = 0; i < events.length; i++) {
+        var p = this.point(events[i]);
+        var prev = this.current[this.current.length - 1];
+        p.w = this.widthFor(prev, p);
+        this.current.push(p);
+      }
+      this.redraw();
+    },
+
+    up: function (e) {
+      if (!this.current) return;
+      this.current = null;
+      if (this.hasInk()) {
+        this.capture();
+      }
+      markSigned(this.hasInk());
+    },
+
+    hasInk: function () {
+      for (var i = 0; i < this.strokes.length; i++) if (this.strokes[i].length) return true;
+      return false;
+    },
+
+    clear: function () {
+      this.strokes = [];
+      this.current = null;
+      this.redraw();
+      state.signature = null;
+      state.thumb = null;
+      state.sigImg = null;
+      markSigned(false);
+    },
+
+    redraw: function () {
+      if (!this.ready) return;
+      var c = this.ctx;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      for (var i = 0; i < this.strokes.length; i++) this.drawStroke(c, this.strokes[i], this.dpr);
+    },
+
+    drawStroke: function (c, pts, scale) {
+      if (!pts || !pts.length) return;
+      c.strokeStyle = '#1b1a17';
+      c.fillStyle = '#1b1a17';
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+
+      if (pts.length === 1) {
+        c.beginPath();
+        c.arc(pts[0].x * scale, pts[0].y * scale, Math.max(1, pts[0].w * scale * 0.45), 0, Math.PI * 2);
+        c.fill();
+        return;
+      }
+
+      for (var i = 1; i < pts.length; i++) {
+        var p0 = pts[i - 1], p1 = pts[i];
+        var mx = ((p0.x + p1.x) / 2) * scale;
+        var my = ((p0.y + p1.y) / 2) * scale;
+        c.beginPath();
+        c.lineWidth = ((p0.w + p1.w) / 2) * scale;
+        if (i === 1) {
+          c.moveTo(p0.x * scale, p0.y * scale);
+        } else {
+          var pp = pts[i - 2];
+          c.moveTo(((pp.x + p0.x) / 2) * scale, ((pp.y + p0.y) / 2) * scale);
+        }
+        c.quadraticCurveTo(p0.x * scale, p0.y * scale, mx, my);
+        c.stroke();
+      }
+
+      var last = pts[pts.length - 1];
+      var prev = pts[pts.length - 2];
+      c.beginPath();
+      c.lineWidth = last.w * scale;
+      c.moveTo(((prev.x + last.x) / 2) * scale, ((prev.y + last.y) / 2) * scale);
+      c.lineTo(last.x * scale, last.y * scale);
+      c.stroke();
+    },
+
+    capture: function () {
+      var sig = this.exportSignature(1000);
+      var thumb = this.exportThumb(120);
+      if (!sig) return;
+      state.signature = sig;
+      state.thumb = thumb;
+      var img = new global.Image();
+      img.src = sig;
+      state.sigImg = img;
+      updateSignState(true);
+    },
+
+    exportSignature: function (maxW) {
+      var box = this.inkBox(10);
+      if (!box) return null;
+      var scale = Math.min((maxW || 1000) / box.w, 3);
+      var out = document.createElement('canvas');
+      out.width = Math.max(1, Math.round(box.w * scale));
+      out.height = Math.max(1, Math.round(box.h * scale));
+      var c = out.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, out.width, out.height);
+      c.setTransform(scale, 0, 0, scale, -box.x * scale, -box.y * scale);
+      for (var i = 0; i < this.strokes.length; i++) this.drawStroke(c, this.strokes[i], 1);
+      return out.toDataURL('image/png');
+    },
+
+    inkBox: function (pad) {
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (var i = 0; i < this.strokes.length; i++) {
+        for (var j = 0; j < this.strokes[i].length; j++) {
+          var p = this.strokes[i][j];
+          if (p.x < minX) minX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y > maxY) maxY = p.y;
+        }
+      }
+      if (!isFinite(minX)) return null;
+      var padPx = pad == null ? 8 : pad;
+      minX = Math.max(0, minX - padPx);
+      minY = Math.max(0, minY - padPx);
+      maxX = Math.min(this.w || maxX, maxX + padPx);
+      maxY = Math.min(this.h || maxY, maxY + padPx);
+      return { x: minX, y: minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
+    },
+
+    exportThumb: function (w) {
+      var box = this.inkBox(8);
+      if (!box) return null;
+      var width = w || 120;
+      var scale = width / box.w;
+      var out = document.createElement('canvas');
+      out.width = width;
+      out.height = Math.max(1, Math.round(box.h * scale));
+      var c = out.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, out.width, out.height);
+      c.setTransform(scale, 0, 0, scale, -box.x * scale, -box.y * scale);
+      for (var i = 0; i < this.strokes.length; i++) this.drawStroke(c, this.strokes[i], 1);
+      return out.toDataURL('image/jpeg', 0.65);
+    }
+  };
+
+  function updateSignState(signed) {
+    var f = F();
+    var wrap = $('#padwrap');
+    var label = $('#sign-state');
+    if (wrap) wrap.classList.toggle('signed', !!signed);
+    if (label) {
+      label.textContent = signed ? (f.signDone || 'Signed') : (f.signEmpty || '');
+      label.classList.toggle('ok', !!signed);
+    }
+  }
+
+  function markSigned(signed) {
+    updateSignState(signed);
+  }
+
+  /* ---------------- toast ---------------- */
+
+  var toastTimer = null;
+  function toast(message) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- record ---------------- */
+
+  function buildRecord() {
+    var totals = computeTotals(state.rows1, state.rows2, state.membership);
+    var payments = {
+      regular: state.pay.regular || 0,
+      premium: state.pay.premium || 0,
+      package: state.pay.package || 0
+    };
+    return {
+      customer: (state.customer || '').trim(),
+      designer: (state.designer || '').trim(),
+      membership: state.membership,
+      lang: state.lang,
+      date: state.date,
+      rows1: state.rows1.map(function (r) {
+        return { svc: r.svc, base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, after: r.after };
+      }),
+      rows2: state.rows2.map(function (r) {
+        return { svc: r.svc, base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, after: r.after };
+      }),
+      payments: payments,
+      memo: state.memo || '',
+      ack: !!state.ack,
+      signName: (state.signName || state.customer || '').trim(),
+      signature: state.signature || null,
+      thumb: state.thumb || null,
+      totalTreatment: totals.treatment,
+      totalPayment: payments.regular + payments.premium + payments.package,
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  function saveRecord() {
+    var f = F();
+    if (!(state.customer || '').trim()) {
+      toast(T('toast.needName'));
+      var cust = $('#f-customer');
+      if (cust) { cust.focus(); cust.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return;
+    }
+    if (!pad.hasInk() || !state.signature) {
+      toast(T('toast.needSign'));
+      var canvas = $('#pad');
+      if (canvas) canvas.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+
+    var rec = buildRecord();
+    var btn = $('#btn-save');
+    btn.disabled = true;
+
+    /* Static build: the statement goes into this browser's own storage (IndexedDB),
+       never to a server. Same promise shape the Flask route answered. */
+    global.JunoStore.add(rec).then(function (out) {
+      if (!out || !out.ok) throw new Error((out && out.error) || 'save_failed');
+      state.lastSavedId = out.id;
+      toast(T('toast.saved'));
+    }).catch(function () {
+      toast(T('toast.saveFail'));
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+
+  function fileName(rec) {
+    var d = String(rec.date || isoToday()).replace(/-/g, '');
+    var safe = String(rec.customer || 'statement').replace(/[\\/:*?"<>|\s]/g, '_');
+    return 'JUNO_HAIR_' + d + '_' + safe + '.png';
+  }
+
+  function downloadCanvas(canvas, name) {
+    var a = $('#dl');
+    if (!a) return;
+    try {
+      a.href = canvas.toDataURL('image/png');
+      a.setAttribute('download', name);
+      a.hidden = false;
+      a.click();
+    } catch (e) {
+      toast(T('toast.saveFail'));
+    }
+  }
+
+  function ensureSignatureImage(cb) {
+    if (state.sigImg && state.sigImg.complete && state.sigImg.naturalWidth) {
+      cb(state.sigImg);
+      return;
+    }
+    if (!state.signature) { cb(null); return; }
+    var img = new global.Image();
+    img.onload = function () { state.sigImg = img; cb(img); };
+    img.onerror = function () { cb(null); };
+    img.src = state.signature;
+  }
+
+  function exportStatement(rec, done) {
+    ensureSignatureImage(function (img) {
+      var canvas;
+      try {
+        canvas = drawStatement(rec, { scale: 2, signatureImage: img });
+      } catch (e) {
+        toast(T('toast.saveFail'));
+        return;
+      }
+      downloadCanvas(canvas, fileName(rec));
+      if (done) done();
+    });
+  }
+
+  function doReset() {
+    state.customer = '';
+    state.designer = '박사무엘 (Samuel Park)';
+    state.membership = 'none';
+    state.date = isoToday();
+    state.rows1 = [newRow(), newRow(), newRow()];
+    state.rows2 = [newRow(), newRow()];
+    state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true };
+    state.memo = '';
+    state.ack = false;
+    state.signName = '';
+    state.signNameTouched = false;
+    state.signature = null;
+    state.thumb = null;
+    state.sigImg = null;
+    state.lastSavedId = null;
+    if (pad.ready) pad.clear();
+    syncInputs();
+    renderMembership();
+    buildRows();
+    recalcAll();
+    updateSignState(false);
+    ssSet('juno.draft.v1', '');
+    toast(T('toast.resetDone'));
+  }
+
+  /* ---------------- saved archive ---------------- */
+
+  function loadSaved(offset) {
+    offset = offset || 0;
+    var host = $('#saved-list');
+    var empty = $('#saved-empty');
+    if (!host) return;
+    if (offset === 0) {
+      host.innerHTML = '<div class="skel"></div><div class="skel"></div>';
+      empty.hidden = true;
+    }
+
+    global.JunoStore.list({ limit: 20, offset: offset })
+      .then(function (json) {
+        if (!json || !json.ok) throw new Error('bad');
+        var records = json.records || [];
+        state.savedTotal = json.total != null ? json.total : records.length;
+        state.lastSaved = offset === 0 ? records : state.lastSaved.concat(records);
+        state.savedCount = state.lastSaved.length;
+        renderSaved();
+      })
+      .catch(function () {
+        host.innerHTML = '';
+        empty.hidden = false;
+        empty.textContent = T('saved.fail');
+        $('#saved-sub').textContent = T('saved.sub');
+      });
+  }
+
+  function renderSaved() {
+    var host = $('#saved-list');
+    var empty = $('#saved-empty');
+    var S = (D[state.lang] || D.ko).saved;
+    host.innerHTML = '';
+
+    $('#saved-sub').textContent = S.sub + (state.savedTotal ? '  ·  ' + fill(S.countFmt, { n: state.savedTotal }) : '');
+
+    if (!state.lastSaved.length) {
+      empty.hidden = false;
+      empty.textContent = S.empty;
+      return;
+    }
+    empty.hidden = true;
+
+    state.lastSaved.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rec';
+
+      var thumb = document.createElement('div');
+      thumb.className = 'rec-thumb';
+      if (item.thumb) {
+        var img = document.createElement('img');
+        img.src = item.thumb;
+        img.alt = '';
+        thumb.appendChild(img);
+      } else {
+        var none = document.createElement('span');
+        none.className = 'none';
+        none.textContent = S.noSignature;
+        thumb.appendChild(none);
+      }
+
+      var main = document.createElement('div');
+      main.className = 'rec-main';
+
+      var name = document.createElement('div');
+      name.className = 'rec-name';
+      name.textContent = item.customer || '—';
+
+      var meta = document.createElement('div');
+      meta.className = 'rec-meta';
+      var memLabel = item.membership === 'blue' ? 'Blue 10%' : item.membership === 'red' ? 'Red 15%' : item.membership === 'black' ? 'Black 20%' : '';
+      meta.textContent = formatDate(item.visit_date, state.lang) + (memLabel ? ' · ' + memLabel : '');
+
+      var amt = document.createElement('div');
+      amt.className = 'rec-amt';
+      amt.textContent = nf(item.total_treatment || 0) + ' ';
+      var cur = document.createElement('span');
+      cur.className = 'cur';
+      cur.textContent = F().unit || '';
+      amt.appendChild(cur);
+
+      main.appendChild(name);
+      main.appendChild(meta);
+      main.appendChild(amt);
+
+      btn.appendChild(thumb);
+      btn.appendChild(main);
+      btn.addEventListener('click', function () { openRecord(item.id); });
+      host.appendChild(btn);
+    });
+
+    if (state.savedTotal > state.lastSaved.length) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'ghost more';
+      more.textContent = S.more || 'More';
+      more.addEventListener('click', function () {
+        more.disabled = true;
+        loadSaved(state.lastSaved.length);
+      });
+      host.appendChild(more);
+    }
+  }
+
+  function openRecord(id) {
+    global.JunoStore.get(id)
+      .then(function (json) {
+        if (!json || !json.ok || !json.record) throw new Error('bad');
+        showRecord(json.record);
+      })
+      .catch(function () { toast(T('saved.fail')); });
+  }
+
+  function showRecord(record) {
+    var rec = record.payload || {};
+    var S = (D[state.lang] || D.ko).saved;
+    var f = F();
+
+    $('#modal-title').textContent = (rec.customer || '') + '  ·  ' + formatDate(rec.date, state.lang);
+
+    var body = $('#modal-body');
+    body.innerHTML = '';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'dsum';
+
+    /* info */
+    var sec1 = document.createElement('div');
+    sec1.className = 'dsec';
+    sec1.innerHTML = '<h4>' + esc(f.title) + '</h4>' +
+      kv(f.customer, rec.customer) +
+      kv(f.designer, rec.designer) +
+      kv(f.membership, membershipLabel(rec.membership, f)) +
+      kv(f.date, formatDate(rec.date, state.lang));
+    wrap.appendChild(sec1);
+
+    /* rows */
+    var sec2 = document.createElement('div');
+    sec2.className = 'dsec';
+    var html = '<h4>' + esc(f.col.service) + '</h4>';
+    (rec.rows1 || []).forEach(function (r) {
+      if (!r.svc && !r.base) return;
+      html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
+        (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
+        (r.benDisc ? '<span class="disc">' + esc(f.col.prem) + ' −' + nf(r.benDisc) + '</span>' : '') +
+        '</span><span class="am">' + nf(r.after) + '</span></div>';
+    });
+    (rec.rows2 || []).forEach(function (r) {
+      if (!r.svc && !r.base) return;
+      html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
+        (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
+        (r.benDisc ? '<span class="disc">' + esc(f.col.pkg) + ' −' + nf(r.benDisc) + '</span>' : '') +
+        '</span><span class="am">' + nf(r.after) + '</span></div>';
+    });
+    html += '<div class="dtotal"><span>' + esc(f.totalTreatment) + '</span><span>' + nf(rec.totalTreatment) + ' ' + esc(f.unit) + '</span></div>';
+    sec2.innerHTML = html;
+    wrap.appendChild(sec2);
+
+    /* payments */
+    var sec3 = document.createElement('div');
+    sec3.className = 'dsec';
+    sec3.innerHTML = '<h4>' + esc(f.payment) + '</h4>' +
+      kv(f.regular, nf((rec.payments && rec.payments.regular) || 0) + ' ' + f.unit) +
+      kv(f.premiumPay, nf((rec.payments && rec.payments.premium) || 0) + ' ' + f.unit) +
+      kv(f.packagePay, nf((rec.payments && rec.payments.package) || 0) + ' ' + f.unit) +
+      '<div class="dtotal"><span>' + esc(f.totalPay) + '</span><span>' + nf(rec.totalPayment) + ' ' + esc(f.unit) + '</span></div>';
+    wrap.appendChild(sec3);
+
+    /* memo + ack */
+    if (rec.memo || rec.ack) {
+      var sec4 = document.createElement('div');
+      sec4.className = 'dsec';
+      sec4.innerHTML = '<h4>' + esc(f.memo) + '</h4>' +
+        (rec.memo ? '<div class="dkv"><span class="v" style="text-align:left;font-weight:400;white-space:pre-wrap">' + esc(rec.memo) + '</span></div>' : '') +
+        (rec.ack ? kv(f.ack, '✓') : '');
+      wrap.appendChild(sec4);
+    }
+
+    /* signature */
+    var sec5 = document.createElement('div');
+    sec5.className = 'dsec';
+    sec5.innerHTML = '<h4>' + esc(f.signature) + '</h4>' +
+      (rec.signature ? '<div class="dsign"><img alt="signature" src="' + rec.signature + '"></div>' : '<div class="dkv"><span class="v">' + esc(S.noSignature) + '</span></div>') +
+      '<div class="dkv"><span class="k">' + esc(f.signName) + '</span><span class="v">' + esc(rec.signName || rec.customer || '') + '</span></div>';
+    wrap.appendChild(sec5);
+
+    body.appendChild(wrap);
+
+    /* actions */
+    var actions = $('#modal-actions');
+    actions.innerHTML = '';
+
+    var exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'btn btn-gold';
+    exportBtn.textContent = '🖼️ ' + S.exportPng;
+    exportBtn.addEventListener('click', function () {
+      ensureRecordSignature(rec, function (img) {
+        var canvas = drawStatement(rec, { scale: 2, signatureImage: img });
+        downloadCanvas(canvas, fileName(rec));
+        toast(T('toast.exported'));
+      });
+    });
+
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn btn-danger';
+    delBtn.textContent = S.delete;
+    var armed = false;
+    delBtn.addEventListener('click', function () {
+      if (!armed) {
+        armed = true;
+        delBtn.textContent = S.confirmDelete;
+        return;
+      }
+      global.JunoStore.remove(rec.id)
+        .then(function (json) {
+          if (!json || !json.ok) throw new Error('bad');
+          closeModal();
+          toast(T('toast.deleted'));
+          loadSaved();
+        })
+        .catch(function () { toast(T('saved.fail')); });
+    });
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btn btn-ghost';
+    closeBtn.textContent = S.close;
+    closeBtn.addEventListener('click', closeModal);
+
+    actions.appendChild(exportBtn);
+    actions.appendChild(delBtn);
+    actions.appendChild(closeBtn);
+
+    $('#modal').hidden = false;
+
+    /* decode the signature now so "Save PNG" can run inside the tap itself */
+    if (rec.signature) ensureRecordSignature(rec, function () {});
+
+    function kv(k, v) {
+      return '<div class="dkv"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+    }
+  }
+
+  function membershipLabel(key, f) {
+    if (key === 'blue') return 'Blue 10%';
+    if (key === 'red') return 'Red 15%';
+    if (key === 'black') return 'Black 20%';
+    return f.none || '—';
+  }
+
+  function ensureRecordSignature(rec, cb) {
+    if (!rec.signature) { cb(null); return; }
+    if (state.lastLoadedSig === rec.signature && state.sigImg && state.sigImg.complete) {
+      cb(state.sigImg);
+      return;
+    }
+    var img = new global.Image();
+    img.onload = function () { state.sigImg = img; state.lastLoadedSig = rec.signature; cb(img); };
+    img.onerror = function () { cb(null); };
+    img.src = rec.signature;
+  }
+
+  function closeModal() {
+    $('#modal').hidden = true;
+    $('#modal-body').innerHTML = '';
+    $('#modal-actions').innerHTML = '';
+  }
+
+  /* ---------------- tabs / language ---------------- */
+
+  function setTab(name) {
+    if (['menu', 'form', 'saved'].indexOf(name) < 0) name = 'menu';
+    state.tab = name;
+    ['menu', 'form', 'saved'].forEach(function (k) {
+      var view = $('#view-' + k);
+      if (view) view.hidden = k !== name;
+    });
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ssSet('juno.tab', name);
+    if (name === 'saved') loadSaved();
+    if (name === 'form' && pad.ready) pad.resize();
+    if (global.scrollTo) global.scrollTo(0, 0);
+  }
+
+  function setLang(code) {
+    if (!D[code]) return;
+    state.lang = code;
+    lsSet('juno.lang', code);
+    applyI18n(document);
+    renderLangButtons();
+    renderMenu();
+    renderMembership();
+    buildRows();
+    syncInputs();
+    recalcAll();
+    renderSaved();
+    updateSignState(pad.hasInk());
+    var resetBtn = $('#btn-reset');
+    if (resetBtn && !resetBtn.dataset.armed) resetBtn.textContent = T('form.reset');
+    $('#saved-sub').textContent = T('saved.sub') + (state.savedTotal ? '  ·  ' + fill(T('saved.countFmt'), { n: state.savedTotal }) : '');
+  }
+
+  /* ---------------- events ---------------- */
+
+  function bindEvents() {
+    $$('.lang').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+
+    $$('[data-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.getAttribute('data-add') === '1' ? state.rows1 : state.rows2;
+        n.push(newRow());
+        buildTable(b.getAttribute('data-add') === '1' ? 1 : 2);
+        recalcAll();
+        saveDraftSoon();
+      });
+    });
+
+    ['rows1', 'rows2'].forEach(function (id) {
+      var host = document.getElementById(id);
+      if (!host) return;
+      host.addEventListener('input', onRowsInput);
+      host.addEventListener('change', onRowsChange);
+      host.addEventListener('click', onRowsClick);
+    });
+
+    $('#f-customer').addEventListener('input', function (e) {
+      state.customer = e.target.value;
+      if (!state.signNameTouched) {
+        state.signName = e.target.value;
+        $('#f-signname').value = e.target.value;
+      }
+      saveDraftSoon();
+    });
+
+    $('#f-designer').addEventListener('input', function (e) {
+      state.designer = e.target.value;
+      saveDraftSoon();
+    });
+
+    $('#f-date').addEventListener('change', function (e) {
+      state.date = e.target.value || isoToday();
+      renderDocDate();
+      saveDraftSoon();
+    });
+
+    $('#f-signname').addEventListener('input', function (e) {
+      state.signName = e.target.value;
+      state.signNameTouched = true;
+      saveDraftSoon();
+    });
+
+    $('#f-memo').addEventListener('input', function (e) {
+      state.memo = e.target.value;
+      saveDraftSoon();
+    });
+
+    $('#f-ack').addEventListener('change', function (e) {
+      state.ack = e.target.checked;
+      saveDraftSoon();
+    });
+
+    ['regular', 'premium', 'package'].forEach(function (key) {
+      var el = $('#pay-' + key);
+      if (!el) return;
+      el.addEventListener('input', function (e) {
+        state.pay[key] = parseMoney(e.target.value);
+        if (key === 'premium') state.pay.premiumAuto = false;
+        recalcAll();
+        saveDraftSoon();
+      });
+      el.addEventListener('blur', function (e) {
+        var v = parseMoney(e.target.value);
+        e.target.value = v ? nf(v) : '';
+      });
+    });
+
+    $('#statement').addEventListener('submit', function (e) {
+      e.preventDefault();
+      saveRecord();
+    });
+
+    /* Enter moves to the next field instead of submitting the statement */
+    $('#statement').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var t = e.target;
+      if (!t || t.tagName !== 'INPUT' || t.type === 'checkbox') return;
+      e.preventDefault();
+      var inputs = $$('#statement input').filter(function (i) { return i.type !== 'checkbox' && !i.hidden; });
+      var idx = inputs.indexOf(t);
+      if (idx >= 0 && inputs[idx + 1]) inputs[idx + 1].focus();
+      else t.blur();
+    });
+
+    $('#btn-png').addEventListener('click', function () {
+      if (!pad.hasInk() || !state.signature) {
+        toast(T('toast.needSign'));
+        return;
+      }
+      exportStatement(buildRecord(), function () { toast(T('toast.exported')); });
+    });
+
+    $('#btn-reset').addEventListener('click', function () {
+      var btn = $('#btn-reset');
+      var armed = btn.dataset.armed === '1';
+      if (!armed) {
+        btn.dataset.armed = '1';
+        btn.textContent = T('toast.confirmReset');
+        setTimeout(function () {
+          if (btn.dataset.armed) {
+            delete btn.dataset.armed;
+            btn.textContent = T('form.reset');
+          }
+        }, 3200);
+        return;
+      }
+      delete btn.dataset.armed;
+      btn.textContent = T('form.reset');
+      doReset();
+    });
+
+    $('#pad-clear').addEventListener('click', function () {
+      pad.clear();
+      toast(T('toast.cleared'));
+    });
+
+    $('#btn-refresh').addEventListener('click', loadSaved);
+    $('#modal-close').addEventListener('click', closeModal);
+    $('#modal').addEventListener('click', function (e) {
+      if (e.target === $('#modal')) closeModal();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && state.tab === 'saved') loadSaved();
+    });
+
+    var lastScrolled = false;
+    global.addEventListener('scroll', function () {
+      var on = (global.scrollY || 0) > 36;
+      if (on !== lastScrolled) {
+        lastScrolled = on;
+        document.body.classList.toggle('scrolled', on);
+      }
+    }, { passive: true });
+  }
+
+  /* ---------------- start ---------------- */
+
+  function init() {
+    state.rows1 = [newRow(), newRow(), newRow()];
+    state.rows2 = [newRow(), newRow()];
+
+    restoreDraft();
+
+    applyI18n(document);
+    renderLangButtons();
+    renderMenu();
+    renderMembership();
+    buildRows();
+    syncInputs();
+    recalcAll();
+    bindEvents();
+    pad.init();
+    updateSignState(false);
+    setTab(state.tab);
+    $('#saved-sub').textContent = T('saved.sub');
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (pad.ready) pad.redraw(); });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="JUNO 내역서">
+<title>JUNO HAIR 시술 내역서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="topbar-in">
+    <div class="lockup">
+      <div class="lk-top">
+        <svg class="lk-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="lk-brand">JUNO HAIR</span>
+        <span class="lk-x">×</span>
+        <span class="lk-name">박사무엘</span>
+      </div>
+      <div class="lk-sub">
+        <span>STYLIST SAMUEL PARK</span>
+        <span class="lk-dot">·</span>
+        <span data-i18n="meta.place">명동예술극장점</span>
+      </div>
+    </div>
+
+    <div class="langs" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang" data-lang="ko">한국어</button>
+      <button type="button" class="lang" data-lang="en">English</button>
+      <button type="button" class="lang" data-lang="zh">中文</button>
+      <button type="button" class="lang" data-lang="ja">日本語</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" class="tab" data-tab="menu"><span class="ico">📋</span><span data-i18n="tabs.menu">메뉴</span></button>
+    <button type="button" class="tab" data-tab="form"><span class="ico">✍️</span><span data-i18n="tabs.form">내역서</span><span class="tab-count" id="tab-count" hidden></span></button>
+    <button type="button" class="tab" data-tab="saved"><span class="ico">📂</span><span data-i18n="tabs.saved">보관함</span></button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ===================== 1. MENU ===================== -->
+  <section class="view" id="view-menu">
+    <header class="hero">
+      <p class="kicker">JUNO HAIR · MYEONGDONG</p>
+      <h1 class="display" data-i18n="menu.title">메뉴 &amp; 가격표</h1>
+      <p class="hero-sub" data-i18n="menu.sub"></p>
+      <div class="orn" aria-hidden="true"><i></i><span></span><i></i></div>
+    </header>
+
+    <div class="panel price-panel">
+      <ul class="price-list" id="price-list"></ul>
+      <p class="fine" id="price-note"></p>
+      <p class="member-line" id="member-line"></p>
+    </div>
+
+    <div class="section-title">
+      <span class="sec-meta">HAIR CLINIC</span>
+      <h2 data-i18n="menu.clinicTitle"></h2>
+    </div>
+    <div class="clinic-grid" id="clinic-grid"></div>
+
+    <div class="section-title">
+      <span class="sec-meta">CARE PROCESS</span>
+      <h2 id="care-title"></h2>
+    </div>
+    <div class="care-grid" id="care-grid"></div>
+  </section>
+
+  <!-- ===================== 2. STATEMENT ===================== -->
+  <section class="view" id="view-form" hidden>
+    <form class="doc" id="statement" novalidate autocomplete="off">
+      <div class="doc-head">
+        <div class="doc-brand">
+          <div class="lk-top">
+            <svg class="lk-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+              <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+              <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            </svg>
+            <span class="lk-brand">JUNO HAIR</span>
+            <span class="lk-x">×</span>
+            <span class="lk-name">박사무엘</span>
+          </div>
+          <div class="lk-sub">
+            <span>STYLIST SAMUEL PARK</span>
+            <span class="lk-dot">·</span>
+            <span data-i18n="meta.place"></span>
+          </div>
+        </div>
+        <div class="doc-id">
+          <h1 data-i18n="form.title">상세 시술 내역서</h1>
+          <p class="doc-date" id="doc-date"></p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <label class="field">
+          <span class="lbl"><span data-i18n="form.customer">고객명</span> <em class="req" data-i18n="form.required"></em></span>
+          <input id="f-customer" type="text" enterkeyhint="next" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="lbl"><span data-i18n="form.designer">디자이너</span> <em class="req" data-i18n="form.required"></em></span>
+          <input id="f-designer" type="text" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="member-bar">
+        <span class="lbl" data-i18n="form.membership">준오 멤버십</span>
+        <div class="chips" id="member-chips"></div>
+      </div>
+
+      <section class="tbl">
+        <div class="tbl-head">
+          <h3 data-i18n="form.table1Title"></h3>
+          <button type="button" class="ghost" data-add="1">＋ <span data-i18n="form.addRow"></span></button>
+        </div>
+        <div class="thead" id="thead1"></div>
+        <div class="rows" id="rows1"></div>
+        <div class="tfoot">
+          <span data-i18n="form.subtotal"></span>
+          <strong><span id="sub1">0</span><span class="u" data-i18n="form.unit"></span></strong>
+        </div>
+      </section>
+
+      <section class="tbl">
+        <div class="tbl-head">
+          <h3 data-i18n="form.table2Title"></h3>
+          <button type="button" class="ghost" data-add="2">＋ <span data-i18n="form.addRow"></span></button>
+        </div>
+        <div class="thead" id="thead2"></div>
+        <div class="rows" id="rows2"></div>
+        <div class="tfoot">
+          <span data-i18n="form.subtotal"></span>
+          <strong><span id="sub2">0</span><span class="u" data-i18n="form.unit"></span></strong>
+        </div>
+      </section>
+
+      <div class="grand">
+        <span class="lbl" data-i18n="form.totalTreatment"></span>
+        <strong><span id="total-treatment">0</span><span class="u" data-i18n="form.unit"></span></strong>
+      </div>
+
+      <div class="pay-wrap">
+        <div class="pay-card">
+          <div class="pay-head">
+            <div data-i18n="form.payment">결제 내역</div>
+            <div data-i18n="form.amount">금액</div>
+          </div>
+          <label class="pay-row">
+            <span class="lbl" data-i18n="form.regular">일반 결제</span>
+            <span class="moneybox"><input class="in num" id="pay-regular" inputmode="numeric" autocomplete="off"><span class="unit" data-i18n="form.unit"></span></span>
+          </label>
+          <label class="pay-row">
+            <span class="lbl" data-i18n="form.premiumPay">프리미엄 회원권 결제</span>
+            <span class="moneybox"><input class="in num" id="pay-premium" inputmode="numeric" autocomplete="off"><span class="unit" data-i18n="form.unit"></span></span>
+          </label>
+          <label class="pay-row">
+            <span class="lbl" data-i18n="form.packagePay">프리미엄 횟수권 결제</span>
+            <span class="moneybox"><input class="in num" id="pay-package" inputmode="numeric" autocomplete="off"><span class="unit" data-i18n="form.unit"></span></span>
+          </label>
+          <div class="pay-row total">
+            <span class="lbl" data-i18n="form.totalPay">금일 결제 총 금액</span>
+            <strong><span id="pay-total">0</span><span class="u" data-i18n="form.unit"></span></strong>
+          </div>
+        </div>
+
+        <div class="notes-card">
+          <p data-i18n="form.note1"></p>
+          <p data-i18n="form.note2"></p>
+          <label class="ackline">
+            <input type="checkbox" id="f-ack">
+            <span data-i18n="form.ack">고객 확인</span>
+          </label>
+          <div class="memo-wrap">
+            <div class="memo-lbl" data-i18n="form.memo">메모</div>
+            <textarea id="f-memo" class="memo" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <p class="agree" data-i18n="form.agreement">위의 내용을 충분히 설명 들었고 확인하였습니다.</p>
+
+        <div class="sign-meta">
+          <label class="field">
+            <span class="lbl" data-i18n="form.date">날짜</span>
+            <input type="date" id="f-date">
+          </label>
+          <label class="field">
+            <span class="lbl"><span data-i18n="form.signName">성명</span> <em class="req" data-i18n="form.required"></em></span>
+            <input id="f-signname" type="text" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="padwrap" id="padwrap">
+          <canvas id="pad" aria-label="Signature pad"></canvas>
+          <span class="pad-hint" id="pad-hint" data-i18n="form.signHint">여기에 서명해 주세요</span>
+        </div>
+        <div class="pad-foot">
+          <span class="sign-state" id="sign-state"></span>
+          <button type="button" class="ghost solid" id="pad-clear" data-i18n="form.clear">지우기</button>
+        </div>
+
+        <p class="fine legal" data-i18n="form.legal"></p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="btn-save">💾 <span data-i18n="form.save">내역서 저장하기</span></button>
+        <button type="button" class="btn btn-gold" id="btn-png">🖼️ <span data-i18n="form.export">서명 포함 이미지로 저장</span></button>
+        <button type="button" class="btn btn-ghost" id="btn-reset" data-i18n="form.reset">새로 작성</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===================== 3. SAVED ===================== -->
+  <section class="view" id="view-saved" hidden>
+    <div class="saved-head">
+      <h1 data-i18n="saved.title">서명 보관함</h1>
+      <button type="button" class="ghost solid" id="btn-refresh">↻ <span data-i18n="saved.refresh">새로고침</span></button>
+    </div>
+    <p class="saved-sub" id="saved-sub"></p>
+    <p class="device-note" data-i18n="saved.device"></p>
+    <div class="saved-grid" id="saved-list"></div>
+    <p class="empty" id="saved-empty" hidden></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a id="dl" download hidden></a>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
