@@ -155,15 +155,6 @@
       var tab = $('.tab[data-tab="' + key + '"]');
       if (tab) tab.textContent = labels[i];
     });
-
-    var index = $('#m-index');
-    if (index) {
-      index.textContent = '';
-      labels.forEach(function (label, i) {
-        if (i) index.appendChild(el('em', '', '·'));
-        index.appendChild(document.createTextNode(label));
-      });
-    }
   }
 
   function renderLangs() {
