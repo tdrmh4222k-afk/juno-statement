@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16110b">
+<meta name="description" content="JUNO HAIR 명동예술극장점 · 박사무엘 스타일리스트 시그니처 스타일 메뉴판 — Men's &amp; Women's Hair Lookbook">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-title" content="JUNO 스타일">
+<title>JUNO HAIR · 스타일 메뉴판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Noto+Serif+KR:wght@200;300;400;600&amp;family=Noto+Serif+JP:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261204s1">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+
+<header class="top" id="top-bar">
+  <div class="top-in">
+    <a class="lockup" href="#top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+      </svg>
+      <span class="brand">JUNO HAIR</span>
+      <span class="x">×</span>
+      <span class="name">박사무엘</span>
+    </a>
+
+    <div class="langs" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang" data-lang="ko">한국어</button>
+      <button type="button" class="lang" data-lang="en">English</button>
+      <button type="button" class="lang" data-lang="zh">中文</button>
+      <button type="button" class="lang" data-lang="ja">日本語</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <nav class="tabs" aria-label="Gender filter">
+      <button type="button" class="tab is-on" data-gender="all" id="tab-all"></button>
+      <button type="button" class="tab" data-gender="men" id="tab-men"></button>
+      <button type="button" class="tab" data-gender="women" id="tab-women"></button>
+    </nav>
+    <div class="chips" aria-label="Service filter">
+      <button type="button" class="chip is-on" data-tag="all" id="chip-all"></button>
+      <button type="button" class="chip" data-tag="cut" id="chip-cut"></button>
+      <button type="button" class="chip" data-tag="perm" id="chip-perm"></button>
+      <button type="button" class="chip" data-tag="color" id="chip-color"></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cover" aria-labelledby="s-title">
+    <div class="cover-in">
+      <span class="wm" aria-hidden="true">style lookbook</span>
+      <div class="cover-copy">
+        <p class="kicker" id="s-kicker">JUNO HAIR · MYEONGDONG ARTS THEATER</p>
+        <h1 class="display" id="s-title">스타일 메뉴판</h1>
+        <p class="hero-sub" id="s-sub"></p>
+        <div class="orn" aria-hidden="true"><i></i><span></span><i></i></div>
+      </div>
+
+      <div class="cover-stats">
+        <div class="stat">
+          <span class="stat-num">11</span>
+          <span class="stat-label" id="stat-men"></span>
+        </div>
+        <div class="stat-sep" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num">14</span>
+          <span class="stat-label" id="stat-women"></span>
+        </div>
+        <div class="stat-sep" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num">@mu_lllllle</span>
+          <span class="stat-label" id="stat-curated"></span>
+        </div>
+      </div>
+    </div>
+    <p class="cover-sign">JUNO HAIR <span class="x">×</span> <span class="name">박사무엘</span> <span class="sign-rule"></span> SIGNATURE PORTFOLIO</p>
+  </section>
+
+  <section class="gallery-wrap" aria-live="polite">
+    <div class="section-head" id="section-head">
+      <p class="section-kicker" id="g-kicker"></p>
+      <h2 class="section-title" id="g-title"></h2>
+      <p class="section-count" id="g-count"></p>
+    </div>
+    <div class="grid" id="style-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <p class="foot-brand">JUNO HAIR × 박사무엘</p>
+      <p class="foot-sub" id="foot-sub"></p>
+      <div class="foot-links">
+        <a class="foot-btn" href="../menu/" id="foot-menu"></a>
+        <a class="foot-btn is-gold" href="../bio/" id="foot-book"></a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Floating Pick Bar -->
+<div class="pick-bar" id="pick-bar" hidden>
+  <div class="pick-bar-in">
+    <span class="pick-bar-text" id="pick-bar-text"></span>
+    <div class="pick-bar-actions">
+      <button type="button" class="pick-clear" id="pick-clear"></button>
+      <button type="button" class="pick-compare" id="pick-compare"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Lightbox Modal -->
+<div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="md-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-media">
+      <img id="md-img" src="" alt="">
+      <button type="button" class="nav-arrow prev" id="md-prev" aria-label="Previous">‹</button>
+      <button type="button" class="nav-arrow next" id="md-next" aria-label="Next">›</button>
+    </div>
+    <div class="modal-body">
+      <p class="md-meta" id="md-meta"></p>
+      <h2 class="md-title" id="md-title"></h2>
+      <p class="md-en" id="md-en"></p>
+      <p class="md-desc" id="md-desc"></p>
+      <div class="md-point-box">
+        <p class="md-point-label" id="md-point-label"></p>
+        <p class="md-point" id="md-point"></p>
+      </div>
+      <div class="md-actions">
+        <button type="button" class="md-pick-btn" id="md-pick-btn"></button>
+        <a class="md-ig-link" id="md-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Compare Modal -->
+<div class="modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-title" hidden>
+  <div class="modal-backdrop" data-close-cmp></div>
+  <div class="compare-card">
+    <div class="compare-head">
+      <h2 class="compare-title" id="cmp-title"></h2>
+      <button type="button" class="modal-close is-inline" data-close-cmp aria-label="Close">×</button>
+    </div>
+    <div class="compare-grid" id="compare-grid"></div>
+  </div>
+</div>
+
+<script src="styles.js?v=20261204s1"></script>
+</body>
+</html>
