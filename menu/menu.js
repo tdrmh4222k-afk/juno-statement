@@ -18,7 +18,7 @@
   /* Hair clinic visuals, in the order of the clinic entries in data.js.
      products: in-salon products cropped from the salon's own product photos. */
   var CLINIC_IMG = [
-    { src: 'assets/clinic-bunyadi.jpg', w: 622, h: 467, kicker: 'BASIC CARE', products: [] },
+    { src: 'assets/clinic-bunyadi.jpg', w: 520, h: 390, kicker: 'BASIC CARE', products: [] },
     {
       src: 'assets/clinic-shiseido.jpg', w: 1322, h: 991, kicker: 'DEEP REPAIR',
       products: ['shiseido-offclear', 'shiseido-uptex', 'shiseido-infill']
