@@ -440,7 +440,7 @@ main { display: block; }
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
-.clinic-body { padding-top: 16px; display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; }
+.clinic-body { padding-top: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; }
 .clinic-kicker {
   font-size: 9px;
   font-weight: 600;
@@ -450,13 +450,13 @@ main { display: block; }
 }
 .clinic h3 {
   font-family: var(--serif);
-  font-size: clamp(22px, 2.6vw, 26px);
+  font-size: clamp(22px, 2.6vw, 27px);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.2;
 }
 .clinic-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--gold);
@@ -464,37 +464,65 @@ main { display: block; }
 }
 .clinic-body p.clinic-desc {
   margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.85;
   color: var(--ink-2);
 }
 
-.clinic-body .lineup-label { margin-top: auto; padding-top: 14px; }
-
-.clinic-lineup {
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
+/* small caps label used across the consultation layer */
+.micro {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  text-transform: uppercase;
 }
-.clinic-lineup figure {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 62px;
-  margin: 0;
-  padding: 5px 4px;
-  background: #ffffff;
-  border: 1px solid var(--hair-gold-2);
+
+.clinic-block { margin-top: 4px; }
+.clinic-block p { font-size: 13.5px; line-height: 1.85; color: var(--ink-2); }
+.clinic-block--bar { position: relative; padding-left: 15px; margin-top: 8px; }
+.clinic-block--bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  bottom: 3px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold-lt), rgba(168, 133, 78, 0.12));
+}
+
+.lineup-block { margin-top: auto; padding-top: 16px; }
+.lineup-block .lineup-label { margin: 0 0 8px; }
+.clinic-lineup { display: flex; flex-direction: column; }
+.clinic-lineup li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--hair-2);
+}
+.clinic-lineup li:first-child { border-top: 0; padding-top: 0; }
+.clinic-lineup .tile {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 38px;
+  padding: 3px;
+  background: #ffffff;
+  border: 1px solid var(--hair-gold-2);
 }
-.clinic-lineup img {
+.clinic-lineup .tile img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
 }
+.clinic-lineup .prod-name { font-size: 12.5px; }
+.clinic-lineup .prod-role { font-size: 12px; }
 
 /* ---------------- rituals ---------------- */
 
@@ -524,23 +552,93 @@ main { display: block; }
   text-transform: uppercase;
 }
 
+/* ---------------- consultation block ---------------- */
+
+.consult {
+  display: grid;
+  gap: clamp(22px, 3.2vw, 32px);
+  margin-bottom: clamp(30px, 4vw, 42px);
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 34px);
+  background: rgba(255, 253, 249, 0.66);
+  border: 1px solid var(--hair-gold-2);
+}
+
+@media (min-width: 820px) {
+  .consult {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .consult-block--bar { padding-left: clamp(20px, 2.4vw, 28px); }
+}
+
+.consult-block { min-width: 0; }
+.consult-block--bar { position: relative; padding-left: 18px; }
+.consult-block--bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  bottom: 2px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(168, 133, 78, 0.12));
+}
+
+.consult-head {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.35;
+  margin-bottom: 11px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags li {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  border: 1px solid var(--hair-gold);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(255, 253, 249, 0.7);
+}
+
+.consult-text { font-size: 13.5px; line-height: 1.95; color: var(--ink-2); }
+
+/* ---------------- signature line ---------------- */
+
+.lineup-band {
+  margin-bottom: clamp(28px, 3.6vw, 42px);
+  padding-bottom: clamp(20px, 2.6vw, 28px);
+  border-bottom: 1px solid var(--hair-2);
+}
+.lineup-band .lineup-label { margin-top: 0; }
+
 .lineup {
-  margin-top: 8px;
+  margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  gap: 8px;
 }
 .lineup--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .lineup figure {
+  position: relative;
   margin: 0;
-  height: 94px;
-  padding: 7px 5px;
+  height: 108px;
+  padding: 10px 8px 8px;
   background: #ffffff;
   border: 1px solid var(--hair-gold-2);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.lineup .pn {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
 }
 .lineup img {
   max-width: 100%;
@@ -548,6 +646,41 @@ main { display: block; }
   width: auto;
   height: auto;
   object-fit: contain;
+}
+
+.prod-list { display: grid; grid-template-columns: 1fr; margin-top: clamp(14px, 2vw, 20px); }
+@media (min-width: 760px) {
+  .prod-list { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 54px); }
+}
+
+.prod {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--hair-2);
+}
+.prod:first-child { border-top: 0; padding-top: 4px; }
+@media (min-width: 760px) {
+  .prod:nth-child(2) { border-top: 0; padding-top: 4px; }
+}
+.prod-n {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  padding-top: 4px;
+}
+.prod-txt { min-width: 0; }
+.prod-name { font-size: 14px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.4; }
+.prod-role { margin-top: 3px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.prod-ing {
+  margin-top: 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
 }
 
 .ritual-body { min-width: 0; }
@@ -570,8 +703,8 @@ main { display: block; }
 .steps li {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
-  gap: 12px;
-  padding: 13px 0;
+  gap: 14px;
+  padding: 16px 0;
   border-top: 1px solid var(--hair-2);
   background-image: linear-gradient(
     to right,
@@ -591,8 +724,26 @@ main { display: block; }
   padding-top: 3px;
 }
 
-.s-name { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.45; }
-.s-desc { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.s-name { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.45; }
+.s-desc { display: block; margin-top: 5px; font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+.s-why {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+  padding-left: 12px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.s-why::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--gold-lt);
+}
 .steps li.solo .s-name { font-weight: 500; }
 
 /* ---------------- footer ---------------- */
@@ -630,11 +781,18 @@ main { display: block; }
   .price-name { font-size: 14px; }
   .price-amount { font-size: 14.5px; }
   .dotline { transform: translateY(-3px); }
-  .steps li { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; background-image: linear-gradient(to right, transparent 37px, rgba(168,133,78,.22) 37px, rgba(168,133,78,.22) 38px, transparent 38px); }
-  .s-name { font-size: 13.5px; }
-  .s-desc { font-size: 12px; }
-  .lineup figure { height: 78px; padding: 6px 4px; }
+  .steps { margin-top: 12px; }
+  .steps li { grid-template-columns: 38px minmax(0, 1fr); gap: 11px; padding: 15px 0; background-image: linear-gradient(to right, transparent 37px, rgba(168,133,78,.22) 37px, rgba(168,133,78,.22) 38px, transparent 38px); }
+  .s-name { font-size: 14.5px; }
+  .s-desc { font-size: 13px; }
+  .s-why { font-size: 13px; margin-top: 9px; }
+  .lineup figure { height: 84px; padding: 8px 5px 6px; }
   .lineup { gap: 5px; }
+  .prod { grid-template-columns: 26px minmax(0, 1fr); gap: 9px; }
+  .prod-role { font-size: 13px; }
+  .consult { padding: 20px 18px 22px; }
+  .consult-block--bar { padding-left: 15px; }
+  .clinic-body p.clinic-desc, .clinic-block p { font-size: 14px; }
 }
 
 /* ---------------- print ---------------- */
