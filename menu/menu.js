@@ -10,6 +10,7 @@
   var D = global.JUNO_I18N || {};
   var C = global.JUNO_CARE || {};
   var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var ASSET_V = '?v=20261204h';
 
   /* Section tabs + hero index, per language (short navigational labels). */
   var NAV = {
@@ -97,7 +98,7 @@
 
       var fig = el('figure', 'media');
       var img = document.createElement('img');
-      img.src = meta.src || '';
+      img.src = meta.src ? meta.src + ASSET_V : '';
       img.alt = item.n + ' — ' + (item.t || '');
       if (meta.w) { img.width = meta.w; img.height = meta.h; }
       img.loading = 'lazy';
@@ -138,7 +139,7 @@
 
           var tile = el('span', 'tile');
           var pImg = document.createElement('img');
-          pImg.src = 'assets/products/' + name + '.png';
+          pImg.src = 'assets/products/' + name + '.png' + ASSET_V;
           pImg.alt = '';
           pImg.loading = 'lazy';
           pImg.decoding = 'async';
@@ -188,6 +189,7 @@
     host.appendChild(prin);
   }
 
+  /* Signature line as lookbook cards: product cut, number, name, role, key ingredient. */
   function renderLineup(hostSel, images, data, ui, signatureLabel) {
     var host = $(hostSel);
     if (!host) return;
@@ -195,36 +197,30 @@
     if (!images || !images.length) return;
 
     host.appendChild(el('p', 'lineup-label', signatureLabel || ''));
+    var products = (data && data.products) || [];
     var strip = el('div', 'lineup' + (images.length > 4 ? ' lineup--5' : ''));
+
     images.forEach(function (name, i) {
-      var fig = el('figure');
+      var p = products[i] || {};
+      var card = el('article', 'pcard');
+
+      var fig = el('figure', 'pcard-media');
       var img = document.createElement('img');
-      img.src = 'assets/products/' + name + '.png';
-      img.alt = '';
+      img.src = 'assets/products/' + name + '.png' + ASSET_V;
+      img.alt = p.n || '';
       img.loading = 'lazy';
       img.decoding = 'async';
       fig.appendChild(img);
       fig.appendChild(el('span', 'pn', pad(i + 1)));
-      strip.appendChild(fig);
+
+      card.appendChild(fig);
+      if (p.n) card.appendChild(el('h4', 'pcard-name', p.n));
+      if (p.role) card.appendChild(el('p', 'pcard-role', p.role));
+      if (p.ing) card.appendChild(el('p', 'pcard-ing', (ui.ingredient || '') + ' · ' + p.ing));
+      strip.appendChild(card);
     });
+
     host.appendChild(strip);
-
-    var products = (data && data.products) || [];
-    if (products.length) {
-      var ul = el('ul', 'prod-list');
-      products.forEach(function (p, i) {
-        var li = el('li', 'prod');
-        li.appendChild(el('span', 'prod-n', pad(i + 1)));
-
-        var txt = el('div', 'prod-txt');
-        txt.appendChild(el('p', 'prod-name', p.n || ''));
-        if (p.role) txt.appendChild(el('p', 'prod-role', p.role));
-        if (p.ing) txt.appendChild(el('p', 'prod-ing', (ui.ingredient || '') + ' · ' + p.ing));
-        li.appendChild(txt);
-        ul.appendChild(li);
-      });
-      host.appendChild(ul);
-    }
   }
 
   function renderSteps(listSel, steps, countSel, M, whyList) {
@@ -263,6 +259,24 @@
     });
   }
 
+  /* Cover contents list: numbers + the same navigational labels as the tabs. */
+  function renderContents() {
+    var ul = $('#m-contents');
+    if (!ul) return;
+    var labels = NAV[lang] || NAV.ko;
+    var keys = ['price', 'clinic', 'scalp', 'headspa'];
+    ul.textContent = '';
+    keys.forEach(function (key, i) {
+      var li = el('li');
+      var a = document.createElement('a');
+      a.href = '#' + key;
+      a.appendChild(el('i', '', pad(i + 1)));
+      a.appendChild(el('span', '', labels[i]));
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
   function renderLangs() {
     $$('.lang').forEach(function (btn) {
       var on = btn.getAttribute('data-lang') === lang;
@@ -296,7 +310,15 @@
     text('#m-scalp-title', M.scalpTitle || '');
     text('#m-headspa-title', M.headSpaTitle || '');
 
+    /* The stylist's name reads in the client's script: 한글 for Korean,
+       the roman form already used in the footer for everyone else. */
+    var displayName = lang === 'ko' ? '박사무엘' : 'Samuel Park';
+    $$('.lockup .name, .foot-brand .name, .cover-sign .name').forEach(function (node) {
+      node.textContent = displayName;
+    });
+
     renderNav();
+    renderContents();
     renderPrices(M);
     renderClinic(M, care, ui);
 
@@ -324,8 +346,9 @@
   var sectionIds = ['price', 'clinic', 'scalp', 'headspa'];
 
   function updateActiveTab() {
+    var bar = $('#top-bar');
     var current = sectionIds[0];
-    var mark = 130;
+    var mark = (bar ? bar.offsetHeight : 96) + 24;
     sectionIds.forEach(function (id) {
       var node = document.getElementById(id);
       if (!node) return;
@@ -336,11 +359,21 @@
     });
   }
 
+  /* The header rides over the dark cover, then turns to ivory paper. */
+  function syncHeader() {
+    var bar = $('#top-bar');
+    var cover = $('.cover');
+    if (!bar) return;
+    var edge = cover ? cover.offsetHeight - bar.offsetHeight - 8 : 200;
+    bar.classList.toggle('is-solid', global.scrollY > edge);
+  }
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     global.requestAnimationFrame(function () {
+      syncHeader();
       updateActiveTab();
       ticking = false;
     });
@@ -352,9 +385,10 @@
     });
 
     render();
+    syncHeader();
     updateActiveTab();
     global.addEventListener('scroll', onScroll, { passive: true });
-    global.addEventListener('resize', updateActiveTab);
+    global.addEventListener('resize', function () { syncHeader(); updateActiveTab(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
