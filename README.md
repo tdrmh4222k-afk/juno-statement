@@ -19,6 +19,12 @@
 | `store.js` | 보관함 저장소 (IndexedDB) — 미니앱의 Flask API를 대신합니다 |
 | `icon-*.png`, `favicon-32.png` | 홈 화면 아이콘 |
 
+## 배포 (GitHub Pages)
+
+- 게시 주소: `https://tdrmh4222k-afk.github.io/Juno-stantement/` (시술 내역서), `…/menu/` (고객용 메뉴판)
+- GitHub Pages 소스는 **`gh-pages` 브랜치 `/`** 이고, `main` 은 같은 내용을 유지하는 사본입니다.
+  파일을 고칠 때는 **두 브랜치에 모두 푸시**해야 사이트에 반영됩니다.
+
 ## 받는 사람에게
 
 - 아이패드 사파리에서 주소를 연 뒤 **공유 → 홈 화면에 추가**로 두면 앱처럼 바로 열 수 있습니다.
