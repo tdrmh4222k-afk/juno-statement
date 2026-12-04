@@ -1,6 +1,6 @@
 /* JUNO HAIR Myeongdong — 박사무엘 designer link page.
    Ivory paper, charcoal ink, champagne gold hairlines.
-   One column, one portrait, seven ways to reach him. */
+   One column, one portrait, eight ways to reach him. */
 
 :root {
   --ivory: #faf7f2;
@@ -390,6 +390,19 @@ h1 {
 .btn--primary .chev { color: rgba(228, 205, 164, 0.85); }
 .btn--primary:hover .chev { color: #f0dcb6; }
 
+/* global booking: charcoal medal, champagne globe */
+
+.btn--global { border-color: rgba(168, 133, 78, 0.44); }
+.btn--global .ico {
+  border-color: rgba(201, 174, 126, 0.55);
+  background: linear-gradient(160deg, #2b2721 0%, #17140f 100%);
+  color: #e4cda4;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 6px 14px -10px rgba(26, 24, 22, 0.55);
+}
+.btn--global .ico svg { width: 20px; height: 20px; }
+
 /* wechat button: same row, still a button element */
 
 button.btn {
@@ -588,8 +601,9 @@ button.btn {
 .links > *:nth-child(4) { animation-delay: .28s; }
 .links > *:nth-child(5) { animation-delay: .34s; }
 .links > *:nth-child(6) { animation-delay: .40s; }
-.staff { animation-delay: .46s; }
-.foot { animation-delay: .52s; }
+.links > *:nth-child(7) { animation-delay: .46s; }
+.staff { animation-delay: .52s; }
+.foot { animation-delay: .58s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
