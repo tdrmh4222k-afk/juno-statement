@@ -18,10 +18,11 @@
 | `app.js` | 화면 로직, 서명 패드, PNG 렌더링 |
 | `store.js` | 보관함 저장소 (IndexedDB) — 미니앱의 Flask API를 대신합니다 |
 | `icon-*.png`, `favicon-32.png` | 홈 화면 아이콘 |
+| `bio/` | 박사무엘 디자이너 프로필 링크 페이지 (예약·메뉴·SNS·위챗 QR, 4개 국어) |
 
 ## 배포 (GitHub Pages)
 
-- 게시 주소: `https://tdrmh4222k-afk.github.io/Juno-stantement/` (시술 내역서), `…/menu/` (고객용 메뉴판)
+- 게시 주소: `https://tdrmh4222k-afk.github.io/Juno-stantement/` (시술 내역서), `…/menu/` (고객용 메뉴판), `…/bio/` (디자이너 링크 페이지)
 - GitHub Pages 소스는 **`gh-pages` 브랜치 `/`** 이고, `main` 은 같은 내용을 유지하는 사본입니다.
   파일을 고칠 때는 **두 브랜치에 모두 푸시**해야 사이트에 반영됩니다.
 
