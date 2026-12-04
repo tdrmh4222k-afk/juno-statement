@@ -199,7 +199,7 @@ main { display: block; }
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--script);
-  font-size: clamp(124px, 21vw, 300px);
+  font-size: clamp(124px, 16vw, 240px);
   line-height: 0.9;
   color: rgba(168, 133, 78, 0.13);
   white-space: nowrap;
