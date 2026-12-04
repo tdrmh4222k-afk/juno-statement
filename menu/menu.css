@@ -1172,6 +1172,13 @@ main { display: block; }
   .consult { padding: 22px 19px 24px; }
   .consult-block--bar { padding-left: 15px; }
   .member-line { font-size: 8.5px; letter-spacing: 0.16em; padding: 11px 16px; }
+  /* CJK price names are long: keep a name on one line beside its amount */
+  html[lang="ja"] .price-name,
+  html[lang="zh"] .price-name { font-size: 13.5px; word-break: keep-all; }
+  html[lang="ja"] .price-amount,
+  html[lang="zh"] .price-amount { font-size: 14.5px; }
+  html[lang="ja"] .price-row,
+  html[lang="zh"] .price-row { gap: 9px; }
   .plate-in { padding-left: 20px; padding-right: 20px; }
   .plate-in::before { inset: 6px; }
   .fine { font-size: 12px; }

@@ -10,7 +10,7 @@
   var D = global.JUNO_I18N || {};
   var C = global.JUNO_CARE || {};
   var LANGS = ['ko', 'en', 'zh', 'ja'];
-  var ASSET_V = '?v=20261204h';
+  var ASSET_V = '?v=20261204i';
 
   /* Section tabs + hero index, per language (short navigational labels). */
   var NAV = {
