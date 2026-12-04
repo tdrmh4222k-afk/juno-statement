@@ -251,10 +251,6 @@ main { display: block; }
 .orn i:last-child { background: linear-gradient(to left, rgba(168,133,78,0), var(--gold-lt)); }
 .orn span { width: 5px; height: 5px; border: 1px solid var(--gold); transform: rotate(45deg); flex: none; }
 
-.orn--left { justify-content: flex-start; margin: 8px 0 0; width: 100%; max-width: 100%; gap: 10px; }
-.orn--left i { display: block; flex: none; width: 46px; background: linear-gradient(to right, var(--gold-lt), rgba(168, 133, 78, 0)); }
-.orn--left span { margin-left: 0; border-color: var(--gold-lt); width: 4px; height: 4px; }
-
 /* ---------------- price ---------------- */
 
 .sec {
@@ -516,7 +512,6 @@ main { display: block; }
 .ritual-media { min-width: 0; }
 
 .media--portrait { aspect-ratio: 5 / 6; }
-.media--tall { aspect-ratio: 407 / 639; }
 .media--portrait::after { inset: 8px; border-color: rgba(255, 253, 249, 0.42); }
 
 .lineup-label {
