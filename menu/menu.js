@@ -292,6 +292,7 @@
     text('#m-member', M.memberLine || '');
     text('#m-clinic-kicker', M.clinicKicker || 'HAIR CLINIC');
     text('#m-clinic-title', M.clinicTitle || '');
+    text('#m-clinic-lead', ui.clinicLead || '');
     text('#m-scalp-title', M.scalpTitle || '');
     text('#m-headspa-title', M.headSpaTitle || '');
 

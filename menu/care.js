@@ -8,6 +8,7 @@
 window.JUNO_CARE = {
   "ko": {
     "ui": {
+      "clinicLead": "세 가지 클리닉은 손상의 깊이와 목적이 다릅니다. 오늘 모발 상태를 함께 확인한 뒤, 가장 맞는 하나를 골라 안내합니다.",
       "recommend": "추천 대상",
       "mechanism": "시술 원리",
       "inSalon": "IN-SALON LINE",
@@ -106,6 +107,7 @@ window.JUNO_CARE = {
 
   "en": {
     "ui": {
+      "clinicLead": "The three clinics differ in how deep they work and what they are for. We look at your hair together first, then recommend the one that fits.",
       "recommend": "RECOMMENDED FOR",
       "mechanism": "CLINICAL MECHANISM",
       "inSalon": "IN-SALON LINE",
@@ -204,6 +206,7 @@ window.JUNO_CARE = {
 
   "zh": {
     "ui": {
+      "clinicLead": "三种护理针对的受损深度与目的各不相同。先一起确认今天的发质状态，再为您挑选最合适的一种。",
       "recommend": "推荐对象",
       "mechanism": "护理原理",
       "inSalon": "IN-SALON LINE",
@@ -302,6 +305,7 @@ window.JUNO_CARE = {
 
   "ja": {
     "ui": {
+      "clinicLead": "3つのクリニックは、働きかける深さと目的が異なります。今日の髪の状態を一緒に確認してから、最適な一つをご提案します。",
       "recommend": "おすすめの方",
       "mechanism": "施術の原理",
       "inSalon": "IN-SALON LINE",

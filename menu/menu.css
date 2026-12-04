@@ -43,8 +43,15 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
   padding-bottom: calc(20px + env(safe-area-inset-bottom));
 }
+
+/* Korean breaks at word spaces, not inside a word */
+html[lang="ko"] body { word-break: keep-all; }
+/* Korean labels with Latin-style tracking look split apart */
+html[lang="ko"] .micro,
+html[lang="ko"] .prod-step { letter-spacing: 0.1em; }
 
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { list-style: none; padding: 0; }
@@ -377,17 +384,40 @@ main { display: block; }
   line-height: 1.2;
 }
 
+.sec-lead {
+  max-width: 660px;
+  margin: -6px 0 clamp(26px, 3.6vw, 38px);
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
 /* ---------------- clinic ---------------- */
 
 .clinic-grid {
   display: grid;
-  gap: clamp(26px, 3.4vw, 34px);
-}
-@media (min-width: 880px) {
-  .clinic-grid { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.6vw, 30px); }
+  align-items: start;
+  gap: clamp(30px, 4.4vw, 58px);
 }
 
-.clinic { display: flex; flex-direction: column; }
+/* One clinic per row: the client reads it in order, image beside the copy. */
+.clinic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.6vw, 26px);
+  align-items: start;
+}
+@media (min-width: 880px) {
+  .clinic {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(26px, 3.6vw, 48px);
+  }
+  .clinic .media { position: sticky; top: 120px; }
+}
+.clinic + .clinic {
+  padding-top: clamp(30px, 4vw, 52px);
+  border-top: 1px solid var(--hair-2);
+}
 
 .media {
   position: relative;
@@ -440,7 +470,7 @@ main { display: block; }
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
-.clinic-body { padding-top: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; }
+.clinic-body { display: flex; flex-direction: column; gap: 12px; padding-top: 2px; min-width: 0; }
 .clinic-kicker {
   font-size: 9px;
   font-weight: 600;
@@ -473,9 +503,9 @@ main { display: block; }
 .micro {
   display: block;
   margin-bottom: 7px;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   color: var(--gold);
   text-transform: uppercase;
 }
@@ -493,8 +523,19 @@ main { display: block; }
   background: linear-gradient(to bottom, var(--gold-lt), rgba(168, 133, 78, 0.12));
 }
 
-.lineup-block { margin-top: auto; padding-top: 16px; }
+.lineup-block { margin-top: 16px; }
 .lineup-block .lineup-label { margin: 0 0 8px; }
+.prod-name { display: block; }
+.prod-step {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
 .clinic-lineup { display: flex; flex-direction: column; }
 .clinic-lineup li {
   display: grid;
@@ -521,8 +562,8 @@ main { display: block; }
   height: auto;
   object-fit: contain;
 }
-.clinic-lineup .prod-name { font-size: 12.5px; }
-.clinic-lineup .prod-role { font-size: 12px; }
+.clinic-lineup .prod-name { font-size: 13px; }
+.clinic-lineup .prod-role { font-size: 12.5px; line-height: 1.7; }
 
 /* ---------------- rituals ---------------- */
 
