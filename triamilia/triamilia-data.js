@@ -20,7 +20,7 @@ window.TRIAMILIA_DATA = {
         { id: "routines", label: "고민별 추천 루틴" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "한 번의 시술보다, 매일 이어지는 홈케어",
+      why_title: "살롱 케어의 완성은, 매일 이어지는 홈케어입니다",
       why_desc: "샵에서의 케어가 시작이라면, 진짜 결을 지키는 건 집에서의 꾸준함이에요. 오늘의 윤기가 다음 방문까지 흐트러지지 않도록 살롱의 기준을 매일에 담았습니다.",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "소비 대비 몇 달 쓸 수 있을까?",
