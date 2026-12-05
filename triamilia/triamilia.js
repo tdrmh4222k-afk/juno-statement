@@ -4,7 +4,8 @@
     lang: "ko",
     length: "medium", // short | medium | long
     cat: "all",       // all | shampoo | scalp | treatment | styling | kit
-    variantIdx: {}    // product.id -> selected variant index
+    variantIdx: {},   // product.id -> selected variant index
+    modalPid: null    // currently open product id in modal
   };
 
   function esc(str) {
@@ -257,79 +258,126 @@
       .map((p) => {
         const vIdx = state.variantIdx[p.id] != null ? state.variantIdx[p.id] : (p.variants.length > 1 ? 1 : 0);
         const v = p.variants[vIdx] || p.variants[0];
-        const dur = calcDuration(v, state.length);
         const imgSrc = v.img || p.img;
-
-        const sizeBtns =
-          p.variants.length > 1
-            ? `<div class="size-switch">
-                ${p.variants
-                  .map((vr, idx) => `<button type="button" class="size-btn ${idx === vIdx ? "is-on" : ""}" data-pid="${p.id}" data-vidx="${idx}">${esc(vr.label)}</button>`)
-                  .join("")}
-              </div>
-              ${v.savePct ? `<div class="size-save">${bi(u.lbl_large_save.replace("{pct}", v.savePct), koU.lbl_large_save.replace("{pct}", v.savePct))}</div>` : ""}`
-            : `<div class="size-switch"><span class="size-btn is-on" style="cursor:default">${esc(v.label)}</span></div>`;
-
-        const kwList = (p.efficacy[state.lang] || p.efficacy.ko).split("·").map((s) => s.trim()).filter(Boolean);
+        const priceRange = p.variants.length > 1
+          ? `${fmtWon(p.variants[0].price)} ~ ${fmtWon(p.variants[p.variants.length - 1].price)}원`
+          : `${fmtWon(v.price)}원`;
 
         return `
-          <article class="prod-card" data-pid="${p.id}">
+          <article class="prod-card" data-open-pid="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name.ko)}">
             <div class="prod-media">
               <img src="${esc(imgSrc)}" alt="${esc(p.name.ko)}" loading="lazy">
-              <span class="prod-cat-tag">${esc(u.cats[p.cat].replace(/\s*\(\d+\)/, ""))}</span>
-              ${p.badge ? `<span class="prod-badge">${esc(p.badge)}</span>` : ""}
+              <span class="prod-eyebrow">${esc(p.latin)}</span>
             </div>
             <div class="prod-body">
-              <div class="prod-head">
-                <div>
-                  <h3 class="prod-name">${bi(p.name)}</h3>
-                  <div class="prod-latin">${esc(p.latin)}</div>
-                </div>
-                <div class="prod-price-box">
-                  <div class="prod-price">${fmtWon(v.price)}원</div>
-                </div>
-              </div>
-
-              ${sizeBtns}
-
-              <div class="duration-box">
-                <div class="dur-main">${dur.mainHtml}</div>
-                ${dur.subHtml ? `<div class="dur-sub">${dur.subHtml}</div>` : ""}
-              </div>
-
-              <p class="prod-tagline">${bi(p.tagline)}</p>
-
-              <div class="kw-row">
-                ${kwList.map((k) => `<span class="kw-chip">${esc(k)}</span>`).join("")}
-              </div>
-
-              <div class="prod-detail">
-                <div class="detail-row">
-                  <strong>${bi(u.lbl_eff, koU.lbl_eff)}</strong>
-                  <p>${bi(p.efficacy)}</p>
-                </div>
-                <div class="detail-row">
-                  <strong>${bi(u.lbl_rec, koU.lbl_rec)}</strong>
-                  <p>${bi(p.recommended)}</p>
-                </div>
-                <div class="detail-row why-buy-box">
-                  <strong>${bi(u.lbl_why, koU.lbl_why)}</strong>
-                  <p>${bi(p.whyBuy)}</p>
-                </div>
-                <div class="detail-row">
-                  <strong>${bi(u.lbl_scent, koU.lbl_scent)}</strong>
-                  <p>${bi(p.scent)}</p>
-                </div>
-                <div class="detail-row">
-                  <strong>${bi(u.lbl_ing, koU.lbl_ing)}</strong>
-                  <p>${bi(p.ingredients)}</p>
-                </div>
-              </div>
+              <h3 class="prod-name">${bi(p.name)}</h3>
+              <div class="prod-price">${esc(priceRange)}</div>
             </div>
           </article>
         `;
       })
       .join("");
+  }
+
+  function renderModal() {
+    const modal = document.getElementById("prod-modal");
+    const dialog = document.getElementById("modal-dialog");
+    if (!state.modalPid) {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      return;
+    }
+    const p = D.products.find((x) => x.id === state.modalPid);
+    if (!p) return;
+
+    const u = D.ui[state.lang];
+    const koU = D.ui.ko;
+    const vIdx = state.variantIdx[p.id] != null ? state.variantIdx[p.id] : (p.variants.length > 1 ? 1 : 0);
+    const v = p.variants[vIdx] || p.variants[0];
+    const dur = calcDuration(v, state.length);
+    const imgSrc = v.img || p.img;
+
+    const sizeBtns =
+      p.variants.length > 1
+        ? `<div class="size-switch">
+            ${p.variants
+              .map((vr, idx) => `<button type="button" class="size-btn ${idx === vIdx ? "is-on" : ""}" data-pid="${p.id}" data-vidx="${idx}">${esc(vr.label)}</button>`)
+              .join("")}
+          </div>
+          ${v.savePct ? `<div class="size-save">${bi(u.lbl_large_save.replace("{pct}", v.savePct), koU.lbl_large_save.replace("{pct}", v.savePct))}</div>` : ""}`
+        : `<div class="size-switch"><span class="size-btn is-on" style="cursor:default">${esc(v.label)}</span></div>`;
+
+    const kwList = (p.efficacy[state.lang] || p.efficacy.ko).split("·").map((s) => s.trim()).filter(Boolean);
+
+    dialog.innerHTML = `
+      <button type="button" class="modal-close" data-close="1" aria-label="Close">✕</button>
+      <div class="modal-grid">
+        <div>
+          <div class="modal-img-wrap">
+            <img src="${esc(imgSrc)}" alt="${esc(p.name.ko)}">
+            ${p.badge ? `<span class="prod-badge">${esc(p.badge)}</span>` : ""}
+          </div>
+        </div>
+        <div class="modal-info">
+          <div class="prod-head">
+            <div>
+              <h3 class="prod-name" style="font-size:21px">${bi(p.name)}</h3>
+              <div class="prod-latin">${esc(p.latin)}</div>
+            </div>
+            <div class="prod-price-box">
+              <div class="prod-price" style="font-size:19px">${fmtWon(v.price)}원</div>
+            </div>
+          </div>
+
+          <div class="sim-btns" style="gap:6px">
+            ${["short", "medium", "long"]
+              .map((k) => `<button type="button" class="size-btn ${state.length === k ? "is-on" : ""}" data-len="${k}">${esc(u.lengths[k])}</button>`)
+              .join("")}
+          </div>
+
+          ${sizeBtns}
+
+          <div class="duration-box">
+            <div class="dur-main">${dur.mainHtml}</div>
+            ${dur.subHtml ? `<div class="dur-sub">${dur.subHtml}</div>` : ""}
+          </div>
+
+          <p class="prod-tagline">${bi(p.tagline)}</p>
+
+          <div class="kw-row">
+            ${kwList.map((k) => `<span class="kw-chip">${esc(k)}</span>`).join("")}
+          </div>
+
+          <div class="prod-detail">
+            <div class="detail-row">
+              <strong>${bi(u.lbl_eff, koU.lbl_eff)}</strong>
+              <p>${bi(p.efficacy)}</p>
+            </div>
+            <div class="detail-row">
+              <strong>${bi(u.lbl_rec, koU.lbl_rec)}</strong>
+              <p>${bi(p.recommended)}</p>
+            </div>
+            <div class="detail-row why-buy-box">
+              <strong>${bi(u.lbl_why, koU.lbl_why)}</strong>
+              <p>${bi(p.whyBuy)}</p>
+            </div>
+            <div class="detail-row">
+              <strong>${bi(u.lbl_scent, koU.lbl_scent)}</strong>
+              <p>${bi(p.scent)}</p>
+            </div>
+            <div class="detail-row">
+              <strong>${bi(u.lbl_ing, koU.lbl_ing)}</strong>
+              <p>${bi(p.ingredients)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
   }
 
   function renderRoutines() {
@@ -375,10 +423,17 @@
     renderProducts();
     renderRoutines();
     renderFooter();
+    renderModal();
   }
 
   // Event delegation
   document.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest("[data-close]");
+    if (closeBtn) {
+      state.modalPid = null;
+      renderModal();
+      return;
+    }
     const langBtn = e.target.closest(".lang");
     if (langBtn) {
       state.lang = langBtn.dataset.lang;
@@ -390,6 +445,7 @@
       state.length = lenBtn.dataset.len;
       renderSimulatorAndValueTable();
       renderProducts();
+      renderModal();
       return;
     }
     const catBtn = e.target.closest(".cat-btn");
@@ -402,7 +458,21 @@
     if (vBtn) {
       state.variantIdx[vBtn.dataset.pid] = Number(vBtn.dataset.vidx);
       renderProducts();
+      renderModal();
       return;
+    }
+    const openCard = e.target.closest("[data-open-pid]");
+    if (openCard) {
+      state.modalPid = openCard.dataset.openPid;
+      renderModal();
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.modalPid) {
+      state.modalPid = null;
+      renderModal();
     }
   });
 
