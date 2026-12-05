@@ -135,15 +135,12 @@
         .map((p) => {
           const nm = p.name[state.lang] || p.name.ko;
           const tone = toneMap[p.id] || "tone-sand";
-          return `<button type="button" class="sc-tile ${tone}" data-pid="${esc(p.id)}" title="${esc(nm)}">
+          return `<button type="button" class="sc-tile ${tone}" data-open-pid="${esc(p.id)}" title="${esc(nm)}">
             <img src="${esc(p.img)}" alt="${esc(nm)}" loading="eager">
             <span class="sc-label">${esc(p.latin || nm)}</span>
           </button>`;
         })
         .join("");
-      showcaseEl.querySelectorAll(".sc-tile").forEach((btn) => {
-        btn.addEventListener("click", () => openModal(btn.dataset.pid));
-      });
     }
   }
 
