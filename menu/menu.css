@@ -218,25 +218,26 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 600px) {
   :root { --head-h: 96px; }
-  .top-in { padding-left: 17px; padding-right: 17px; gap: 8px; }
+  .top-in { padding-left: 15px; padding-right: 15px; gap: 6px; }
   .tabs { padding-left: 17px; padding-right: 17px; gap: 16px; }
-  .brand { font-size: 14px; letter-spacing: 0.13em; }
-  .lockup { gap: 6px; }
-  .lockup .name { font-size: 13.5px; }
-  .mark { width: 15px; height: 15px; }
-  .langs { margin-left: auto; padding: 2px; }
-  .lang { font-size: 12px; padding: 5px 8px; letter-spacing: 0; }
+  .brand { font-size: 13px; letter-spacing: 0.1em; }
+  .lockup { gap: 5px; }
+  .lockup .x { display: none; }
+  .lockup .name { font-size: 12.5px; }
+  .mark { width: 14px; height: 14px; }
+  .langs { margin-left: auto; padding: 2px; gap: 0; }
+  .lang { font-size: 11.5px; padding: 4px 5px; letter-spacing: 0; }
   .tab { font-size: 12px; letter-spacing: 0.1em; padding: 10px 0 11px; }
 }
 
 @media (max-width: 380px) {
-  .top-in { gap: 6px; }
-  .lockup { gap: 5px; }
-  .lockup .brand { font-size: 12.5px; letter-spacing: 0.08em; }
-  .lockup .name { font-size: 12.5px; }
+  .top-in { gap: 5px; padding-left: 12px; padding-right: 12px; }
+  .lockup { gap: 4px; }
+  .lockup .brand { font-size: 12px; letter-spacing: 0.06em; }
+  .lockup .name { font-size: 12px; }
   .mark { width: 13px; height: 13px; }
-  .langs { padding: 2px; }
-  .lang { font-size: 11.5px; padding: 4px 6px; }
+  .langs { padding: 1px; }
+  .lang { font-size: 11px; padding: 4px 4px; }
 }
 
 /* ---------------- cover ---------------- */
@@ -1206,7 +1207,7 @@ main { display: block; }
   .prod-role { font-size: 15.5px; }
   .consult { padding: 22px 19px 24px; }
   .consult-block--bar { padding-left: 15px; }
-  .member-line { font-size: 12.5px; letter-spacing: 0.08em; padding: 12px 16px; }
+  .member-line { font-size: 13px; letter-spacing: 0.06em; padding: 12px 16px; }
   /* CJK price names are long: keep a name on one line beside its amount */
   html[lang="ja"] .price-name,
   html[lang="zh"] .price-name { font-size: 17px; word-break: keep-all; }
@@ -1344,7 +1345,7 @@ main { display: block; }
   color: #241c13;
 }
 .care-price-note {
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1381,6 +1382,7 @@ main { display: block; }
   .care-grid--wide .care-body { padding: clamp(28px, 3.4vw, 46px) clamp(26px, 3.4vw, 48px); gap: 12px; justify-content: center; }
   .care-grid--wide .care-name { font-size: clamp(30px, 3.2vw, 42px); }
   .care-grid--wide .care-sub { font-size: 17px; }
+  .care-grid--wide .care-price-row { margin-top: 22px; }
   .care-grid--wide .care-price { font-size: clamp(24px, 2.2vw, 30px); }
   .care-grid--wide .care-hint { font-size: 15.5px; }
 }
@@ -1717,7 +1719,7 @@ body.is-locked { overflow: hidden; }
   .care-name { font-size: 26px; }
   .care-sub { font-size: 15px; }
   .care-price { font-size: 22px; }
-  .care-price-note { font-size: 13.5px; }
+  .care-price-note { font-size: 14.5px; }
   .care-hint { font-size: 14px; }
   .cm-hero { aspect-ratio: 4 / 3; min-height: 0; }
   .cm-title { font-size: 31px; }
