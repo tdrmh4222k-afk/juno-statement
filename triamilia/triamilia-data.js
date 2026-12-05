@@ -1080,30 +1080,6 @@ window.TRIAMILIA_DATA = {
       scent: { ko: "라즈베리, 장미, 뮤게, 머스크", en: "Raspberry, Rose, Muguet, Musk", zh: "覆盆子、玫瑰、铃兰、麝香", ja: "ラズベリー、ローズ、ミュゲ、ムスク" },
       ingredients: { ko: "쌀겨오일, 시어버터, 카나우바왁스", en: "Rice Bran Oil, Shea Butter, Carnauba Wax", zh: "米糠油、乳木果油、巴西棕榈蜡", ja: "コメヌカ油、シア脂、カルナウバロウ" }
     },
-      variants: [
-        { label: "45g", price: 19500, cap: 45, daily: { short: 0.6, medium: 0.8, long: 1.0 }, img: "assets/idx_25.jpg" }
-      ],
-      efficacy: {
-        ko: "강한 고정력 및 지속력 · 아미노산·검은콩 영양 · 샴푸 1회로 깔끔한 세정",
-        en: "Strong hold · Amino acid & black bean care · Clean 1-wash removal",
-        zh: "强力持久定型 · 氨基酸与黑豆滋养 · 一次洗发即可洗净无残留",
-        ja: "強力キープ・アミノ酸＆黒豆ケア・1回のシャンプーでスッキリ落ちる"
-      },
-      recommended: {
-        ko: "짧은 머리·포마드·다운/업 스타일 등 아침 세팅을 저녁까지 단단히 고정하고 싶은 분",
-        en: "Short hair, pomade, or structured men's styles needing firm hold all day",
-        zh: "短发、背头、男士立体造型等需要从早到晚稳固不塌的人群",
-        ja: "ショート・アップバングなど朝のスタイルを夜までしっかりキープしたい方"
-      },
-      whyBuy: {
-        ko: "일반 하드 왁스는 샴푸를 두 번 해도 두피에 남아 트러블을 유발합니다. 천연 성분 베이스로 고정력은 강하면서도 샴푸 한 번에 깔끔하게 씻겨 두피까지 안전합니다.",
-        en: "Ordinary hard waxes leave residue that clogs pores. This washes out cleanly in a single shampoo while holding firm all day.",
-        zh: "普通硬发蜡洗两次仍残留堵塞毛孔。这款定型力强劲的同时一冲即净，保护头皮不长痘，45g可用约2.5个月。",
-        ja: "一般的なハードワックスは2度洗いしても頭皮に残りトラブルの原因に。高いセット力がありながら1度でスッキリ落ちる安心処方です。"
-      },
-      scent: { ko: "은은한 내추럴 클린 향", en: "Subtle Natural Clean Scent", zh: "淡雅自然清香", ja: "ほのかなナチュラルクリーン" },
-      ingredients: { ko: "Amino Acid Complex, 사포닌, 검은콩, 완두콩", en: "Amino Acid Complex, Saponin, Black Bean, Pea", zh: "氨基酸复合精粹、皂苷、黑豆、豌豆", ja: "アミノ酸複合体、サポニン、黒豆、エンドウ豆" }
-    },
     {
       id: "aura_fixer",
       cat: "styling",
@@ -1231,30 +1207,6 @@ window.TRIAMILIA_DATA = {
       },
       scent: { ko: "무향 (TPU 위생 소재)", en: "Unscented (Hygienic TPU)", zh: "无香（TPU安心卫生材质）", ja: "無香料（衛生的なTPU素材）" },
       ingredients: { ko: "국내 생산 안심 TPU 소재 · 미세 라운드 돌기", en: "Safe hygienic TPU material · Rounded micro bristles", zh: "韩国产安心TPU材质 · 圆润微细刷齿", ja: "安心安全TPU素材・ラウンド微細突起" }
-    },
-      variants: [
-        { label: "1 SET (파우치 포함)", price: 48000, cap: 1, mode: "travel", img: "assets/idx_47.png" }
-      ],
-      efficacy: {
-        ko: "기내 반입 가능한 콤팩트 구성 · 샴푸·트리트먼트·오일 등 풀케어 휴대",
-        en: "Carry-on friendly sizes · Complete shampoo, treatment & care routine on the go",
-        zh: "可登机便携规格 · 涵盖洗发、护发等全套护理，轻松携带",
-        ja: "機内持ち込み可能なコンパクトサイズ・フルケアをそのまま携帯"
-      },
-      recommended: {
-        ko: "여행/호캉스 갈 때 호텔 어메니티로 머릿결이 뻣뻣해지는 게 싫은 분, 전제품 입문자",
-        en: "Travelers avoiding harsh hotel shampoos, or first-timers wanting to test TRIA MILIA",
-        zh: "讨厌酒店洗发水洗完干涩、出差旅游或想先试用体验的人群",
-        ja: "ホテルのアメニティで髪がキシむのが嫌な方、まずお試ししたい方"
-      },
-      whyBuy: {
-        ko: "해외여행 물갈이나 낯선 호텔 샴푸 때문에 어렵게 관리한 머릿결이 망가지는 일을 막아줍니다. 본품 구매 전 사용감을 먼저 경험해 보고 싶은 분께도 딱 좋습니다.",
-        en: "Protects your hair from harsh hotel amenities while traveling, and doubles as the ideal starter kit before committing to full sizes.",
-        zh: "防止因出差旅行使用酒店劣质洗发水而毁掉辛辛苦苦养好的发质，也是入门试用的绝佳选择。",
-        ja: "旅行先の水質変化やホテルのシャンプーによるダメージを防ぎます。本品購入前のお試しセットとしても最適です。"
-      },
-      scent: { ko: "트리아밀리아 시그니처 프루티 플로랄", en: "TRIA MILIA Signature Fruity Floral", zh: "TRIA MILIA 经典果香花香", ja: "TRIA MILIA シグネチャーフルーティフローラル" },
-      ingredients: { ko: "무실리콘 · 천연 유래 계면활성제 미니 세트", en: "Silicone-free · Natural surfactant travel set", zh: "无硅油 · 天然表活便携套装", ja: "ノンシリコン・天然由来界面活性剤ミニセット" }
     }
   ],
 
