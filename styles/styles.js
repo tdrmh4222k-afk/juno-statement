@@ -149,7 +149,7 @@
     },
     {
       id: "m01", gender: "men", tags: ["cut"], badge: "CUT",
-      img: "assets/m01_sleek_leaf_cut.jpg",
+      img: "assets/m01_sleek_leaf_cut.jpg?v=20261205a",
       ig: "https://www.instagram.com/reel/Dge7akwBoIr/",
       en: "Sleek Leaf Cut",
       name: { ko: "슬릭 리프컷", en: "Sleek Leaf Cut", zh: "顺滑碎盖叶形剪", ja: "スリークリーフカット" },
@@ -206,7 +206,7 @@
     },
     {
       id: "m07", gender: "men", tags: ["cut", "perm"], badge: "CUT & PERM",
-      img: "assets/m07_semi_leaf_perm.jpg",
+      img: "assets/m07_semi_leaf_perm.jpg?v=20261205a",
       ig: "https://www.instagram.com/reel/DfUvGxeS4oD/",
       en: "Semi Leaf Perm",
       name: { ko: "세미 리프펌", en: "Semi Leaf Perm", zh: "半叶形自然烫", ja: "セミリーフパーマ" },
