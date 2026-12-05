@@ -103,6 +103,48 @@
         </a>`;
       })
       .join("");
+
+    // Cover full-lineup color showcase (22 products arranged by lineup & color harmony)
+    const toneMap = {
+      post_pluvia: "tone-taupe",
+      vere_pluvia: "tone-sage",
+      anchorm: "tone-amber",
+      nubes_alba: "tone-bronze",
+      rosea_habitu: "tone-sand",
+      campus_pack: "tone-cream",
+      purus_terra: "tone-sand",
+      caligo_1: "tone-cream",
+      caligo_2: "tone-bronze",
+      mollis_mare: "tone-cream",
+      mollis_mare_2: "tone-taupe",
+      crinis: "tone-sand",
+      mitis_1: "tone-cream",
+      mitis_2: "tone-taupe",
+      resonare: "tone-cream",
+      nebula: "tone-sand",
+      ritus: "tone-amber",
+      tenere_tempus: "tone-cream",
+      aura_fixer: "tone-taupe",
+      tenua_mascara: "tone-bronze",
+      shampoo_brush: "tone-cream",
+      travel_kit: "tone-taupe"
+    };
+    const showcaseEl = document.getElementById("cover-showcase");
+    if (showcaseEl) {
+      showcaseEl.innerHTML = D.products
+        .map((p) => {
+          const nm = p.name[state.lang] || p.name.ko;
+          const tone = toneMap[p.id] || "tone-sand";
+          return `<button type="button" class="sc-tile ${tone}" data-pid="${esc(p.id)}" title="${esc(nm)}">
+            <img src="${esc(p.img)}" alt="${esc(nm)}" loading="eager">
+            <span class="sc-label">${esc(p.latin || nm)}</span>
+          </button>`;
+        })
+        .join("");
+      showcaseEl.querySelectorAll(".sc-tile").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.pid));
+      });
+    }
   }
 
   function renderWhy() {
