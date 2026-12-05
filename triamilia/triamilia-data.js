@@ -14,14 +14,14 @@ window.TRIAMILIA_DATA = {
         { val: "2~6개월", lbl: "용량·모발 길이별 실제 사용 기간" }
       ],
       tabs: [
-        { id: "why", label: "집에서 관리해야 하는 이유" },
+        { id: "why", label: "매일 이어지는 케어" },
         { id: "value", label: "사용 기간 · 가성비" },
         { id: "products", label: "전제품 가이드" },
         { id: "routines", label: "고민별 추천 루틴" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "예쁜 머리결, 미용실보다 '집에서의 5분'이 결정합니다",
-      why_desc: "20~30만 원대 시술도 집에서 쓰는 샴푸가 맞지 않으면 금방 풀립니다. 매일 감는 홈케어만 바꿔도 시술 유지력과 머릿결이 달라지는 4가지 이유입니다.",
+      why_title: "한 번의 시술보다, 매일 이어지는 홈케어",
+      why_desc: "샵에서의 케어가 시작이라면, 진짜 결을 지키는 건 집에서의 꾸준함이에요. 오늘의 윤기가 다음 방문까지 흐트러지지 않도록 살롱의 기준을 매일에 담았습니다.",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "소비 대비 몇 달 쓸 수 있을까?",
       value_desc: "모발 길이를 선택하면 1회 권장 사용량(매일 사용 기준)으로 계산한 실제 사용 개월 수와 하루·한 달 비용이 바로 나옵니다.",
@@ -79,14 +79,14 @@ window.TRIAMILIA_DATA = {
         { val: "2–6 Mos", lbl: "Actual duration by size & hair length" }
       ],
       tabs: [
-        { id: "why", label: "Why Home Care Matters" },
+        { id: "why", label: "Daily Salon Ritual" },
         { id: "value", label: "Duration & Value" },
         { id: "products", label: "All Products" },
         { id: "routines", label: "Routines" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "Great Hair Is Decided in Your Daily 5 Minutes at Home",
-      why_desc: "Even a ₩200k–300k salon treatment fades quickly if your home shampoo strips it away. Here are 4 reasons daily home care keeps your salon results intact.",
+      why_title: "Beyond a Single Visit, Into Your Daily Ritual",
+      why_desc: "A salon treatment is only the beginning—lasting texture comes from quiet consistency at home. Bring the salon standard into every day between visits.",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "How Many Months Does It Last?",
       value_desc: "Select your hair length to see real-world duration (daily use), monthly cost, and daily cost at a glance.",
@@ -144,14 +144,14 @@ window.TRIAMILIA_DATA = {
         { val: "2–6个月", lbl: "按容量与发长计算的实际使用周期" }
       ],
       tabs: [
-        { id: "why", label: "居家护理的重要性" },
+        { id: "why", label: "日常沙龙护理" },
         { id: "value", label: "使用周期·性价比" },
         { id: "products", label: "全系列产品" },
         { id: "routines", label: "定制组合" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "决定发质的，不止沙龙那一次，更是每天在家的5分钟",
-      why_desc: "哪怕做了二三十万韩元的专业烫染，如果回家用的洗发水不对，效果也会很快流失。改变每天居家洗护就能留住沙龙质感的 4 个理由。",
+      why_title: "比起一次护理，更在于日复一日的居家养护",
+      why_desc: "沙龙护理只是起点，真正留住光泽与柔顺的，是每天在家里的坚持。让下一次到店前的每一天，都延续沙龙级的标准。",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "一瓶能用几个月？每日花费多少？",
       value_desc: "选择您的头发长度，即可按每日使用一次的标准，立即查看预计使用月数与每月/每日花费。",
@@ -209,14 +209,14 @@ window.TRIAMILIA_DATA = {
         { val: "2〜6ヶ月", lbl: "容量・髪の長さ別の実使用期間" }
       ],
       tabs: [
-        { id: "why", label: "自宅ケアが必要な理由" },
+        { id: "why", label: "毎日のサロンケア" },
         { id: "value", label: "使用期間・コスパ" },
         { id: "products", label: "全製品ガイド" },
         { id: "routines", label: "お悩み別ルーティン" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "美しい髪は、美容室より「自宅での毎日5分」で決まります",
-      why_desc: "高価なサロン施術も、自宅のシャンプーが合わないとすぐ落ちてしまいます。毎日のホームケアを変えるだけで仕上がりが変わる4つの理由です。",
+      why_title: "一度の施術より、毎日つづくホームケア",
+      why_desc: "サロンの施術がはじまりなら、本当の艶を守るのはご自宅での積み重ね。次のご来店まで、ずっと続く美しさを日常に。",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "1本で何か月使える？1日あたりのコスト",
       value_desc: "髪の長さをお選びいただくと、1日1回使用時の目安使用期間と月額・日額コストが自動計算されます。",
