@@ -14,14 +14,14 @@ window.TRIAMILIA_DATA = {
         { val: "2~6개월", lbl: "용량·모발 길이별 실제 사용 기간" }
       ],
       tabs: [
-        { id: "why", label: "왜 트리아밀리아인가" },
+        { id: "why", label: "미용실 직후처럼" },
         { id: "value", label: "사용 기간 · 가성비" },
         { id: "products", label: "전제품 가이드" },
         { id: "routines", label: "고민별 추천 루틴" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "트리아밀리아를 사야 하는 4가지 이유",
-      why_desc: "매장에서 받는 20~30만 원대 시술의 결과는 집에서 쓰는 샴푸·트리트먼트가 결정합니다. 트리아밀리아는 살롱 시술의 연장선입니다.",
+      why_title: "미용실 나온 직후의 머리결, 왜 집에선 금방 풀릴까요?",
+      why_desc: "매장에서 받는 20~30만 원대 시술의 유지력은 집에서 매일 쓰는 샴푸와 케어가 좌우합니다. 준오헤어 고객님들이 시술 후 가장 먼저 다시 찾는 4가지 이유입니다.",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "소비 대비 몇 달 쓸 수 있을까?",
       value_desc: "모발 길이를 선택하면 1회 권장 사용량(매일 사용 기준)으로 계산한 실제 사용 개월 수와 하루·한 달 비용이 바로 나옵니다.",
@@ -79,14 +79,14 @@ window.TRIAMILIA_DATA = {
         { val: "2–6 Mos", lbl: "Actual duration by size & hair length" }
       ],
       tabs: [
-        { id: "why", label: "Why TRIA MILIA" },
+        { id: "why", label: "Salon Finish at Home" },
         { id: "value", label: "Duration & Value" },
         { id: "products", label: "All Products" },
         { id: "routines", label: "Routines" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "4 Reasons to Choose TRIA MILIA",
-      why_desc: "The longevity of a 200,000–300,000 KRW salon treatment depends on what you use at home. TRIA MILIA extends salon quality into your daily routine.",
+      why_title: "Why Does Salon Hair Fade So Fast at Home?",
+      why_desc: "How long a 200,000–300,000 KRW salon treatment lasts depends on your daily home care. Here are 4 reasons JUNO HAIR guests reach for TRIA MILIA first after every visit.",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "How Many Months Does It Last?",
       value_desc: "Select your hair length to see real-world duration (daily use), monthly cost, and daily cost at a glance.",
@@ -144,14 +144,14 @@ window.TRIAMILIA_DATA = {
         { val: "2–6个月", lbl: "按容量与发长计算的实际使用周期" }
       ],
       tabs: [
-        { id: "why", label: "为何选择" },
+        { id: "why", label: "延续沙龙质感" },
         { id: "value", label: "使用周期·性价比" },
         { id: "products", label: "全系列产品" },
         { id: "routines", label: "定制组合" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "必买 TRIA MILIA 的 4 大理由",
-      why_desc: "在沙龙花费20~30万韩元做的烫染与护理，持久度取决于居家洗护。TRIA MILIA 让沙龙级修护每天延续。",
+      why_title: "刚做完沙龙护理的好发质，为什么回家很快就打回原形？",
+      why_desc: "在沙龙花费20~30万韩元做的烫染与护理，真正决定维持时间的是您每天在家使用的洗护配方。这正是 JUNO HAIR 顾客最常回购的 4 个理由。",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "一瓶能用几个月？每日花费多少？",
       value_desc: "选择您的头发长度，即可按每日使用一次的标准，立即查看预计使用月数与每月/每日花费。",
@@ -209,14 +209,14 @@ window.TRIAMILIA_DATA = {
         { val: "2〜6ヶ月", lbl: "容量・髪の長さ別の実使用期間" }
       ],
       tabs: [
-        { id: "why", label: "選ばれる理由" },
+        { id: "why", label: "サロンの仕上がりを家で" },
         { id: "value", label: "使用期間・コスパ" },
         { id: "products", label: "全製品ガイド" },
         { id: "routines", label: "お悩み別ルーティン" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
-      why_title: "TRIA MILIA を選ぶべき 4 つの理由",
-      why_desc: "サロンで受けたパーマやカラー、クリニックの持ちは自宅のホームケアで決まります。サロンの仕上がりを毎日キープします。",
+      why_title: "サロン帰りの手触り、なぜ家ではすぐ落ちてしまうのか？",
+      why_desc: "サロンで受けた施術の持ちは、毎日ご自宅で使うシャンプーとケアで決まります。JUNO HAIRのお客様が施術後にもう一度選ぶ4つの理由です。",
       value_kicker: "Ⅱ · COST & DURATION",
       value_title: "1本で何か月使える？1日あたりのコスト",
       value_desc: "髪の長さをお選びいただくと、1日1回使用時の目安使用期間と月額・日額コストが自動計算されます。",
