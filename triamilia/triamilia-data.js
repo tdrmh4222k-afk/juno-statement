@@ -1080,12 +1080,6 @@ window.TRIAMILIA_DATA = {
       scent: { ko: "라즈베리, 장미, 뮤게, 머스크", en: "Raspberry, Rose, Muguet, Musk", zh: "覆盆子、玫瑰、铃兰、麝香", ja: "ラズベリー、ローズ、ミュゲ、ムスク" },
       ingredients: { ko: "쌀겨오일, 시어버터, 카나우바왁스", en: "Rice Bran Oil, Shea Butter, Carnauba Wax", zh: "米糠油、乳木果油、巴西棕榈蜡", ja: "コメヌカ油、シア脂、カルナウバロウ" }
     },
-      tagline: {
-        ko: "강력한 세팅력과 물로도 잘 지워지는 우수한 세정력의 하드 왁스",
-        en: "Strong all-day hold with effortless wash-out",
-        zh: "持久强力定型且一洗即净的天然成分硬质发蜡",
-        ja: "強力なセット力と優れた洗い落ちを両立したハードワックス"
-      },
       variants: [
         { label: "45g", price: 19500, cap: 45, daily: { short: 0.6, medium: 0.8, long: 1.0 }, img: "assets/idx_25.jpg" }
       ],
@@ -1238,12 +1232,6 @@ window.TRIAMILIA_DATA = {
       scent: { ko: "무향 (TPU 위생 소재)", en: "Unscented (Hygienic TPU)", zh: "无香（TPU安心卫生材质）", ja: "無香料（衛生的なTPU素材）" },
       ingredients: { ko: "국내 생산 안심 TPU 소재 · 미세 라운드 돌기", en: "Safe hygienic TPU material · Rounded micro bristles", zh: "韩国产安心TPU材质 · 圆润微细刷齿", ja: "安心安全TPU素材・ラウンド微細突起" }
     },
-      tagline: {
-        ko: "여행·출장·헬스장에서도 살롱 퀄리티 그대로, 베스트 라인업 미니어처 세트",
-        en: "Portable salon-grade mini set for travel, gym, or first-time trial",
-        zh: "旅行、出差、健身房也能保持沙龙级洗护的明星单品便携套装",
-        ja: "旅行・出張・ジムでもサロンの仕上がりを叶えるミニチュアセット"
-      },
       variants: [
         { label: "1 SET (파우치 포함)", price: 48000, cap: 1, mode: "travel", img: "assets/idx_47.png" }
       ],
