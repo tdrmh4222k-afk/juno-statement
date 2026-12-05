@@ -1354,3 +1354,142 @@ html[lang="ko"] .doc-id h1 {
 body.scrolled .top .lk-sub { opacity: 0; max-height: 0; margin-top: 0; }
 body.scrolled .top .topbar-in { padding-top: 7px; padding-bottom: 7px; }
 body.scrolled .top .tabs { padding-bottom: 8px; }
+
+/* ---------------- bilingual Korean sub-labels ---------------- */
+
+.price-name {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ko-sub {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.clinic-card .ko-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+}
+
+.care-toggle h3 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.step-ko {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.c-svc {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.svc-ko {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 2px;
+  line-height: 1.25;
+}
+
+/* ---------------- pencil handwriting pads ---------------- */
+
+[hidden] { display: none !important; }
+
+.pencil-head,
+.memo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.memo-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pencil-toggle,
+.mini-clear {
+  appearance: none;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pencil-toggle.active {
+  background: var(--ink);
+  color: #f7eeda;
+  border-color: var(--ink);
+}
+
+.mini-padwrap {
+  position: relative;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fffdf8;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mini-padwrap canvas,
+.memo-padwrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.mini-padwrap .mini-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 253, 248, 0.92);
+  padding: 2px 7px;
+  font-size: 10.5px;
+}
+
+.memo-padwrap {
+  position: relative;
+  height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fffdf8;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.memo-padwrap.signed .pad-hint { opacity: 0; }
+

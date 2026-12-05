@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 </head>
 <body>
 
@@ -110,14 +110,28 @@
       </div>
 
       <div class="info-grid">
-        <label class="field">
-          <span class="lbl"><span data-i18n="form.customer">고객명</span> <em class="req" data-i18n="form.required"></em></span>
+        <div class="field pencil-field" data-pencil-field="customer">
+          <div class="pencil-head">
+            <span class="lbl"><span data-i18n="form.customer">고객명</span> <em class="req" data-i18n="form.required"></em></span>
+            <button type="button" class="pencil-toggle" data-pencil-btn="customer" aria-pressed="false">✍️ 손글씨</button>
+          </div>
           <input id="f-customer" type="text" enterkeyhint="next" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="lbl"><span data-i18n="form.designer">디자이너</span> <em class="req" data-i18n="form.required"></em></span>
+          <div class="mini-padwrap" data-mini-pad="customer" hidden>
+            <canvas id="pad-customer" aria-label="Customer handwriting"></canvas>
+            <button type="button" class="mini-clear" data-mini-clear="customer">지우기</button>
+          </div>
+        </div>
+        <div class="field pencil-field" data-pencil-field="designer">
+          <div class="pencil-head">
+            <span class="lbl"><span data-i18n="form.designer">디자이너</span> <em class="req" data-i18n="form.required"></em></span>
+            <button type="button" class="pencil-toggle" data-pencil-btn="designer" aria-pressed="false">✍️ 손글씨</button>
+          </div>
           <input id="f-designer" type="text" autocomplete="off">
-        </label>
+          <div class="mini-padwrap" data-mini-pad="designer" hidden>
+            <canvas id="pad-designer" aria-label="Designer handwriting"></canvas>
+            <button type="button" class="mini-clear" data-mini-clear="designer">지우기</button>
+          </div>
+        </div>
       </div>
 
       <div class="member-bar">
@@ -188,8 +202,18 @@
             <span data-i18n="form.ack">고객 확인</span>
           </label>
           <div class="memo-wrap">
-            <div class="memo-lbl" data-i18n="form.memo">메모</div>
-            <textarea id="f-memo" class="memo" rows="3"></textarea>
+            <div class="memo-head">
+              <div class="memo-lbl" data-i18n="form.memo">메모</div>
+              <div class="memo-tools">
+                <button type="button" class="pencil-toggle active" id="memo-mode-btn" aria-pressed="true">⌨️ 텍스트</button>
+                <button type="button" class="mini-clear" id="memo-clear-btn">지우기</button>
+              </div>
+            </div>
+            <div class="memo-padwrap" id="memo-padwrap">
+              <canvas id="memo-pad" aria-label="Handwriting memo pad"></canvas>
+              <span class="pad-hint" id="memo-pad-hint" data-i18n="form.memoHint">펜슬로 메모를 적어 주세요</span>
+            </div>
+            <textarea id="f-memo" class="memo" rows="3" hidden></textarea>
           </div>
         </div>
       </div>
@@ -202,10 +226,17 @@
             <span class="lbl" data-i18n="form.date">날짜</span>
             <input type="date" id="f-date">
           </label>
-          <label class="field">
-            <span class="lbl"><span data-i18n="form.signName">성명</span> <em class="req" data-i18n="form.required"></em></span>
+          <div class="field pencil-field" data-pencil-field="signname">
+            <div class="pencil-head">
+              <span class="lbl"><span data-i18n="form.signName">성명</span> <em class="req" data-i18n="form.required"></em></span>
+              <button type="button" class="pencil-toggle" data-pencil-btn="signname" aria-pressed="false">✍️ 손글씨</button>
+            </div>
             <input id="f-signname" type="text" autocomplete="off">
-          </label>
+            <div class="mini-padwrap" data-mini-pad="signname" hidden>
+              <canvas id="pad-signname" aria-label="Sign name handwriting"></canvas>
+              <button type="button" class="mini-clear" data-mini-clear="signname">지우기</button>
+            </div>
+          </div>
         </div>
 
         <div class="padwrap" id="padwrap">
@@ -256,8 +287,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a id="dl" download hidden></a>
 
-<script src="data.js"></script>
-<script src="store.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=20261205a"></script>
+<script src="store.js?v=20261205a"></script>
+<script src="app.js?v=20261205a"></script>
 </body>
 </html>

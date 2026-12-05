@@ -83,9 +83,49 @@
     var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * opt.rate);
     var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc);
     return {
-      svc: String(row.svc || ''), base: base, memDisc: memDisc, benDisc: benDisc, after: after,
+      svc: String(row.svc || ''), svcKey: row.svcKey || '', base: base, memDisc: memDisc, benDisc: benDisc, after: after,
       premKey: row.premKey || 'none', pkgKey: row.pkgKey || 'none'
     };
+  }
+
+  function inferSvcKey(name) {
+    var target = String(name || '').trim();
+    if (!target) return '';
+    for (var li = 0; li < LANGS.length; li++) {
+      var m = (I18N[LANGS[li]] || {}).menu;
+      if (!m) continue;
+      if (m.scalpTitle === target) return 'scalp';
+      if (m.headSpaTitle === target) return 'headSpa';
+      for (var i = 0; i < (m.items || []).length; i++) {
+        if (m.items[i].n === target) return 'item:' + i;
+      }
+      for (var j = 0; j < (m.clinic || []).length; j++) {
+        if (m.clinic[j].n === target) return 'clinic:' + j;
+      }
+    }
+    return '';
+  }
+
+  function svcByKey(key, lang) {
+    var m = ((I18N[lang] || I18N.ko) || {}).menu;
+    if (!m || !key) return '';
+    if (key === 'scalp') return m.scalpTitle || '';
+    if (key === 'headSpa') return m.headSpaTitle || '';
+    if (key.indexOf('item:') === 0) {
+      var idx = parseInt(key.slice(5), 10);
+      return (m.items && m.items[idx] && m.items[idx].n) || '';
+    }
+    if (key.indexOf('clinic:') === 0) {
+      var cidx = parseInt(key.slice(7), 10);
+      return (m.clinic && m.clinic[cidx] && m.clinic[cidx].n) || '';
+    }
+    return '';
+  }
+
+  function koNameOf(name, svcKey) {
+    var key = svcKey || inferSvcKey(name);
+    if (!key) return '';
+    return svcByKey(key, 'ko');
   }
 
   function sumRows(rows) {
@@ -345,15 +385,28 @@
     goldRule(yRule);
 
     /* ---- client / stylist / membership / date ---- */
-    function infoCell(x, y, label, value, w) {
+    function drawImageInBox(img, bx, by, bw, bh, align) {
+      if (!img || !img.width || !img.height) return;
+      var ratio = Math.min(bw / img.width, bh / img.height);
+      var dw = img.width * ratio, dh = img.height * ratio;
+      var dx = align === 'right' ? bx + bw - dw : bx;
+      var dy = by + (bh - dh) / 2;
+      c.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function infoCell(x, y, label, value, w, img) {
       txt(label, x, y, { size: 9, weight: 600, color: MUTED, tracking: 1.4 });
-      txt(fitText(c, value, w, 14.5, 600, SANS), x, y + 26, { size: 14.5, weight: 600 });
+      if (img && img.width) {
+        drawImageInBox(img, x, y + 4, w, 28, 'left');
+      } else {
+        txt(fitText(c, value, w, 14.5, 600, SANS), x, y + 26, { size: 14.5, weight: 600 });
+      }
       hline(x, x + w, y + 34, LINE);
     }
 
     var infoW = (CW - 40) / 2;
-    infoCell(MARGIN, yInfo, F.customer || '', rec.customer || '', infoW);
-    infoCell(MARGIN + infoW + 40, yInfo, F.designer || '', rec.designer || '', infoW);
+    infoCell(MARGIN, yInfo, F.customer || '', rec.customer || '', infoW, opts.customerImage);
+    infoCell(MARGIN + infoW + 40, yInfo, F.designer || '', rec.designer || '', infoW, opts.designerImage);
 
     var memLabel = F.none || 'None';
     if (rec.membership === 'blue') memLabel = 'Blue 10%';
@@ -419,9 +472,16 @@
           c.fillRect(MARGIN, ryRounded(ry), wsum, ROW);
         }
         if (row && (row.svc || row.base || row.after)) {
-          /* service */
-          var svc = fitText(c, row.svc || '', cols[0].w - 20, 12.5, 500, SANS);
-          txt(svc, MARGIN + 10, mid + 4.5, { size: 12.5, weight: 500 });
+          /* service (+ Korean sub-label when in foreign language mode) */
+          var koSub = lang !== 'ko' ? koNameOf(row.svc, row.svcKey) : '';
+          if (koSub && koSub !== row.svc) {
+            var svcMain = fitText(c, row.svc || '', cols[0].w - 20, 12, 500, SANS);
+            txt(svcMain, MARGIN + 10, mid - 1, { size: 12, weight: 500 });
+            txt(fitText(c, koSub, cols[0].w - 20, 9.5, 500, SANS), MARGIN + 10, mid + 13, { size: 9.5, weight: 500, color: MUTED });
+          } else {
+            var svc = fitText(c, row.svc || '', cols[0].w - 20, 12.5, 500, SANS);
+            txt(svc, MARGIN + 10, mid + 4.5, { size: 12.5, weight: 500 });
+          }
 
           var base = Math.max(0, Math.round(Number(row.base) || 0));
 
@@ -541,13 +601,18 @@
 
     ny += 20;
     txt((F.memo || 'MEMO') + (rec.ack ? '   ✓ ' + (F.ack || '') : ''), notesX + 12, ny, { size: 9.5, weight: 700, color: MUTED, tracking: 0.8 });
-    ny += 16;
-    if (memoLines.length) {
+    ny += 10;
+    if (rec.memoMode !== 'text' && opts.memoImage && opts.memoImage.width) {
+      var memoBoxH = Math.max(46, yPay + payH - ny - 10);
+      drawImageInBox(opts.memoImage, notesX + 12, ny, notesW - 24, memoBoxH, 'left');
+    } else if (memoLines.length) {
+      ny += 6;
       memoLines.forEach(function (line) {
         txt(line, notesX + 12, ny, { size: 10.5, color: INK2 });
         ny += 16;
       });
     } else {
+      ny += 6;
       for (var ml = 0; ml < 3; ml++) {
         hline(notesX + 12, notesX + notesW - 12, ny + 1, LINE_SOFT);
         ny += 16;
@@ -581,7 +646,17 @@
     }
 
     txt((F.date || '') + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 40, { size: 12, color: INK2 });
-    txt((F.signName || '') + ' : ' + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 74, { size: 13, weight: 600 });
+    var signPrefix = (F.signName || '') + ' : ';
+    var signImgToDraw = opts.signNameImage || (!rec.signName ? opts.customerImage : null);
+    if (signImgToDraw && signImgToDraw.width) {
+      txt(signPrefix, MARGIN, sigY + 74, { size: 13, weight: 600 });
+      setFont(c, 13, 600, SANS);
+      var prefixW = c.measureText(signPrefix).width;
+      drawImageInBox(signImgToDraw, MARGIN + prefixW + 4, sigY + 52, 220, 30, 'left');
+      txt(F.sealMark || '', MARGIN + prefixW + 230, sigY + 74, { size: 13, weight: 600 });
+    } else {
+      txt(signPrefix + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 74, { size: 13, weight: 600 });
+    }
 
     /* ---- legal + footer ---- */
     var legalLines = wrapText(pc, F.legal || '', CW - 40, 9.5, 400, SANS);
@@ -642,6 +717,14 @@
     rows2: [],
     pay: { regular: 0, premium: 0, package: 0, premiumAuto: true },
     memo: '',
+    memoMode: 'draw',
+    memoDrawing: null,
+    customerMode: 'text',
+    customerDrawing: null,
+    designerMode: 'text',
+    designerDrawing: null,
+    signNameMode: 'text',
+    signNameDrawing: null,
     ack: false,
     signName: '',
     signNameTouched: false,
@@ -659,7 +742,7 @@
   var uid = 0;
   function newRow() {
     uid += 1;
-    return { key: 'r' + Date.now().toString(36) + '-' + uid, svc: '', base: 0, premKey: 'none', pkgKey: 'none', manual: false, after: 0, memDisc: 0, benDisc: 0 };
+    return { key: 'r' + Date.now().toString(36) + '-' + uid, svc: '', svcKey: '', base: 0, premKey: 'none', pkgKey: 'none', manual: false, after: 0, memDisc: 0, benDisc: 0 };
   }
 
   function T(path) { return t(path, state.lang); }
@@ -688,11 +771,14 @@
 
   function renderMenu() {
     var M = (D[state.lang] || D.ko).menu;
+    var Mko = D.ko.menu;
+    var showKo = state.lang !== 'ko';
     var unit = F().unit || '';
 
     var ul = $('#price-list');
     ul.innerHTML = '';
-    M.items.forEach(function (it) {
+    M.items.forEach(function (it, idx) {
+      var koIt = Mko.items[idx] || {};
       var li = document.createElement('li');
       var row = document.createElement('div');
       row.className = 'price-row';
@@ -700,6 +786,12 @@
       var name = document.createElement('span');
       name.className = 'price-name';
       name.textContent = it.n;
+      if (showKo && koIt.n && koIt.n !== it.n) {
+        var sub = document.createElement('span');
+        sub.className = 'ko-sub';
+        sub.textContent = koIt.n;
+        name.appendChild(sub);
+      }
 
       var dots = document.createElement('span');
       dots.className = 'dotline';
@@ -713,7 +805,7 @@
       btn.className = 'add-btn';
       btn.textContent = '+';
       btn.setAttribute('aria-label', M.add + ' — ' + it.n);
-      btn.addEventListener('click', function () { addFromMenu(it.n, it.min, true); });
+      btn.addEventListener('click', function () { addFromMenu(it.n, it.min, true, 'item:' + idx); });
 
       row.appendChild(name);
       row.appendChild(dots);
@@ -729,6 +821,7 @@
     var grid = $('#clinic-grid');
     grid.innerHTML = '';
     M.clinic.forEach(function (item, i) {
+      var koItem = Mko.clinic[i] || {};
       var card = document.createElement('article');
       card.className = 'clinic-card';
 
@@ -750,11 +843,17 @@
       btn.type = 'button';
       btn.className = 'ghost';
       btn.textContent = '＋ ' + M.add;
-      btn.addEventListener('click', function () { addFromMenu(item.n, 0, false); });
+      btn.addEventListener('click', function () { addFromMenu(item.n, 0, false, 'clinic:' + i); });
 
       card.appendChild(num);
       card.appendChild(h3);
       card.appendChild(sub);
+      if (showKo && koItem.t && koItem.t !== item.t) {
+        var koSub = document.createElement('div');
+        koSub.className = 'ko-sub';
+        koSub.textContent = koItem.n + ' · ' + koItem.t;
+        card.appendChild(koSub);
+      }
       card.appendChild(p);
       card.appendChild(btn);
       grid.appendChild(card);
@@ -764,10 +863,10 @@
 
     var care = $('#care-grid');
     care.innerHTML = '';
-    care.appendChild(careCard(M.scalpTitle, M.scalp, 150000, M));
-    care.appendChild(careCard(M.headSpaTitle, M.headSpa, 250000, M));
+    care.appendChild(careCard(M.scalpTitle, M.scalp, 150000, M, 'scalp', Mko.scalpTitle, Mko.scalp));
+    care.appendChild(careCard(M.headSpaTitle, M.headSpa, 250000, M, 'headSpa', Mko.headSpaTitle, Mko.headSpa));
 
-    function careCard(title, steps, price, MM) {
+    function careCard(title, steps, price, MM, svcKey, koTitle, koSteps) {
       var card = document.createElement('article');
       card.className = 'care';
 
@@ -781,6 +880,12 @@
 
       var h3 = document.createElement('h3');
       h3.textContent = title;
+      if (showKo && koTitle && koTitle !== title) {
+        var koT = document.createElement('span');
+        koT.className = 'ko-sub';
+        koT.textContent = koTitle;
+        h3.appendChild(koT);
+      }
 
       var count = document.createElement('span');
       count.className = 'steps-n';
@@ -803,7 +908,7 @@
       add.className = 'add-btn';
       add.textContent = '+';
       add.setAttribute('aria-label', MM.add + ' — ' + title);
-      add.addEventListener('click', function () { addFromMenu(title, price, true); });
+      add.addEventListener('click', function () { addFromMenu(title, price, true, svcKey); });
 
       top.appendChild(toggle);
       top.appendChild(priceEl);
@@ -815,9 +920,15 @@
 
       var ol = document.createElement('ol');
       ol.className = 'steps';
-      steps.forEach(function (s) {
+      steps.forEach(function (s, sidx) {
         var li = document.createElement('li');
         li.textContent = s;
+        if (showKo && koSteps && koSteps[sidx] && koSteps[sidx] !== s) {
+          var sk = document.createElement('span');
+          sk.className = 'step-ko';
+          sk.textContent = koSteps[sidx];
+          li.appendChild(sk);
+        }
         ol.appendChild(li);
       });
 
@@ -836,7 +947,7 @@
     }
   }
 
-  function addFromMenu(name, price, hasPrice) {
+  function addFromMenu(name, price, hasPrice, svcKey) {
     var row = null;
     for (var i = 0; i < state.rows1.length; i++) {
       var candidate = state.rows1[i];
@@ -847,6 +958,7 @@
       state.rows1.push(row);
     }
     row.svc = name;
+    row.svcKey = svcKey || inferSvcKey(name);
     row.base = price || 0;
     row.manual = false;
     buildTable(1);
@@ -883,12 +995,15 @@
 
   function rowNode(row, n) {
     var f = F();
+    var koSub = state.lang !== 'ko' ? koNameOf(row.svc, row.svcKey) : '';
+    var showSub = koSub && koSub !== row.svc;
     var el = document.createElement('div');
     el.className = 'row';
     el.setAttribute('data-key', row.key);
     el.innerHTML =
       '<div class="cell c-svc"><label>' + esc(f.col.service) + '</label>' +
-      '<input class="in js-svc" type="text" placeholder="' + esc(f.svcPlaceholder || '') + '" value="' + esc(row.svc) + '" aria-label="' + esc(f.col.service) + '"></div>' +
+      '<input class="in js-svc" type="text" placeholder="' + esc(f.svcPlaceholder || '') + '" value="' + esc(row.svc) + '" aria-label="' + esc(f.col.service) + '">' +
+      '<div class="svc-ko"' + (showSub ? '' : ' hidden') + '>' + esc(showSub ? koSub : '') + '</div></div>' +
       '<div class="cell c-base"><label>' + esc(f.col.base) + '</label>' +
       '<div class="moneybox"><input class="in num js-base" inputmode="numeric" value="' + (row.base ? nf(row.base) : '') + '" aria-label="' + esc(f.col.base) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
       '<div class="cell c-mem"><label>' + esc(f.col.mem) + '</label><span class="calc js-memdisc">–</span></div>' +
@@ -1060,6 +1175,14 @@
         rows2: state.rows2,
         pay: state.pay,
         memo: state.memo,
+        memoMode: state.memoMode,
+        memoDrawing: state.memoDrawing,
+        customerMode: state.customerMode,
+        customerDrawing: state.customerDrawing,
+        designerMode: state.designerMode,
+        designerDrawing: state.designerDrawing,
+        signNameMode: state.signNameMode,
+        signNameDrawing: state.signNameDrawing,
         ack: state.ack,
         signName: state.signName,
         signNameTouched: state.signNameTouched
@@ -1073,8 +1196,11 @@
     try {
       var d = JSON.parse(raw);
       if (!d) return;
-      ['customer', 'designer', 'membership', 'date', 'memo', 'signName'].forEach(function (k) {
+      ['customer', 'designer', 'membership', 'date', 'memo', 'signName', 'memoMode', 'customerMode', 'designerMode', 'signNameMode'].forEach(function (k) {
         if (typeof d[k] === 'string') state[k] = d[k];
+      });
+      ['memoDrawing', 'customerDrawing', 'designerDrawing', 'signNameDrawing'].forEach(function (k) {
+        if (typeof d[k] === 'string' || d[k] === null) state[k] = d[k];
       });
       if (typeof d.ack === 'boolean') state.ack = d.ack;
       if (typeof d.signNameTouched === 'boolean') state.signNameTouched = d.signNameTouched;
@@ -1092,6 +1218,7 @@
   function hydrateRow(r) {
     var row = newRow();
     row.svc = String(r.svc || '');
+    row.svcKey = String(r.svcKey || inferSvcKey(row.svc));
     row.base = Math.max(0, Number(r.base) || 0);
     row.premKey = PREMIUM.some(function (o) { return o.key === r.premKey; }) ? r.premKey : 'none';
     row.pkgKey = PACKAGE.some(function (o) { return o.key === r.pkgKey; }) ? r.pkgKey : 'none';
@@ -1128,6 +1255,14 @@
 
     if (input.classList.contains('js-svc')) {
       ctx.row.svc = input.value;
+      ctx.row.svcKey = inferSvcKey(input.value);
+      var koEl = ctx.el.querySelector('.svc-ko');
+      if (koEl) {
+        var koSub = state.lang !== 'ko' ? koNameOf(ctx.row.svc, ctx.row.svcKey) : '';
+        var showSub = !!(koSub && koSub !== ctx.row.svc);
+        koEl.textContent = showSub ? koSub : '';
+        koEl.hidden = !showSub;
+      }
       saveDraftSoon();
       return;
     }
@@ -1455,6 +1590,205 @@
     updateSignState(signed);
   }
 
+  /* ---------------- free handwriting pads (memo / customer / designer / signname) ---------------- */
+
+  function createFreePad(canvasId, wrapEl, onInkChange) {
+    var obj = {
+      canvas: null,
+      ctx: null,
+      wrap: wrapEl || null,
+      dpr: 1,
+      ready: false,
+      strokes: [],
+      current: null,
+      bgImg: null,
+      init: function () {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        this.ready = true;
+        var self = this;
+        global.addEventListener('resize', function () { self.resize(); });
+        this.canvas.addEventListener('pointerdown', function (e) { self.down(e); });
+        this.canvas.addEventListener('pointermove', function (e) { self.move(e); });
+        this.canvas.addEventListener('pointerup', function (e) { self.up(e); });
+        this.canvas.addEventListener('pointercancel', function (e) { self.up(e); });
+        this.canvas.addEventListener('touchstart', function (e) { if (e.touches.length === 1) e.preventDefault(); }, { passive: false });
+      },
+      resize: function () {
+        if (!this.canvas) return;
+        var rect = this.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.min(global.devicePixelRatio || 1, 3);
+        var w = Math.max(1, Math.round(rect.width * dpr));
+        var h = Math.max(1, Math.round(rect.height * dpr));
+        if (this.canvas.width !== w || this.canvas.height !== h) {
+          this.canvas.width = w;
+          this.canvas.height = h;
+        }
+        this.dpr = dpr;
+        this.redraw();
+      },
+      loadDataUrl: function (url) {
+        if (!url) { this.bgImg = null; this.redraw(); return; }
+        var self = this;
+        var img = new global.Image();
+        img.onload = function () { self.bgImg = img; self.redraw(); };
+        img.src = url;
+      },
+      point: function (e) {
+        var rect = this.canvas.getBoundingClientRect();
+        var pr = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0) ? e.pressure : null;
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top, t: e.timeStamp || Date.now(), pr: pr, w: 1.9 };
+      },
+      widthFor: function (prev, p) {
+        var w = p.pr != null ? (0.9 + 2.4 * Math.min(1, Math.max(0, p.pr))) : 1.9;
+        if (prev && prev.w) w = prev.w * 0.6 + w * 0.4;
+        return Math.max(0.8, Math.min(3.2, w));
+      },
+      down: function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        if (this.canvas.setPointerCapture) {
+          try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        var p = this.point(e);
+        p.w = this.widthFor(null, p);
+        this.current = [p];
+        this.strokes.push(this.current);
+        this.redraw();
+        if (this.wrap) this.wrap.classList.add('signed');
+      },
+      move: function (e) {
+        if (!this.current) return;
+        e.preventDefault();
+        var events = (e.getCoalescedEvents && e.pointerType !== 'mouse') ? e.getCoalescedEvents() : [e];
+        for (var i = 0; i < events.length; i++) {
+          var p = this.point(events[i]);
+          var prev = this.current[this.current.length - 1];
+          p.w = this.widthFor(prev, p);
+          this.current.push(p);
+        }
+        this.redraw();
+      },
+      up: function () {
+        if (!this.current) return;
+        this.current = null;
+        if (onInkChange) onInkChange(this.hasInk() ? this.exportPng() : null);
+      },
+      hasInk: function () {
+        return !!(this.bgImg || this.strokes.some(function (s) { return s.length > 0; }));
+      },
+      clear: function () {
+        this.strokes = [];
+        this.current = null;
+        this.bgImg = null;
+        this.redraw();
+        if (this.wrap) this.wrap.classList.remove('signed');
+        if (onInkChange) onInkChange(null);
+      },
+      redraw: function () {
+        if (!this.canvas || !this.ctx) return;
+        var c = this.ctx;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        if (this.bgImg && this.bgImg.width) {
+          c.drawImage(this.bgImg, 0, 0, this.canvas.width, this.canvas.height);
+        }
+        for (var i = 0; i < this.strokes.length; i++) pad.drawStroke(c, this.strokes[i], this.dpr);
+      },
+      exportPng: function () {
+        if (!this.canvas || !this.hasInk()) return null;
+        return this.canvas.toDataURL('image/png');
+      }
+    };
+    return obj;
+  }
+
+  var freePads = {};
+
+  function setPencilFieldMode(name, mode) {
+    var modeKey = name === 'signname' ? 'signNameMode' : name + 'Mode';
+    state[modeKey] = mode;
+    var field = $('[data-pencil-field="' + name + '"]');
+    if (!field) return;
+    var input = field.querySelector('input');
+    var padWrap = field.querySelector('[data-mini-pad="' + name + '"]');
+    var btn = field.querySelector('[data-pencil-btn="' + name + '"]');
+    var isDraw = mode === 'draw';
+    if (input) input.hidden = isDraw;
+    if (padWrap) padWrap.hidden = !isDraw;
+    if (btn) {
+      btn.classList.toggle('active', isDraw);
+      btn.setAttribute('aria-pressed', isDraw ? 'true' : 'false');
+      btn.textContent = isDraw ? '⌨️ 텍스트' : '✍️ 손글씨';
+    }
+    if (isDraw && freePads[name]) {
+      global.requestAnimationFrame(function () {
+        freePads[name].resize();
+      });
+    }
+    saveDraftSoon();
+  }
+
+  function setMemoMode(mode) {
+    state.memoMode = mode;
+    var isDraw = mode !== 'text';
+    var padWrap = $('#memo-padwrap');
+    var textarea = $('#f-memo');
+    var modeBtn = $('#memo-mode-btn');
+    var clearBtn = $('#memo-clear-btn');
+    if (padWrap) padWrap.hidden = !isDraw;
+    if (textarea) textarea.hidden = isDraw;
+    if (clearBtn) clearBtn.hidden = !isDraw;
+    if (modeBtn) {
+      modeBtn.classList.toggle('active', isDraw);
+      modeBtn.setAttribute('aria-pressed', isDraw ? 'true' : 'false');
+      modeBtn.textContent = isDraw ? '⌨️ 텍스트' : '✍️ 손글씨';
+    }
+    if (isDraw && freePads.memo) {
+      global.requestAnimationFrame(function () {
+        freePads.memo.resize();
+      });
+    }
+    saveDraftSoon();
+  }
+
+  function initFreePads() {
+    freePads.memo = createFreePad('memo-pad', $('#memo-padwrap'), function (url) {
+      state.memoDrawing = url;
+      saveDraftSoon();
+    });
+    freePads.customer = createFreePad('pad-customer', $('[data-mini-pad="customer"]'), function (url) {
+      state.customerDrawing = url;
+      saveDraftSoon();
+    });
+    freePads.designer = createFreePad('pad-designer', $('[data-mini-pad="designer"]'), function (url) {
+      state.designerDrawing = url;
+      saveDraftSoon();
+    });
+    freePads.signname = createFreePad('pad-signname', $('[data-mini-pad="signname"]'), function (url) {
+      state.signNameDrawing = url;
+      saveDraftSoon();
+    });
+
+    Object.keys(freePads).forEach(function (k) { freePads[k].init(); });
+
+    if (state.memoDrawing) {
+      freePads.memo.loadDataUrl(state.memoDrawing);
+      if ($('#memo-padwrap')) $('#memo-padwrap').classList.add('signed');
+    }
+    if (state.customerDrawing) freePads.customer.loadDataUrl(state.customerDrawing);
+    if (state.designerDrawing) freePads.designer.loadDataUrl(state.designerDrawing);
+    if (state.signNameDrawing) freePads.signname.loadDataUrl(state.signNameDrawing);
+
+    setMemoMode(state.memoMode || 'draw');
+    setPencilFieldMode('customer', state.customerMode || 'text');
+    setPencilFieldMode('designer', state.designerMode || 'text');
+    setPencilFieldMode('signname', state.signNameMode || 'text');
+  }
+
   /* ---------------- toast ---------------- */
 
   var toastTimer = null;
@@ -1483,13 +1817,21 @@
       lang: state.lang,
       date: state.date,
       rows1: state.rows1.map(function (r) {
-        return { svc: r.svc, base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, after: r.after };
+        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, after: r.after };
       }),
       rows2: state.rows2.map(function (r) {
-        return { svc: r.svc, base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, after: r.after };
+        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, after: r.after };
       }),
       payments: payments,
       memo: state.memo || '',
+      memoMode: state.memoMode || 'draw',
+      memoDrawing: state.memoDrawing || null,
+      customerMode: state.customerMode || 'text',
+      customerDrawing: state.customerDrawing || null,
+      designerMode: state.designerMode || 'text',
+      designerDrawing: state.designerDrawing || null,
+      signNameMode: state.signNameMode || 'text',
+      signNameDrawing: state.signNameDrawing || null,
       ack: !!state.ack,
       signName: (state.signName || state.customer || '').trim(),
       signature: state.signature || null,
@@ -1502,10 +1844,12 @@
 
   function saveRecord() {
     var f = F();
-    if (!(state.customer || '').trim()) {
+    var hasCustomer = !!((state.customer || '').trim() || (state.customerMode === 'draw' && state.customerDrawing));
+    if (!hasCustomer) {
       toast(T('toast.needName'));
       var cust = $('#f-customer');
-      if (cust) { cust.focus(); cust.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      if (cust && !cust.hidden) { cust.focus(); cust.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      else if ($('[data-pencil-field="customer"]')) $('[data-pencil-field="customer"]').scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
     if (!pad.hasInk() || !state.signature) {
@@ -1563,17 +1907,40 @@
     img.src = state.signature;
   }
 
+  function loadOptionalImage(dataUrl, cb) {
+    if (!dataUrl) { cb(null); return; }
+    var img = new global.Image();
+    img.onload = function () { cb(img); };
+    img.onerror = function () { cb(null); };
+    img.src = dataUrl;
+  }
+
   function exportStatement(rec, done) {
     ensureSignatureImage(function (img) {
-      var canvas;
-      try {
-        canvas = drawStatement(rec, { scale: 2, signatureImage: img });
-      } catch (e) {
-        toast(T('toast.saveFail'));
-        return;
-      }
-      downloadCanvas(canvas, fileName(rec));
-      if (done) done();
+      loadOptionalImage(rec.memoMode !== 'text' ? rec.memoDrawing : null, function (memoImg) {
+        loadOptionalImage(rec.customerMode === 'draw' ? rec.customerDrawing : null, function (custImg) {
+          loadOptionalImage(rec.designerMode === 'draw' ? rec.designerDrawing : null, function (desImg) {
+            loadOptionalImage(rec.signNameMode === 'draw' ? rec.signNameDrawing : null, function (snImg) {
+              var canvas;
+              try {
+                canvas = drawStatement(rec, {
+                  scale: 2,
+                  signatureImage: img,
+                  memoImage: memoImg,
+                  customerImage: custImg,
+                  designerImage: desImg,
+                  signNameImage: snImg
+                });
+              } catch (e) {
+                toast(T('toast.saveFail'));
+                return;
+              }
+              downloadCanvas(canvas, fileName(rec));
+              if (done) done();
+            });
+          });
+        });
+      });
     });
   }
 
@@ -1586,6 +1953,10 @@
     state.rows2 = [newRow(), newRow()];
     state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true };
     state.memo = '';
+    state.memoDrawing = null;
+    state.customerDrawing = null;
+    state.designerDrawing = null;
+    state.signNameDrawing = null;
     state.ack = false;
     state.signName = '';
     state.signNameTouched = false;
@@ -1594,6 +1965,7 @@
     state.sigImg = null;
     state.lastSavedId = null;
     if (pad.ready) pad.clear();
+    Object.keys(freePads).forEach(function (k) { if (freePads[k] && freePads[k].ready) freePads[k].clear(); });
     syncInputs();
     renderMembership();
     buildRows();
@@ -1891,7 +2263,10 @@
     });
     ssSet('juno.tab', name);
     if (name === 'saved') loadSaved();
-    if (name === 'form' && pad.ready) pad.resize();
+    if (name === 'form') {
+      if (pad.ready) pad.resize();
+      Object.keys(freePads).forEach(function (k) { if (freePads[k] && freePads[k].ready) freePads[k].resize(); });
+    }
     if (global.scrollTo) global.scrollTo(0, 0);
   }
 
@@ -1899,6 +2274,12 @@
     if (!D[code]) return;
     state.lang = code;
     lsSet('juno.lang', code);
+    state.rows1.concat(state.rows2).forEach(function (r) {
+      if (r.svcKey) {
+        var translated = svcByKey(r.svcKey, code);
+        if (translated) r.svc = translated;
+      }
+    });
     applyI18n(document);
     renderLangButtons();
     renderMenu();
@@ -1908,6 +2289,11 @@
     recalcAll();
     renderSaved();
     updateSignState(pad.hasInk());
+    setMemoMode(state.memoMode || 'draw');
+    ['customer', 'designer', 'signname'].forEach(function (n) {
+      var modeKey = n === 'signname' ? 'signNameMode' : n + 'Mode';
+      setPencilFieldMode(n, state[modeKey] || 'text');
+    });
     var resetBtn = $('#btn-reset');
     if (resetBtn && !resetBtn.dataset.armed) resetBtn.textContent = T('form.reset');
     $('#saved-sub').textContent = T('saved.sub') + (state.savedTotal ? '  ·  ' + fill(T('saved.countFmt'), { n: state.savedTotal }) : '');
@@ -1971,6 +2357,44 @@
     $('#f-memo').addEventListener('input', function (e) {
       state.memo = e.target.value;
       saveDraftSoon();
+    });
+
+    if ($('#memo-mode-btn')) {
+      $('#memo-mode-btn').addEventListener('click', function () {
+        setMemoMode(state.memoMode === 'text' ? 'draw' : 'text');
+      });
+    }
+    if ($('#memo-clear-btn')) {
+      $('#memo-clear-btn').addEventListener('click', function () {
+        if (freePads.memo) freePads.memo.clear();
+      });
+    }
+
+    [['customer', '#f-customer'], ['designer', '#f-designer'], ['signname', '#f-signname']].forEach(function (pair) {
+      var name = pair[0], sel = pair[1];
+      var input = $(sel);
+      var btn = $('[data-pencil-btn="' + name + '"]');
+      var clr = $('[data-mini-clear="' + name + '"]');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var modeKey = name === 'signname' ? 'signNameMode' : name + 'Mode';
+          setPencilFieldMode(name, state[modeKey] === 'draw' ? 'text' : 'draw');
+        });
+      }
+      if (clr) {
+        clr.addEventListener('click', function () {
+          if (freePads[name]) freePads[name].clear();
+        });
+      }
+      if (input) {
+        input.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'pen') {
+            e.preventDefault();
+            if (input.blur) input.blur();
+            setPencilFieldMode(name, 'draw');
+          }
+        });
+      }
     });
 
     $('#f-ack').addEventListener('change', function (e) {
@@ -2079,6 +2503,7 @@
     recalcAll();
     bindEvents();
     pad.init();
+    initFreePads();
     updateSignState(false);
     setTab(state.tab);
     $('#saved-sub').textContent = T('saved.sub');
