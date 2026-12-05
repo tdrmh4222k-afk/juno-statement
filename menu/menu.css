@@ -807,7 +807,7 @@ main { display: block; }
 .clinic-lineup { display: flex; flex-direction: column; }
 .clinic-lineup li {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
   padding: 16px 0;
@@ -819,9 +819,9 @@ main { display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
-  padding: 6px;
+  width: 72px;
+  height: 72px;
+  padding: 7px;
   background: linear-gradient(160deg, #fdfaf4 0%, #f0e7d6 100%);
   border: 1px solid rgba(160, 122, 66, 0.24);
   border-radius: 3px;
@@ -1662,7 +1662,7 @@ body.is-locked { overflow: hidden; }
   background: linear-gradient(168deg, #fdfaf4 0%, #f0e7d6 100%);
   border-bottom: 1px solid rgba(160, 122, 66, 0.16);
 }
-.tm-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.tm-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; }
 .tm-body {
   display: flex;
   flex-direction: column;
