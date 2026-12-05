@@ -402,7 +402,7 @@
     });
 
     [['scalp', SCALP_META, SCALP_IMGS, SCALP_PRICE, M.scalp, Mko.scalp],
-     ['headspa', SPA_META, SPA_IMGS, SPA_PRICE, M.headSpa, Mko.headSpa]].forEach(function (spec) {
+     ['headSpa', SPA_META, SPA_IMGS, SPA_PRICE, M.headSpa, Mko.headSpa]].forEach(function (spec) {
       var key = spec[0], meta = spec[1], imgs = spec[2], price = spec[3];
       var steps = spec[4] || [], stepsKo = spec[5] || [];
       var data = care[key] || {};
@@ -428,7 +428,7 @@
       });
 
       list.push({
-        id: key,
+        id: key === 'headSpa' ? 'headspa' : key,
         kicker: key === 'scalp' ? 'THE RITUAL · 01' : 'THE RITUAL · 02',
         img: key === 'scalp' ? 'assets/scalp.jpg' : 'assets/headspa.jpg',
         w: 1000, h: 1200,
@@ -444,8 +444,7 @@
         products: products,
         steps: stepList,
         tm: key === 'scalp' ? TM_PLAN[3] : TM_PLAN[4]
-      });
-    });
+      });    });
 
     return list;
   }
