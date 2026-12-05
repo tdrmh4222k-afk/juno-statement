@@ -334,7 +334,7 @@
     if (lang === 'en') return (from ? 'from ' : '') + 'KRW ' + s;
     if (lang === 'zh') return s + '韩元' + (from ? '起' : '');
     if (lang === 'ja') return s + 'ウォン' + (from ? '〜' : '');
-    return s + '원' + (from ? '~' : '');
+    return s + '원' + (from ? '부터' : '');
   }
 
   function langText(o) { return (o && (o[lang] || o.ko)) || ''; }
