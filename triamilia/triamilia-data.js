@@ -33,16 +33,16 @@ window.TRIAMILIA_DATA = {
       },
       table_headers: ["라인업", "용량 · 가격", "예상 사용 기간", "월 환산 비용", "하루 기준 · 큐레이션 포인트"],
       table_note: "* 매일 1회 사용 기준 평균치입니다. 샴푸 브러쉬를 함께 쓰면 적은 양으로도 거품이 풍성하게 나 사용 기간이 더 길어집니다.",
-      products_kicker: "Ⅲ · ALL 22 PRODUCTS",
+      products_kicker: "Ⅲ · ALL 20 PRODUCTS",
       products_title: "트리아밀리아 전제품 효능 & 필요한 이유",
-      products_desc: "두피 샴푸 5종부터 스캘프 팩, 두피 에센스, 트리트먼트, 헤어 오일, 스타일링, 브러쉬·트래블 키트까지 현행 전제품을 모았습니다.",
+      products_desc: "두피 샴푸 5종부터 스캘프 팩, 두피 에센스, 트리트먼트, 헤어 오일, 스타일링, 샴푸 브러쉬까지 살롱 전제품을 모았습니다.",
       cats: {
-        all: "전체 (22)",
+        all: "전체 (20)",
         shampoo: "샴푸 (5)",
         scalp: "두피 팩·에센스 (4)",
         treatment: "트리트먼트·오일 (5)",
-        styling: "스타일링 (6)",
-        kit: "브러쉬·키트 (2)"
+        styling: "스타일링 (5)",
+        kit: "브러쉬 (1)"
       },
       length_hint: "현재 기준:",
       lbl_eff: "핵심 효능",
@@ -98,15 +98,15 @@ window.TRIAMILIA_DATA = {
       },
       table_headers: ["Lineup", "Size · Price", "Est. Duration", "Monthly Cost", "Daily Cost · Key Benefit"],
       table_note: "* Based on daily single use. Pairing with the Shampoo Brush creates richer lather with less shampoo, extending usage.",
-      products_kicker: "Ⅲ · ALL 22 PRODUCTS",
+      products_kicker: "Ⅲ · ALL 20 PRODUCTS",
       products_title: "Full Lineup Efficacy & Why You Need Each",
       products_desc: "All 22 current TRIA MILIA products — shampoos, scalp packs, scalp essences, treatments, hair oils, styling, brush & travel kit.",
       cats: {
-        all: "All (22)",
+        all: "All (20)",
         shampoo: "Shampoo (5)",
         scalp: "Scalp Pack & Essence (4)",
         treatment: "Treatment & Oil (5)",
-        styling: "Styling (6)",
+        styling: "Styling (5)",
         kit: "Brush & Kit (2)"
       },
       length_hint: "Current length:",
@@ -163,11 +163,11 @@ window.TRIAMILIA_DATA = {
       },
       table_headers: ["系列", "容量 · 价格", "预计使用周期", "每月花费", "每日花费 · 核心优势"],
       table_note: "* 按每日使用一次的平均值计算。搭配洗发刷使用，少量洗发水即可打出丰富泡沫，使用更久。",
-      products_kicker: "Ⅲ · ALL 22 PRODUCTS",
+      products_kicker: "Ⅲ · ALL 20 PRODUCTS",
       products_title: "全系列 22 款产品功效与必买理由",
       products_desc: "涵盖5款洗发水、头皮护理膜、头皮精华、发膜、护发精油、造型品及洗发刷·旅行套装。",
       cats: {
-        all: "全部 (22)",
+        all: "全部 (20)",
         shampoo: "洗发水 (5)",
         scalp: "头皮护理·精华 (4)",
         treatment: "发膜·精油 (5)",
@@ -228,16 +228,16 @@ window.TRIAMILIA_DATA = {
       },
       table_headers: ["ライン", "容量・価格", "目安使用期間", "1ヶ月あたり", "1日あたり・ポイント"],
       table_note: "* 毎日1回使用時の平均目安です。シャンプーブラシを併用すると少量でも濃密な泡が立ち、さらに長持ちします。",
-      products_kicker: "Ⅲ · ALL 22 PRODUCTS",
+      products_kicker: "Ⅲ · ALL 20 PRODUCTS",
       products_title: "全22製品の効能と必要な理由",
       products_desc: "シャンプー5種、スカルプパック・エッセンス、トリートメント、ヘアオイル、スタイリング剤、ブラシ・キットまで全ラインナップ。",
       cats: {
-        all: "すべて (22)",
+        all: "すべて (20)",
         shampoo: "シャンプー (5)",
         scalp: "頭皮パック・エッセンス (4)",
         treatment: "トリートメント・オイル (5)",
-        styling: "スタイリング (6)",
-        kit: "ブラシ・キット (2)"
+        styling: "スタイリング (5)",
+        kit: "ブラシ (1)"
       },
       length_hint: "現在の基準：",
       lbl_eff: "主な効能",
@@ -1080,18 +1080,6 @@ window.TRIAMILIA_DATA = {
       scent: { ko: "라즈베리, 장미, 뮤게, 머스크", en: "Raspberry, Rose, Muguet, Musk", zh: "覆盆子、玫瑰、铃兰、麝香", ja: "ラズベリー、ローズ、ミュゲ、ムスク" },
       ingredients: { ko: "쌀겨오일, 시어버터, 카나우바왁스", en: "Rice Bran Oil, Shea Butter, Carnauba Wax", zh: "米糠油、乳木果油、巴西棕榈蜡", ja: "コメヌカ油、シア脂、カルナウバロウ" }
     },
-    {
-      id: "tenere_tempus",
-      cat: "styling",
-      badge: "강력고정 · 이지워시",
-      latin: "Tenere Tempus",
-      img: "assets/idx_25.jpg",
-      name: {
-        ko: "테네레 템푸스 하드 왁스",
-        en: "Tenere Tempus Hard Wax",
-        zh: "Tenere Tempus 强效定型易清洗发蜡",
-        ja: "テネレテンプス ハードワックス"
-      },
       tagline: {
         ko: "강력한 세팅력과 물로도 잘 지워지는 우수한 세정력의 하드 왁스",
         en: "Strong all-day hold with effortless wash-out",
@@ -1250,18 +1238,6 @@ window.TRIAMILIA_DATA = {
       scent: { ko: "무향 (TPU 위생 소재)", en: "Unscented (Hygienic TPU)", zh: "无香（TPU安心卫生材质）", ja: "無香料（衛生的なTPU素材）" },
       ingredients: { ko: "국내 생산 안심 TPU 소재 · 미세 라운드 돌기", en: "Safe hygienic TPU material · Rounded micro bristles", zh: "韩国产安心TPU材质 · 圆润微细刷齿", ja: "安心安全TPU素材・ラウンド微細突起" }
     },
-    {
-      id: "travel_kit",
-      cat: "kit",
-      badge: "SALE · 입문/여행",
-      latin: "Travel Kit",
-      img: "assets/idx_47.png",
-      name: {
-        ko: "트리아밀리아 트래블 키트",
-        en: "TRIA MILIA Travel Kit",
-        zh: "TRIA MILIA 旅行便携套装",
-        ja: "TRIA MILIA トラベルキット"
-      },
       tagline: {
         ko: "여행·출장·헬스장에서도 살롱 퀄리티 그대로, 베스트 라인업 미니어처 세트",
         en: "Portable salon-grade mini set for travel, gym, or first-time trial",
