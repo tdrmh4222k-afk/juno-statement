@@ -15,23 +15,23 @@ window.TRIAMILIA_DATA = {
       ],
       tabs: [
         { id: "why", label: "매일 이어지는 케어" },
-        { id: "value", label: "사용 기간 · 가성비" },
+        { id: "value", label: "용량별 사용 기간" },
         { id: "products", label: "전제품 가이드" },
         { id: "routines", label: "고민별 추천 루틴" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
       why_title: "살롱 케어의 완성은, 매일 이어지는 홈케어입니다",
       why_desc: "샵에서의 케어가 시작이라면, 진짜 결을 지키는 건 집에서의 꾸준함이에요. 오늘의 윤기가 다음 방문까지 흐트러지지 않도록 살롱의 기준을 매일에 담았습니다.",
-      value_kicker: "Ⅱ · COST & DURATION",
-      value_title: "소비 대비 몇 달 쓸 수 있을까?",
-      value_desc: "모발 길이를 선택하면 1회 권장 사용량(매일 사용 기준)으로 계산한 실제 사용 개월 수와 하루·한 달 비용이 바로 나옵니다.",
+      value_kicker: "Ⅱ · CARE DURATION",
+      value_title: "모발 기장별 사용 기간과 데일리 케어 안내",
+      value_desc: "모발 기장을 선택하시면 매일 1회 권장 사용량 기준으로 얼마나 오래 사용하실 수 있는지, 하루·월 기준 케어 비용과 함께 안내해 드립니다.",
       sim_label: "내 모발 길이 선택",
       lengths: {
         short: "숏컷 · 남성 모발",
         medium: "단발 · 어깨 기장",
         long: "긴 머리 · 숱 많은 모발"
       },
-      table_headers: ["라인업", "용량 · 가격", "예상 사용 기간", "월 환산 비용", "하루 비용 · 추천 포인트"],
+      table_headers: ["라인업", "용량 · 가격", "예상 사용 기간", "월 환산 비용", "하루 기준 · 큐레이션 포인트"],
       table_note: "* 매일 1회 사용 기준 평균치입니다. 샴푸 브러쉬를 함께 쓰면 적은 양으로도 거품이 풍성하게 나 사용 기간이 더 길어집니다.",
       products_kicker: "Ⅲ · ALL 22 PRODUCTS",
       products_title: "트리아밀리아 전제품 효능 & 필요한 이유",
@@ -80,16 +80,16 @@ window.TRIAMILIA_DATA = {
       ],
       tabs: [
         { id: "why", label: "Daily Salon Ritual" },
-        { id: "value", label: "Duration & Value" },
+        { id: "value", label: "Usage Duration" },
         { id: "products", label: "All Products" },
         { id: "routines", label: "Routines" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
       why_title: "Beyond a Single Visit, Into Your Daily Ritual",
       why_desc: "A salon treatment is only the beginning—lasting texture comes from quiet consistency at home. Bring the salon standard into every day between visits.",
-      value_kicker: "Ⅱ · COST & DURATION",
-      value_title: "How Many Months Does It Last?",
-      value_desc: "Select your hair length to see real-world duration (daily use), monthly cost, and daily cost at a glance.",
+      value_kicker: "Ⅱ · CARE DURATION",
+      value_title: "Usage Duration & Daily Care Guide by Hair Length",
+      value_desc: "Select your hair length to view the estimated duration based on daily use, along with monthly and daily care figures.",
       sim_label: "Select Hair Length",
       lengths: {
         short: "Short / Men's",
@@ -135,7 +135,7 @@ window.TRIAMILIA_DATA = {
       brand_designer: "朴萨缪尔",
       cover_eyebrow: "JUNO HAIR 明洞 · 居家护发指南",
       cover_title: "TRIA MILIA 全系列产品指南",
-      cover_sub: "由JUNO HAIR 3,000名专业发型师共同研发的沙龙级居家护理。为您清晰对比全系列功效、必买理由及高性价比使用周期。",
+      cover_sub: "由JUNO HAIR 3,000名专业发型师共同研发的沙龙级居家护理。为您清晰对比全系列功效、核心优势及按发长划分的使用周期。",
       cover_foot: "JUNO HAIR × STYLIST SAMUEL PARK · 明洞艺术剧场店",
       stats: [
         { val: "3,000+", lbl: "JUNO发型师实战经验研发" },
@@ -145,16 +145,16 @@ window.TRIAMILIA_DATA = {
       ],
       tabs: [
         { id: "why", label: "日常沙龙护理" },
-        { id: "value", label: "使用周期·性价比" },
+        { id: "value", label: "容量与使用周期" },
         { id: "products", label: "全系列产品" },
         { id: "routines", label: "定制组合" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
       why_title: "比起一次护理，更在于日复一日的居家养护",
       why_desc: "沙龙护理只是起点，真正留住光泽与柔顺的，是每天在家里的坚持。让下一次到店前的每一天，都延续沙龙级的标准。",
-      value_kicker: "Ⅱ · COST & DURATION",
-      value_title: "一瓶能用几个月？每日花费多少？",
-      value_desc: "选择您的头发长度，即可按每日使用一次的标准，立即查看预计使用月数与每月/每日花费。",
+      value_kicker: "Ⅱ · CARE DURATION",
+      value_title: "按发长区分的使用周期与日常护理指南",
+      value_desc: "选择您的头发长度，即可按每日使用一次的标准，查看预计使用周期及每月、每日护理参考。",
       sim_label: "选择发长",
       lengths: {
         short: "短发 / 男士",
@@ -200,7 +200,7 @@ window.TRIAMILIA_DATA = {
       brand_designer: "パク・サムエル",
       cover_eyebrow: "JUNO HAIR 明洞 · ホームケアガイド",
       cover_title: "TRIA MILIA 全製品ガイド",
-      cover_sub: "JUNO HAIR 3,000名のスタイリストが設計したサロン専用ホームケア。全製品の効能、選ぶべき理由、コスパと使用期間を分かりやすくご案内します。",
+      cover_sub: "JUNO HAIR 3,000名のスタイリストが設計したサロン専用ホームケア。全製品の効能と特長、髪の長さ別の使用期間をご案内します。",
       cover_foot: "JUNO HAIR × STYLIST SAMUEL PARK · 明洞芸術劇場店",
       stats: [
         { val: "3,000+", lbl: "JUNOスタイリストの現場知見で開発" },
@@ -210,16 +210,16 @@ window.TRIAMILIA_DATA = {
       ],
       tabs: [
         { id: "why", label: "毎日のサロンケア" },
-        { id: "value", label: "使用期間・コスパ" },
+        { id: "value", label: "容量別ご使用期間" },
         { id: "products", label: "全製品ガイド" },
         { id: "routines", label: "お悩み別ルーティン" }
       ],
       why_kicker: "Ⅰ · PHILOSOPHY",
       why_title: "一度の施術より、毎日つづくホームケア",
       why_desc: "サロンの施術がはじまりなら、本当の艶を守るのはご自宅での積み重ね。次のご来店まで、ずっと続く美しさを日常に。",
-      value_kicker: "Ⅱ · COST & DURATION",
-      value_title: "1本で何か月使える？1日あたりのコスト",
-      value_desc: "髪の長さをお選びいただくと、1日1回使用時の目安使用期間と月額・日額コストが自動計算されます。",
+      value_kicker: "Ⅱ · CARE DURATION",
+      value_title: "髪の長さ別・使用期間とデイリーケアのご案内",
+      value_desc: "髪の長さをお選びいただくと、1日1回ご使用いただいた際の目安期間と月額・日額のケア目安をご確認いただけます。",
       sim_label: "髪の長さを選択",
       lengths: {
         short: "ショート・メンズ",
@@ -330,10 +330,10 @@ window.TRIAMILIA_DATA = {
     {
       num: "04",
       title: {
-        ko: "하루 400~700원대, 압도적 가성비",
-        en: "Only ~400–700 KRW/day Value",
-        zh: "每天仅需400~700韩元，超高性价比",
-        ja: "1日わずか400〜700ウォン台の高コスパ"
+        ko: "고농축 살롱 포뮬러, 하루 400~700원대의 품격",
+        en: "Concentrated Salon Formula · ~400–700 KRW/day",
+        zh: "高浓缩沙龙配方，每日仅约400~700韩元",
+        ja: "高濃縮サロン処方・1日あたり400〜700ウォン台"
       },
       body: {
         ko: "고농축 살롱 포뮬러라 1회 사용량이 적습니다. 대용량 600g 샴푸는 3~5개월, 오일은 4~5개월 사용 가능해 하루 커피 한 잔의 1/10 가격으로 두피·모발을 지킵니다.",
@@ -1242,10 +1242,10 @@ window.TRIAMILIA_DATA = {
         ja: "爪を立てて洗ってしまい頭皮が赤い方、ネイルをしていて洗いにくい方"
       },
       whyBuy: {
-        ko: "25,000원 한 번 구매로 1년 이상 반영구 사용(하루 약 68원)! 샴푸를 절반만 써도 거품이 훨씬 풍성하게 나기 때문에 결국 샴푸값까지 아껴주는 최고의 가성비 아이템입니다.",
+        ko: "25,000원 한 번 구매로 1년 이상 반영구 사용(하루 약 68원)이 가능합니다. 샴푸를 절반만 써도 거품이 훨씬 풍성하게 나기 때문에 샴푸 사용 기간까지 자연스럽게 늘려 줍니다.",
         en: "One 25,000 KRW purchase lasts over a year (~68 KRW/day) and creates richer lather with half the shampoo — paying for itself in shampoo savings!",
         zh: "25,000韩元一次购买可用一年以上（每天仅约68韩元）！只需平时一半的洗发水就能打出丰富泡沫，反而帮你省下洗发水钱。",
-        ja: "1回の購入で1年以上（1日約68ウォン）使え、半量のシャンプーでも濃密な泡が立つため、シャンプー代の節約にもなる最強コスパアイテムです。"
+        ja: "1回のご購入で1年以上（1日約68ウォン）お使いいただけ、少量のシャンプーでも濃密な泡が立つため、日々のケア効率を高めてくれます。"
       },
       scent: { ko: "무향 (TPU 위생 소재)", en: "Unscented (Hygienic TPU)", zh: "无香（TPU安心卫生材质）", ja: "無香料（衛生的なTPU素材）" },
       ingredients: { ko: "국내 생산 안심 TPU 소재 · 미세 라운드 돌기", en: "Safe hygienic TPU material · Rounded micro bristles", zh: "韩国产安心TPU材质 · 圆润微细刷齿", ja: "安心安全TPU素材・ラウンド微細突起" }
