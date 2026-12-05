@@ -92,17 +92,6 @@
       if (t) a.innerHTML = state.lang === "ko" ? esc(t.label) : `${esc(t.label)} <span style="opacity:.65;font-size:.85em">(${esc(kt.label)})</span>`;
     });
 
-    // Cover stats
-    document.getElementById("cover-stats").innerHTML = u.stats
-      .map((s, i) => {
-        const ks = koU.stats[i];
-        return `<div class="stat-box">
-          <div class="stat-val">${esc(s.val)}</div>
-          <div class="stat-lbl">${bi(s.lbl, ks.lbl)}</div>
-        </div>`;
-      })
-      .join("");
-
     // Cover TOC
     document.getElementById("cover-toc").innerHTML = u.tabs
       .map((t, i) => {
