@@ -1407,6 +1407,37 @@ body.scrolled .top .tabs { padding-bottom: 8px; }
   line-height: 1.25;
 }
 
+.ko-in {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 5px;
+  letter-spacing: 0;
+  vertical-align: baseline;
+}
+
+.ko-blk {
+  display: block;
+  font-size: 0.76em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.btn.primary .ko-in,
+.btn.primary .ko-blk,
+.chip.active .ko-in {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.thead .ko-blk {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
 /* ---------------- pencil handwriting pads ---------------- */
 
 [hidden] { display: none !important; }

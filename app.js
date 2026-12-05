@@ -243,6 +243,14 @@
     var lang = I18N[rec.lang] ? rec.lang : 'ko';
     var L = I18N[lang] || {};
     var F = L.form || {};
+    var Lko = I18N.ko || {};
+    var Fko = Lko.form || {};
+    var showKo = lang !== 'ko';
+    function biLabel(val, koVal, sep) {
+      val = val || '';
+      if (!showKo || !koVal || koVal === val) return val;
+      return val + (sep || ' · ') + koVal;
+    }
     var scale = opts.scale || 2;
     var make = opts.makeCanvas || function () { return document.createElement('canvas'); };
     var sigImg = opts.signatureImage || null;
@@ -266,14 +274,21 @@
 
     var noteW = 404;
     var note1 = wrapText(pc, F.note1 || '', noteW, 10, 400, SANS);
+    var note1Ko = showKo && Fko.note1 ? wrapText(pc, Fko.note1, noteW, 9, 400, SANS) : [];
     var note2 = wrapText(pc, F.note2 || '', noteW, 10, 400, SANS);
+    var note2Ko = showKo && Fko.note2 ? wrapText(pc, Fko.note2, noteW, 9, 400, SANS) : [];
     var memoText = String(rec.memo || '').trim();
     var memoLines = memoText ? wrapText(pc, memoText, noteW, 10.5, 400, SANS).slice(0, 5) : [];
 
-    var THEAD = 56, ROW = 46, TFOOT = 44, GAP = 26;
+    var agreeLines = wrapText(pc, F.agreement || '', CW - 160, 14.5, 600, SANS);
+    var agreeKoLines = showKo && Fko.agreement ? wrapText(pc, Fko.agreement, CW - 160, 11.5, 500, SANS) : [];
+    var legalLines = wrapText(pc, F.legal || '', CW - 40, 9.5, 400, SANS);
+    var legalKoLines = showKo && Fko.legal ? wrapText(pc, Fko.legal, CW - 40, 8.5, 400, SANS) : [];
+
+    var THEAD = showKo ? 64 : 56, ROW = 46, TFOOT = 44, GAP = 26;
 
     var yBrand = MARGIN;
-    var yRule = yBrand + 86;
+    var yRule = yBrand + 92;
     var yInfo = yRule + 32;
     var yTable1 = yInfo + 110;
     var yTable2 = yTable1 + THEAD + rows1.length * ROW + TFOOT + GAP;
@@ -281,13 +296,15 @@
     var yPay = yTotal + 58 + 26;
 
     var payH = 34 + 3 * 40 + 44;
-    var notesH = 8 + note1.length * 15 + 10 + note2.length * 15 + 22 + 16 + Math.max(3, memoLines.length) * 16 + 16;
+    var notesH = 8 + note1.length * 14 + note1Ko.length * 12 + 8 + note2.length * 14 + note2Ko.length * 12 + 22 + 16 + Math.max(3, memoLines.length) * 16 + 16;
     var blockH = Math.max(payH, notesH);
 
-    var yAgree = yPay + blockH + 36;
-    var ySign = yAgree + 80;
+    var yAgree = yPay + blockH + 34;
+    var agreeH = agreeLines.length * 21 + (agreeKoLines.length ? 4 + agreeKoLines.length * 16 : 0);
+    var ySign = yAgree + Math.max(60, agreeH + 26);
     var yLegal = ySign + 122;
-    var yFooter = yLegal + 40;
+    var legalH = legalLines.length * 13 + (legalKoLines.length ? 4 + legalKoLines.length * 12 : 0);
+    var yFooter = yLegal + Math.max(36, legalH + 14);
     var height = yFooter + 64;
 
     var cvs = make();
@@ -375,12 +392,15 @@
     var timesW = 22;
     txt(L.meta ? L.meta.stylistKo || '박사무엘' : '박사무엘', xMark + timesW + 14, yBrand + 38, { size: 23, weight: 700, family: SANS, color: INK });
 
-    txt('STYLIST ' + ((L.meta && L.meta.stylistEn) || 'SAMUEL PARK') + '  ·  ' + ((L.meta && L.meta.place) || '명동예술극장점'),
+    txt('STYLIST ' + ((L.meta && L.meta.stylistEn) || 'SAMUEL PARK') + '  ·  ' + biLabel(L.meta && L.meta.place, Lko.meta && Lko.meta.place),
       brandX, yBrand + 68, { size: 9.5, weight: 600, color: GOLD, tracking: 2.2 });
 
     /* document title, right */
-    txt(F.title || '', W - MARGIN, yBrand + 32, { size: 25, weight: 700, align: 'right' });
-    txt(formatDate(rec.date, lang), W - MARGIN, yBrand + 58, { size: 11.5, color: MUTED, align: 'right' });
+    txt(F.title || '', W - MARGIN, yBrand + 28, { size: 24, weight: 700, align: 'right' });
+    if (showKo && Fko.title && Fko.title !== F.title) {
+      txt(Fko.title, W - MARGIN, yBrand + 46, { size: 12.5, weight: 500, color: MUTED, align: 'right' });
+    }
+    txt(formatDate(rec.date, lang), W - MARGIN, yBrand + 66, { size: 11.5, color: MUTED, align: 'right' });
 
     goldRule(yRule);
 
@@ -395,7 +415,7 @@
     }
 
     function infoCell(x, y, label, value, w, img) {
-      txt(label, x, y, { size: 9, weight: 600, color: MUTED, tracking: 1.4 });
+      txt(label, x, y, { size: 9, weight: 600, color: MUTED, tracking: 1.0 });
       if (img && img.width) {
         drawImageInBox(img, x, y + 4, w, 28, 'left');
       } else {
@@ -405,17 +425,17 @@
     }
 
     var infoW = (CW - 40) / 2;
-    infoCell(MARGIN, yInfo, F.customer || '', rec.customer || '', infoW, opts.customerImage);
-    infoCell(MARGIN + infoW + 40, yInfo, F.designer || '', rec.designer || '', infoW, opts.designerImage);
+    infoCell(MARGIN, yInfo, biLabel(F.customer, Fko.customer), rec.customer || '', infoW, opts.customerImage);
+    infoCell(MARGIN + infoW + 40, yInfo, biLabel(F.designer, Fko.designer), rec.designer || '', infoW, opts.designerImage);
 
-    var memLabel = F.none || 'None';
+    var memLabel = biLabel(F.none || 'None', Fko.none || '없음');
     if (rec.membership === 'blue') memLabel = 'Blue 10%';
     if (rec.membership === 'red') memLabel = 'Red 15%';
     if (rec.membership === 'black') memLabel = 'Black 20%';
     var memText = memLabel;
 
-    infoCell(MARGIN, yInfo + 56, F.membership || '', memText, infoW);
-    infoCell(MARGIN + infoW + 40, yInfo + 56, F.date || '', formatDate(rec.date, lang), infoW);
+    infoCell(MARGIN, yInfo + 56, biLabel(F.membership, Fko.membership), memText, infoW);
+    infoCell(MARGIN + infoW + 40, yInfo + 56, biLabel(F.date, Fko.date), formatDate(rec.date, lang), infoW);
 
     /* ---- tables ---- */
     var COLS1 = [
@@ -535,20 +555,22 @@
     var totals = { table1: sumRows(rows1), table2: sumRows(rows2) };
     totals.treatment = totals.table1 + totals.table2;
 
+    function hdr(val, koVal) { return biLabel(val, koVal, '\n'); }
+
     drawTable(yTable1, COLS1,
-      [F.col.service, F.col.base, F.col.mem, F.col.prem, F.col.after],
-      rows1, F.subtotal, totals.table1, 'premium');
+      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.prem, Fko.col.prem), hdr(F.col.after, Fko.col.after)],
+      rows1, biLabel(F.subtotal, Fko.subtotal), totals.table1, 'premium');
 
     drawTable(yTable2, COLS2,
-      [F.col.service, F.col.base, F.col.mem, F.col.pkg, F.col.after],
-      rows2, F.subtotal, totals.table2, 'package');
+      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.pkg, Fko.col.pkg), hdr(F.col.after, Fko.col.after)],
+      rows2, biLabel(F.subtotal, Fko.subtotal), totals.table2, 'package');
 
     /* ---- grand total ---- */
     c.fillStyle = '#f1e8d6';
     c.fillRect(MARGIN, yTotal, CW, 54);
     hline(MARGIN, MARGIN + CW, yTotal, '#c9bda2', 1.2);
     hline(MARGIN, MARGIN + CW, yTotal + 54, '#c9bda2', 1.2);
-    txt(F.totalTreatment || '', MARGIN + 18, yTotal + 34, { size: 12.5, weight: 600, color: INK2 });
+    txt(biLabel(F.totalTreatment, Fko.totalTreatment), MARGIN + 18, yTotal + 34, { size: 12.5, weight: 600, color: INK2 });
     txt(nf(totals.treatment) + '  ' + (F.unit || ''), MARGIN + CW - 18, yTotal + 36, { size: 19, weight: 700, align: 'right' });
 
     /* ---- payments + notes ---- */
@@ -564,13 +586,13 @@
     c.fillStyle = BAND;
     c.fillRect(payX + 0.5, yPay + 0.5, payW - 1, 33);
 
-    txt(F.payment || '', payX + 12, yPay + 22, { size: 10, weight: 700, color: INK2 });
-    txt(F.amount || '', payX + payW - 12, yPay + 22, { size: 10, weight: 700, color: INK2, align: 'right' });
+    txt(biLabel(F.payment, Fko.payment), payX + 12, yPay + 22, { size: 10, weight: 700, color: INK2 });
+    txt(biLabel(F.amount, Fko.amount), payX + payW - 12, yPay + 22, { size: 10, weight: 700, color: INK2, align: 'right' });
 
     var payRows = [
-      [F.regular, (rec.payments && rec.payments.regular) || 0],
-      [F.premiumPay, (rec.payments && rec.payments.premium) || 0],
-      [F.packagePay, (rec.payments && rec.payments.package) || 0]
+      [biLabel(F.regular, Fko.regular), (rec.payments && rec.payments.regular) || 0],
+      [biLabel(F.premiumPay, Fko.premiumPay), (rec.payments && rec.payments.premium) || 0],
+      [biLabel(F.packagePay, Fko.packagePay), (rec.payments && rec.payments.package) || 0]
     ];
 
     for (var pi = 0; pi < payRows.length; pi++) {
@@ -588,19 +610,21 @@
     hline(payX, payX + payW, pty, '#cbbfa5', 1);
     c.fillStyle = '#faf4e7';
     c.fillRect(payX + 0.5, pty + 0.5, payW - 1, 43);
-    txt(F.totalPay || '', payX + 12, pty + 27, { size: 11, weight: 700 });
+    txt(biLabel(F.totalPay, Fko.totalPay), payX + 12, pty + 27, { size: 11, weight: 700 });
     txt(nf(totalPay) + '  ' + (F.unit || ''), payX + payW - 12, pty + 28, { size: 14.5, weight: 700, align: 'right' });
 
     /* notes */
     c.strokeStyle = LINE;
     c.strokeRect(notesX, yPay, notesW, payH);
     var ny = yPay + 20;
-    note1.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 15; });
+    note1.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 14; });
+    note1Ko.forEach(function (line) { txt(line, notesX + 12, ny, { size: 9, color: MUTED }); ny += 12; });
     ny += 6;
-    note2.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 15; });
+    note2.forEach(function (line) { txt(line, notesX + 12, ny, { size: 10, color: INK2 }); ny += 14; });
+    note2Ko.forEach(function (line) { txt(line, notesX + 12, ny, { size: 9, color: MUTED }); ny += 12; });
 
-    ny += 20;
-    txt((F.memo || 'MEMO') + (rec.ack ? '   ✓ ' + (F.ack || '') : ''), notesX + 12, ny, { size: 9.5, weight: 700, color: MUTED, tracking: 0.8 });
+    ny += 18;
+    txt(biLabel(F.memo || 'MEMO', Fko.memo || '메모') + (rec.ack ? '   ✓ ' + biLabel(F.ack, Fko.ack) : ''), notesX + 12, ny, { size: 9.5, weight: 700, color: MUTED, tracking: 0.6 });
     ny += 10;
     if (rec.memoMode !== 'text' && opts.memoImage && opts.memoImage.width) {
       var memoBoxH = Math.max(46, yPay + payH - ny - 10);
@@ -620,12 +644,17 @@
     }
 
     /* ---- agreement ---- */
-    var agreeLines = wrapText(pc, F.agreement || '', CW - 160, 14.5, 600, SANS);
     setFont(c, 14.5, 600, SANS);
     var agreeTop = yAgree;
     agreeLines.forEach(function (line, i) {
       txt(line, W / 2, agreeTop + i * 21, { size: 14.5, weight: 600, align: 'center' });
     });
+    if (agreeKoLines.length) {
+      var koAgreeTop = agreeTop + agreeLines.length * 21 + 4;
+      agreeKoLines.forEach(function (line, i) {
+        txt(line, W / 2, koAgreeTop + i * 16, { size: 11.5, weight: 500, color: MUTED, align: 'center' });
+      });
+    }
 
     /* ---- signature block ---- */
     var sigBoxW = 330, sigBoxH = 118;
@@ -634,7 +663,7 @@
 
     c.strokeStyle = LINE;
     c.strokeRect(sigX, sigY, sigBoxW, sigBoxH);
-    txt(F.signature || 'Signature', sigX + 10, sigY + 17, { size: 8.5, color: MUTED, tracking: 1.2 });
+    txt(biLabel(F.signature || 'Signature', Fko.signature || '서명'), sigX + 10, sigY + 17, { size: 8.5, color: MUTED, tracking: 0.8 });
 
     if (sigImg && sigImg.width) {
       var pad = 8;
@@ -645,8 +674,8 @@
       c.drawImage(sigImg, sigX + (sigBoxW - dw) / 2, sigY + 22 + (availH - dh) / 2, dw, dh);
     }
 
-    txt((F.date || '') + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 40, { size: 12, color: INK2 });
-    var signPrefix = (F.signName || '') + ' : ';
+    txt(biLabel(F.date, Fko.date) + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 40, { size: 12, color: INK2 });
+    var signPrefix = biLabel(F.signName, Fko.signName) + ' : ';
     var signImgToDraw = opts.signNameImage || (!rec.signName ? opts.customerImage : null);
     if (signImgToDraw && signImgToDraw.width) {
       txt(signPrefix, MARGIN, sigY + 74, { size: 13, weight: 600 });
@@ -659,10 +688,15 @@
     }
 
     /* ---- legal + footer ---- */
-    var legalLines = wrapText(pc, F.legal || '', CW - 40, 9.5, 400, SANS);
     legalLines.forEach(function (line, i) {
       txt(line, W / 2, yLegal + i * 13, { size: 9.5, color: MUTED, align: 'center' });
     });
+    if (legalKoLines.length) {
+      var koLegalTop = yLegal + legalLines.length * 13 + 4;
+      legalKoLines.forEach(function (line, i) {
+        txt(line, W / 2, koLegalTop + i * 12, { size: 8.5, color: MUTED, align: 'center' });
+      });
+    }
 
     goldRule(yFooter);
     txt('JUNO HAIR', W / 2 - 42, yFooter + 26, { size: 11, weight: 600, family: SERIF, tracking: 1.6, color: INK, align: 'right' });
@@ -750,10 +784,26 @@
 
   /* ---------------- static text ---------------- */
 
+  var BLK_KEYS = {
+    'form.title': 1, 'form.note1': 1, 'form.note2': 1, 'form.agreement': 1,
+    'form.legal': 1, 'form.memoHint': 1, 'form.signHint': 1,
+    'form.table1Title': 1, 'form.table2Title': 1, 'saved.sub': 1, 'saved.device': 1
+  };
+  var SKIP_KO_KEYS = { 'form.unit': 1, 'tabs.menu': 1, 'tabs.form': 1, 'tabs.saved': 1 };
+
   function applyI18n(root) {
+    var showKo = state.lang !== 'ko';
     $$('[data-i18n]', root).forEach(function (el) {
-      var val = T(el.getAttribute('data-i18n'));
-      if (typeof val === 'string') el.textContent = val;
+      var key = el.getAttribute('data-i18n');
+      var val = T(key);
+      if (typeof val !== 'string') return;
+      var koVal = showKo && !SKIP_KO_KEYS[key] ? t(key, 'ko') : '';
+      if (koVal && koVal !== val) {
+        var cls = BLK_KEYS[key] ? 'ko-blk' : 'ko-in';
+        el.innerHTML = esc(val) + '<span class="' + cls + '">' + esc(koVal) + '</span>';
+      } else {
+        el.textContent = val;
+      }
     });
     document.documentElement.setAttribute('lang', state.lang);
     if (D[state.lang] && D[state.lang].meta) document.title = D[state.lang].meta.title;
@@ -815,8 +865,23 @@
       ul.appendChild(li);
     });
 
-    $('#price-note').textContent = M.priceNote;
-    $('#member-line').textContent = M.memberLine;
+    var noteEl = $('#price-note');
+    noteEl.textContent = M.priceNote;
+    if (showKo && Mko.priceNote && Mko.priceNote !== M.priceNote) {
+      var nk = document.createElement('span');
+      nk.className = 'ko-blk';
+      nk.textContent = Mko.priceNote;
+      noteEl.appendChild(nk);
+    }
+
+    var memEl = $('#member-line');
+    memEl.textContent = M.memberLine;
+    if (showKo && Mko.memberLine && Mko.memberLine !== M.memberLine) {
+      var mk = document.createElement('span');
+      mk.className = 'ko-blk';
+      mk.textContent = Mko.memberLine;
+      memEl.appendChild(mk);
+    }
 
     var grid = $('#clinic-grid');
     grid.innerHTML = '';
@@ -973,44 +1038,65 @@
 
   function renderThead(n) {
     var f = F();
+    var fko = D.ko.form || {};
+    var showKo = state.lang !== 'ko';
     var cols = [f.col.service, f.col.base, f.col.mem, n === 1 ? f.col.prem : f.col.pkg, f.col.after, ''];
+    var koCols = [fko.col.service, fko.col.base, fko.col.mem, n === 1 ? fko.col.prem : fko.col.pkg, fko.col.after, ''];
     var host = $('#thead' + n);
     host.innerHTML = '';
-    cols.forEach(function (label) {
+    cols.forEach(function (label, idx) {
       var d = document.createElement('div');
       d.textContent = label;
+      if (showKo && koCols[idx] && koCols[idx] !== label) {
+        var s = document.createElement('span');
+        s.className = 'ko-blk';
+        s.textContent = koCols[idx];
+        d.appendChild(s);
+      }
       host.appendChild(d);
     });
   }
 
   function optionsHTML(n, row) {
     var f = F();
+    var fko = D.ko.form || {};
+    var showKo = state.lang !== 'ko';
     var list = n === 1 ? PREMIUM : PACKAGE;
     var labels = (n === 1 ? f.premiumOptions : f.packageOptions) || [];
+    var koLabels = (n === 1 ? fko.premiumOptions : fko.packageOptions) || [];
     var key = n === 1 ? row.premKey : row.pkgKey;
     return list.map(function (opt, i) {
-      return '<option value="' + opt.key + '"' + (opt.key === key ? ' selected' : '') + '>' + esc(labels[i] || opt.key) + '</option>';
+      var lbl = labels[i] || opt.key;
+      if (showKo && koLabels[i] && koLabels[i] !== lbl) lbl += ' · ' + koLabels[i];
+      return '<option value="' + opt.key + '"' + (opt.key === key ? ' selected' : '') + '>' + esc(lbl) + '</option>';
     }).join('');
   }
 
   function rowNode(row, n) {
     var f = F();
-    var koSub = state.lang !== 'ko' ? koNameOf(row.svc, row.svcKey) : '';
+    var fko = D.ko.form || {};
+    var showKo = state.lang !== 'ko';
+    var koSub = showKo ? koNameOf(row.svc, row.svcKey) : '';
     var showSub = koSub && koSub !== row.svc;
+    var ph = f.svcPlaceholder || '';
+    if (showKo && fko.svcPlaceholder && fko.svcPlaceholder !== ph) ph += ' (' + fko.svcPlaceholder + ')';
+    function cellLbl(val, koVal) {
+      return esc(val) + (showKo && koVal && koVal !== val ? '<span class="ko-in">' + esc(koVal) + '</span>' : '');
+    }
     var el = document.createElement('div');
     el.className = 'row';
     el.setAttribute('data-key', row.key);
     el.innerHTML =
-      '<div class="cell c-svc"><label>' + esc(f.col.service) + '</label>' +
-      '<input class="in js-svc" type="text" placeholder="' + esc(f.svcPlaceholder || '') + '" value="' + esc(row.svc) + '" aria-label="' + esc(f.col.service) + '">' +
+      '<div class="cell c-svc"><label>' + cellLbl(f.col.service, fko.col.service) + '</label>' +
+      '<input class="in js-svc" type="text" placeholder="' + esc(ph) + '" value="' + esc(row.svc) + '" aria-label="' + esc(f.col.service) + '">' +
       '<div class="svc-ko"' + (showSub ? '' : ' hidden') + '>' + esc(showSub ? koSub : '') + '</div></div>' +
-      '<div class="cell c-base"><label>' + esc(f.col.base) + '</label>' +
+      '<div class="cell c-base"><label>' + cellLbl(f.col.base, fko.col.base) + '</label>' +
       '<div class="moneybox"><input class="in num js-base" inputmode="numeric" value="' + (row.base ? nf(row.base) : '') + '" aria-label="' + esc(f.col.base) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
-      '<div class="cell c-mem"><label>' + esc(f.col.mem) + '</label><span class="calc js-memdisc">–</span></div>' +
-      '<div class="cell c-benefit"><label>' + esc(n === 1 ? f.col.prem : f.col.pkg) + '</label>' +
+      '<div class="cell c-mem"><label>' + cellLbl(f.col.mem, fko.col.mem) + '</label><span class="calc js-memdisc">–</span></div>' +
+      '<div class="cell c-benefit"><label>' + cellLbl(n === 1 ? f.col.prem : f.col.pkg, n === 1 ? fko.col.prem : fko.col.pkg) + '</label>' +
       '<div class="benefit-cell"><span class="selwrap"><select class="sel js-benefit" aria-label="' + esc(n === 1 ? f.col.prem : f.col.pkg) + '">' + optionsHTML(n, row) + '</select></span>' +
       '<span class="benefit-amt js-benamt">–</span></div></div>' +
-      '<div class="cell c-after"><label>' + esc(f.col.after) + '</label>' +
+      '<div class="cell c-after"><label>' + cellLbl(f.col.after, fko.col.after) + '</label>' +
       '<div class="moneybox"><input class="in num js-after" inputmode="numeric" value="' + (row.after ? nf(row.after) : '') + '" aria-label="' + esc(f.col.after) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
       '<div class="cell c-del"><button type="button" class="x js-del" aria-label="' + esc(f.delRow) + '">×</button></div>';
     return el;
@@ -1046,9 +1132,10 @@
 
   function renderMembership() {
     var f = F();
+    var noneLbl = (f.none || 'None') + (state.lang !== 'ko' && D.ko.form.none && D.ko.form.none !== f.none ? ' (' + D.ko.form.none + ')' : '');
     var host = $('#member-chips');
     host.innerHTML = '';
-    [[ 'none', f.none || 'None' ], [ 'blue', 'Blue 10%' ], [ 'red', 'Red 15%' ], [ 'black', 'Black 20%' ]].forEach(function (pair) {
+    [[ 'none', noneLbl ], [ 'blue', 'Blue 10%' ], [ 'red', 'Red 15%' ], [ 'black', 'Black 20%' ]].forEach(function (pair) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip' + (state.membership === pair[0] ? ' active' : '');
@@ -1581,7 +1668,9 @@
     var label = $('#sign-state');
     if (wrap) wrap.classList.toggle('signed', !!signed);
     if (label) {
-      label.textContent = signed ? (f.signDone || 'Signed') : (f.signEmpty || '');
+      var mainLbl = signed ? (f.signDone || 'Signed') : (f.signEmpty || '');
+      var koLbl = state.lang !== 'ko' ? (signed ? (D.ko.form.signDone || '') : (D.ko.form.signEmpty || '')) : '';
+      label.textContent = koLbl && koLbl !== mainLbl ? mainLbl + ' (' + koLbl + ')' : mainLbl;
       label.classList.toggle('ok', !!signed);
     }
   }

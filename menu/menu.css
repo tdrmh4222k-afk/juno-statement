@@ -548,6 +548,41 @@ main { display: block; }
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ko-sub,
+.ko-blk {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted, #7c7265);
+  margin-top: 2px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.ko-in {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted, #7c7265);
+  margin-left: 5px;
+  letter-spacing: 0;
+}
+
+.cover .ko-blk,
+.cover .ko-in {
+  color: rgba(247, 241, 232, 0.72);
+}
+
+.display .ko-blk {
+  font-size: 0.34em;
+  margin-top: 8px;
 }
 .dotline {
   flex: 1;
