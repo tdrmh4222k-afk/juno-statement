@@ -747,6 +747,7 @@
     designer: '박사무엘 (Samuel Park)',
     membership: 'none',
     date: isoToday(),
+    dateAuto: true,
     rows1: [],
     rows2: [],
     pay: { regular: 0, premium: 0, package: 0, premiumAuto: true },
@@ -1258,6 +1259,8 @@
         designer: state.designer,
         membership: state.membership,
         date: state.date,
+        dateAuto: state.dateAuto,
+        savedDay: isoToday(),
         rows1: state.rows1,
         rows2: state.rows2,
         pay: state.pay,
@@ -1283,9 +1286,19 @@
     try {
       var d = JSON.parse(raw);
       if (!d) return;
-      ['customer', 'designer', 'membership', 'date', 'memo', 'signName', 'memoMode', 'customerMode', 'designerMode', 'signNameMode'].forEach(function (k) {
+      ['customer', 'designer', 'membership', 'memo', 'signName', 'memoMode', 'customerMode', 'designerMode', 'signNameMode'].forEach(function (k) {
         if (typeof d[k] === 'string') state[k] = d[k];
       });
+      if (typeof d.date === 'string' && d.date) state.date = d.date;
+      if (typeof d.dateAuto === 'boolean') state.dateAuto = d.dateAuto;
+      /* A statement belongs to the day it is written. A draft the stylist left in this
+         tab on an earlier day opens on today's date; a date they picked by hand stays
+         only for the rest of the day they picked it. */
+      var today = isoToday();
+      if (!d.savedDay || d.savedDay !== today || state.dateAuto) {
+        state.date = today;
+        state.dateAuto = true;
+      }
       ['memoDrawing', 'customerDrawing', 'designerDrawing', 'signNameDrawing'].forEach(function (k) {
         if (typeof d[k] === 'string' || d[k] === null) state[k] = d[k];
       });
@@ -1332,6 +1345,30 @@
   function renderDocDate() {
     var el = $('#doc-date');
     if (el) el.textContent = formatDate(state.date, state.lang);
+  }
+
+  /* The desk tablet keeps this page open all day, so the date has to move on by
+     itself: when the page comes back after midnight (or out of Safari's page cache
+     or the app switcher) it shows today's date again. A date the stylist typed in
+     by hand is left alone until the next statement. */
+  function refreshTodayIfNeeded() {
+    if (!state.dateAuto) return;
+    var today = isoToday();
+    if (state.date === today) return;
+    state.date = today;
+    var input = $('#f-date');
+    if (input) input.value = today;
+    renderDocDate();
+    saveDraftSoon();
+  }
+
+  function watchToday() {
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) refreshTodayIfNeeded();
+    });
+    global.addEventListener('pageshow', refreshTodayIfNeeded);
+    global.addEventListener('focus', refreshTodayIfNeeded);
+    global.setInterval(refreshTodayIfNeeded, 60000);
   }
 
   function onRowsInput(e) {
@@ -2038,6 +2075,7 @@
     state.designer = '박사무엘 (Samuel Park)';
     state.membership = 'none';
     state.date = isoToday();
+    state.dateAuto = true;
     state.rows1 = [newRow(), newRow(), newRow()];
     state.rows2 = [newRow(), newRow()];
     state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true };
@@ -2433,6 +2471,7 @@
 
     $('#f-date').addEventListener('change', function (e) {
       state.date = e.target.value || isoToday();
+      state.dateAuto = state.date === isoToday();
       renderDocDate();
       saveDraftSoon();
     });
@@ -2589,8 +2628,10 @@
     renderMembership();
     buildRows();
     syncInputs();
+    refreshTodayIfNeeded();
     recalcAll();
     bindEvents();
+    watchToday();
     pad.init();
     initFreePads();
     updateSignState(false);
