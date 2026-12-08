@@ -107,7 +107,9 @@
     var memDisc = row.memDisc != null ? Math.max(0, Math.round(Number(row.memDisc) || 0)) : Math.round(base * (memRate || 0));
     var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * opt.rate);
     var discRate = clipRate(row.disc);
-    var itemDisc = row.itemDisc != null ? Math.max(0, Math.round(Number(row.itemDisc) || 0)) : Math.round(base * discRate / 100);
+    /* the line discount is always the rate on the cover price, so a saved record
+       recomputed later comes out the same */
+    var itemDisc = Math.round(base * discRate / 100);
     var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc - itemDisc);
     return {
       svc: String(row.svc || ''), svcKey: row.svcKey || '', base: base, memDisc: memDisc, benDisc: benDisc,
@@ -1216,7 +1218,7 @@
       var on = uniform && shared === v;
       b.className = 'chip' + (on ? ' active' : '');
       var lbl = v === 0 ? (f.none || '—') : v + '%';
-      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' · ' + fko.none;
+      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' (' + fko.none + ')';
       b.textContent = lbl;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.addEventListener('click', function () {
@@ -1302,7 +1304,7 @@
     var inList = DISCOUNTS.indexOf(rate) >= 0;
     var html = DISCOUNTS.map(function (v) {
       var lbl = v === 0 ? (f.none || '—') : v + '%';
-      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' · ' + fko.none;
+      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' (' + fko.none + ')';
       return '<option value="' + v + '"' + (v === rate ? ' selected' : '') + '>' + esc(lbl) + '</option>';
     }).join('');
     html += '<option value="custom"' + (inList ? '' : ' selected') + '>' + esc(f.discCustom || '') + '</option>';
@@ -1410,11 +1412,11 @@
 
     state.rows1.forEach(function (row) {
       var c = computeRow(row, rate, PREMIUM, 'premKey');
-      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.after = c.after;
+      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.itemDisc = c.itemDisc; row.after = c.after;
     });
     state.rows2.forEach(function (row) {
       var c = computeRow(row, rate, PACKAGE, 'pkgKey');
-      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.after = c.after;
+      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.itemDisc = c.itemDisc; row.after = c.after;
     });
 
     syncPremiumPay();
