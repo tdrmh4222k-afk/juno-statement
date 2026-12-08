@@ -911,6 +911,19 @@ select.sel:focus { outline: none; border-color: var(--gold); }
 }
 
 .grand .lbl { font-size: 12px; letter-spacing: 0.03em; opacity: 0.8; }
+.grand .lbl .auto-tag {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 2px 7px 2px;
+  border: 1px solid rgba(247, 238, 218, 0.34);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(247, 238, 218, 0.82);
+  vertical-align: 2px;
+}
 .grand strong { font-size: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
 .grand .u { color: rgba(247, 238, 218, 0.6); }
 
@@ -937,6 +950,27 @@ select.sel:focus { outline: none; border-color: var(--gold); }
 
 .pay-head > div { padding: 9px 12px; }
 .pay-head > div:last-child { border-left: 1px solid var(--line-2); }
+.pay-head > div:first-child { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.auto-chip {
+  padding: 2px 9px 2px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.auto-chip.on {
+  border-color: rgba(169, 133, 79, 0.55);
+  background: rgba(217, 196, 155, 0.24);
+  color: var(--gold);
+}
+
+.auto-chip:active { transform: scale(0.97); }
 
 .pay-row {
   display: grid;
@@ -1011,6 +1045,43 @@ textarea.memo:focus { outline: none; border-color: var(--gold); }
   border-radius: 14px;
   padding: 18px 16px 16px;
   background: linear-gradient(180deg, #fffdf8, #f9f4e9);
+}
+
+.sign-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 2px 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fdf8ec, #f7f0df);
+}
+
+.sign-amount .lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+
+.sign-amount strong {
+  margin-left: auto;
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.sign-amount .u { font-size: 11px; color: var(--muted); margin-left: 2px; }
+
+.sign-pay {
+  flex-basis: 100%;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .agree {

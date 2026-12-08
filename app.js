@@ -353,7 +353,7 @@
     var yAgree = yPay + blockH + 34;
     var agreeH = agreeLines.length * 21 + (agreeKoLines.length ? 4 + agreeKoLines.length * 16 : 0);
     var ySign = yAgree + Math.max(60, agreeH + 26);
-    var yLegal = ySign + 122;
+    var yLegal = ySign + 128;
     var legalH = legalLines.length * 13 + (legalKoLines.length ? 4 + legalKoLines.length * 12 : 0);
     var yFooter = yLegal + Math.max(36, legalH + 14);
     var height = yFooter + 64;
@@ -725,6 +725,13 @@
     var sigX = W - MARGIN - sigBoxW;
     var sigY = ySign;
 
+    /* the amount being agreed to, where the customer signs */
+    var amtLabel = biLabel(F.totalTreatment, Fko.totalTreatment) + ' : ';
+    txt(amtLabel, MARGIN, sigY + 17, { size: 11.5, weight: 600, color: INK2 });
+    setFont(c, 11.5, 600, SANS);
+    var amtLabelW = c.measureText(amtLabel).width;
+    txt(nf(totals.treatment) + ' ' + (F.unit || ''), MARGIN + amtLabelW + 3, sigY + 18, { size: 15.5, weight: 700 });
+
     c.strokeStyle = LINE;
     c.strokeRect(sigX, sigY, sigBoxW, sigBoxH);
     txt(biLabel(F.signature || 'Signature', Fko.signature || '서명'), sigX + 10, sigY + 17, { size: 8.5, color: MUTED, tracking: 0.8 });
@@ -738,17 +745,17 @@
       c.drawImage(sigImg, sigX + (sigBoxW - dw) / 2, sigY + 22 + (availH - dh) / 2, dw, dh);
     }
 
-    txt(biLabel(F.date, Fko.date) + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 40, { size: 12, color: INK2 });
+    txt(biLabel(F.date, Fko.date) + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 48, { size: 12, color: INK2 });
     var signPrefix = biLabel(F.signName, Fko.signName) + ' : ';
     var signImgToDraw = opts.signNameImage || (!rec.signName ? opts.customerImage : null);
     if (signImgToDraw && signImgToDraw.width) {
-      txt(signPrefix, MARGIN, sigY + 74, { size: 13, weight: 600 });
+      txt(signPrefix, MARGIN, sigY + 82, { size: 13, weight: 600 });
       setFont(c, 13, 600, SANS);
       var prefixW = c.measureText(signPrefix).width;
-      drawImageInBox(signImgToDraw, MARGIN + prefixW + 4, sigY + 52, 220, 30, 'left');
-      txt(F.sealMark || '', MARGIN + prefixW + 230, sigY + 74, { size: 13, weight: 600 });
+      drawImageInBox(signImgToDraw, MARGIN + prefixW + 4, sigY + 60, 220, 30, 'left');
+      txt(F.sealMark || '', MARGIN + prefixW + 230, sigY + 82, { size: 13, weight: 600 });
     } else {
-      txt(signPrefix + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 74, { size: 13, weight: 600 });
+      txt(signPrefix + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 82, { size: 13, weight: 600 });
     }
 
     /* ---- legal + footer ---- */
@@ -817,7 +824,7 @@
     dateAuto: true,
     rows1: [],
     rows2: [],
-    pay: { regular: 0, premium: 0, package: 0, premiumAuto: true },
+    pay: { regular: 0, premium: 0, package: 0, premiumAuto: true, regularAuto: true },
     memo: '',
     memoMode: 'draw',
     memoDrawing: null,
@@ -1466,6 +1473,56 @@
     if (el) el.textContent = nf(value);
   }
 
+  function paymentTotal() {
+    return (state.pay.regular || 0) + (state.pay.premium || 0) + (state.pay.package || 0);
+  }
+
+  /* The statement total is the money taken today, so the ordinary payment line
+     carries whatever the membership and ticket payments do not cover. It follows
+     every change until the stylist types an amount there by hand. */
+  function syncRegularPay(treatmentTotal) {
+    if (!state.pay.regularAuto) return;
+    var rest = Math.max(0, (treatmentTotal || 0) - (state.pay.premium || 0) - (state.pay.package || 0));
+    state.pay.regular = rest;
+    var el = $('#pay-regular');
+    if (el && document.activeElement !== el) el.value = rest ? nf(rest) : '';
+  }
+
+  function biField(lang, key) {
+    var f = F();
+    var lbl = f[key] || '';
+    if (lang !== 'ko') {
+      var ko = (D.ko.form || {})[key];
+      if (ko && ko !== lbl) lbl += ' (' + ko + ')';
+    }
+    return lbl;
+  }
+
+  /* The amount the customer is about to sign, right on the signature card, plus
+     the payment total when it differs from it (a membership bought today). */
+  function syncSignatureAmount(treatmentTotal) {
+    var pay = paymentTotal();
+    var el = $('#sign-pay');
+    if (!el) return;
+    if (pay && pay !== treatmentTotal) {
+      el.textContent = biField(state.lang, 'totalPay') + ' ' + nf(pay) + (F().unit || '');
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }
+
+  function renderPayAuto() {
+    var btn = $('#pay-auto-btn');
+    if (!btn) return;
+    var on = !!state.pay.regularAuto;
+    btn.textContent = biField(state.lang, on ? 'payAutoOn' : 'payAutoOff');
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = F().payAutoHint || '';
+  }
+
   function recalcAll() {
     var rate = membershipRate(state.membership);
 
@@ -1484,10 +1541,15 @@
     state.total1 = totals.table1;
     state.total2 = totals.table2;
 
+    syncRegularPay(totals.treatment);
+
     setMoney('#sub1', totals.table1);
     setMoney('#sub2', totals.table2);
     setMoney('#total-treatment', totals.treatment);
-    setMoney('#pay-total', (state.pay.regular || 0) + (state.pay.premium || 0) + (state.pay.package || 0));
+    setMoney('#sign-total', totals.treatment);
+    setMoney('#pay-total', paymentTotal());
+    syncSignatureAmount(totals.treatment);
+    renderPayAuto();
 
     updateTabCount();
     reflectRows();
@@ -1631,6 +1693,7 @@
         state.pay.premium = Number(d.pay.premium) || 0;
         state.pay.package = Number(d.pay.package) || 0;
         state.pay.premiumAuto = d.pay.premiumAuto !== false;
+        state.pay.regularAuto = d.pay.regularAuto !== false;
       }
       if (Array.isArray(d.rows1) && d.rows1.length) state.rows1 = d.rows1.map(hydrateRow);
       if (Array.isArray(d.rows2) && d.rows2.length) state.rows2 = d.rows2.map(hydrateRow);
@@ -2449,7 +2512,7 @@
     state.dateAuto = true;
     state.rows1 = [newRow(), newRow(), newRow()];
     state.rows2 = [newRow(), newRow()];
-    state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true };
+    state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true, regularAuto: true };
     state.memo = '';
     state.memoDrawing = null;
     state.customerDrawing = null;
@@ -2914,6 +2977,10 @@
       if (!el) return;
       el.addEventListener('input', function (e) {
         state.pay[key] = parseMoney(e.target.value);
+        if (key === 'regular' && state.pay.regularAuto) {
+          state.pay.regularAuto = false;
+          toast(T('toast.autoOffPay'));
+        }
         if (key === 'premium') state.pay.premiumAuto = false;
         recalcAll();
         saveDraftSoon();
@@ -2923,6 +2990,16 @@
         e.target.value = v ? nf(v) : '';
       });
     });
+
+    var autoBtn = $('#pay-auto-btn');
+    if (autoBtn) {
+      autoBtn.addEventListener('click', function () {
+        state.pay.regularAuto = !state.pay.regularAuto;
+        recalcAll();
+        saveDraftSoon();
+        toast(state.pay.regularAuto ? T('toast.autoOnPay') : T('toast.autoOffPay'));
+      });
+    }
 
     $('#statement').addEventListener('submit', function (e) {
       e.preventDefault();

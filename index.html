@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261208f">
+<link rel="stylesheet" href="styles.css?v=20261208g">
 </head>
 <body>
 
@@ -181,14 +181,14 @@
       </section>
 
       <div class="grand">
-        <span class="lbl" data-i18n="form.totalTreatment"></span>
+        <span class="lbl"><span data-i18n="form.totalTreatment"></span><span class="auto-tag" data-i18n="form.totalAuto"></span></span>
         <strong><span id="total-treatment">0</span><span class="u" data-i18n="form.unit"></span></strong>
       </div>
 
       <div class="pay-wrap">
         <div class="pay-card">
           <div class="pay-head">
-            <div data-i18n="form.payment">결제 내역</div>
+            <div><span data-i18n="form.payment">결제 내역</span><button type="button" class="auto-chip" id="pay-auto-btn" aria-pressed="true">자동 연동</button></div>
             <div data-i18n="form.amount">금액</div>
           </div>
           <label class="pay-row">
@@ -234,6 +234,12 @@
       </div>
 
       <div class="sign-card">
+        <div class="sign-amount" id="sign-amount">
+          <span class="lbl" data-i18n="form.totalTreatment">금일 총 시술 금액</span>
+          <strong><span id="sign-total">0</span><span class="u" data-i18n="form.unit"></span></strong>
+          <span class="sign-pay" id="sign-pay" hidden></span>
+        </div>
+
         <p class="agree" data-i18n="form.agreement">위의 내용을 충분히 설명 들었고 확인하였습니다.</p>
 
         <div class="sign-meta">
@@ -302,8 +308,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a id="dl" download hidden></a>
 
-<script src="data.js?v=20261208f"></script>
+<script src="data.js?v=20261208g"></script>
 <script src="store.js?v=20261205a"></script>
-<script src="app.js?v=20261208f"></script>
+<script src="app.js?v=20261208g"></script>
 </body>
 </html>
