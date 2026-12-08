@@ -543,6 +543,18 @@ main { display: block; }
 }
 .price-row:last-child { border-bottom: 0; }
 
+/* Treatment tiers: a quiet label row, then the four tier prices beneath it. */
+.price-row--head { border-bottom: 0; padding-bottom: 3px; }
+.price-row--head .price-name {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.price-row--head .ko-sub { font-size: 12.5px; letter-spacing: 0.04em; margin-top: 2px; }
+.price-row--tier .price-name { padding-left: 18px; font-size: 18px; }
+
 .price-name {
   font-family: var(--serif);
   font-size: 19.5px;
@@ -1195,6 +1207,8 @@ main { display: block; }
   .price-name { font-size: 18px; }
   .price-amount { font-size: 19px; }
   .dotline { transform: translateY(-4px); }
+  .price-row--head .price-name { font-size: 12.5px; letter-spacing: 0.16em; }
+  .price-row--tier .price-name { font-size: 16.5px; padding-left: 14px; }
   .clinic h3 { font-size: 30px; }
   .clinic-body p.clinic-desc { font-size: 16.5px; }
   .clinic-block p { font-size: 16px; }
