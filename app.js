@@ -72,6 +72,14 @@
     return Math.max(0, Math.min(100, n));
   }
 
+  /* "12", "12.5", "12,5" all read as a rate; money parsing would turn 12.5 into 125. */
+  function parsePercent(value) {
+    var s = String(value == null ? '' : value).replace(',', '.').replace(/[^\d.]/g, '');
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    return clipRate(n);
+  }
+
   function computeRow(row, memRate, list, keyField) {
     var base = Math.max(0, Math.round(Number(row && row.base) || 0));
     var memDisc = Math.round(base * (memRate || 0));
@@ -1656,7 +1664,7 @@
       return;
     }
     if (input.classList.contains('js-discnum')) {
-      ctx.row.disc = clipRate(parseMoney(input.value));
+      ctx.row.disc = parsePercent(input.value);
       ctx.row.manual = false;
       recalcAll();
       saveDraftSoon();
@@ -1718,7 +1726,7 @@
     if (target.classList && target.classList.contains('js-discnum')) {
       var nctx = rowOf(target);
       if (!nctx) return;
-      var nrate = clipRate(parseMoney(target.value));
+      var nrate = parsePercent(target.value);
       nctx.row.disc = nrate;
       nctx.row.manual = false;
       var nsel = nctx.el.querySelector('.js-disc');
@@ -1726,6 +1734,7 @@
       var known = DISCOUNTS.indexOf(nrate) >= 0;
       if (nsel) nsel.value = known ? String(nrate) : 'custom';
       if (nbox) nbox.hidden = known;
+      if (target.value !== String(nrate)) target.value = String(nrate);
       recalcAll();
       saveDraftSoon();
       return;
