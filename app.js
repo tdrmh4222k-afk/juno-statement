@@ -927,18 +927,21 @@
     var M = (D[state.lang] || D.ko).menu;
     var Mko = D.ko.menu;
     var unit = F().unit || '';
+    /* 150,000원 in Korean, 150,000 KRW elsewhere — the same shape the price list uses */
+    function amountText(v) { return nf(v) + (state.lang === 'ko' ? '' : ' ') + unit; }
     var out = [];
 
     (M.items || []).forEach(function (it, idx) {
       var koIt = (Mko.items || [])[idx] || {};
 
       if (koIt.n === '트리트먼트') {
-        TREATS.forEach(function (t) {
+        /* the four treatment tiers; head spa has its own row below */
+        TREATS.filter(function (t) { return t.key.indexOf('treat:') === 0; }).forEach(function (t) {
           var name = svcByKey(t.key, state.lang) || svcByKey(t.key, 'ko') || t.key;
           var amount = treatPrice(t.key);
           out.push({
             name: name, ko: svcByKey(t.key, 'ko'), svcKey: t.key,
-            amount: amount, text: nf(amount) + unit, sub: true
+            amount: amount, text: amountText(amount), sub: true
           });
         });
         return;
@@ -950,7 +953,7 @@
         name: it.n, ko: koIt.n,
         svcKey: isSpa ? 'headSpa' : 'item:' + idx,
         amount: isSpa ? spaAmount : it.min,
-        text: isSpa ? nf(spaAmount) + unit : it.p
+        text: isSpa ? amountText(spaAmount) : it.p
       });
     });
 
