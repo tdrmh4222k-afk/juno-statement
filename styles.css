@@ -297,9 +297,11 @@ img { max-width: 100%; }
   .price-list {
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: repeat(5, auto);
+    grid-template-rows: repeat(6, auto);
     column-gap: 46px;
   }
+  /* the last row of each column closes the list without a rule */
+  .price-list > li:nth-child(6n) .price-row { border-bottom: 0; }
 }
 
 .price-row {
@@ -310,8 +312,21 @@ img { max-width: 100%; }
   border-bottom: 1px solid rgba(211, 199, 172, 0.45);
 }
 
-.price-list > li:last-child .price-row,
-.price-list > li:nth-child(5) .price-row { border-bottom: 0; }
+.price-list > li:last-child .price-row { border-bottom: 0; }
+
+/* treatment tiers sit under 트리트먼트, each on its own line */
+.price-row.sub { position: relative; padding-left: 16px; }
+.price-row.sub::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+}
 
 @media (max-width: 859px) {
   .price-list > li:last-child .price-row { border-bottom: 0; }

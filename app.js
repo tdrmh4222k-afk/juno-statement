@@ -920,27 +920,62 @@
 
   /* ---------------- menu ---------------- */
 
-  function renderMenu() {
+  /* The price list on the statement tab. The salon sells the treatment as four tiers
+     and the two care rituals on their own, so 트리트먼트 opens into one line per tier
+     (at the stylist's own price, set below) and every line carries its own +. */
+  function priceEntries() {
     var M = (D[state.lang] || D.ko).menu;
     var Mko = D.ko.menu;
-    var showKo = state.lang !== 'ko';
     var unit = F().unit || '';
+    var out = [];
 
+    (M.items || []).forEach(function (it, idx) {
+      var koIt = (Mko.items || [])[idx] || {};
+
+      if (koIt.n === '트리트먼트') {
+        TREATS.forEach(function (t) {
+          var name = svcByKey(t.key, state.lang) || svcByKey(t.key, 'ko') || t.key;
+          var amount = treatPrice(t.key);
+          out.push({
+            name: name, ko: svcByKey(t.key, 'ko'), svcKey: t.key,
+            amount: amount, text: nf(amount) + unit, sub: true
+          });
+        });
+        return;
+      }
+
+      var isSpa = koIt.n === '헤드 스파';
+      var spaAmount = isSpa ? treatPrice('headSpa') : 0;
+      out.push({
+        name: it.n, ko: koIt.n,
+        svcKey: isSpa ? 'headSpa' : 'item:' + idx,
+        amount: isSpa ? spaAmount : it.min,
+        text: isSpa ? nf(spaAmount) + unit : it.p
+      });
+    });
+
+    return out;
+  }
+
+  function renderPriceList() {
     var ul = $('#price-list');
+    if (!ul) return;
+    var M = (D[state.lang] || D.ko).menu;
+    var showKo = state.lang !== 'ko';
     ul.innerHTML = '';
-    M.items.forEach(function (it, idx) {
-      var koIt = Mko.items[idx] || {};
+
+    priceEntries().forEach(function (entry) {
       var li = document.createElement('li');
       var row = document.createElement('div');
-      row.className = 'price-row';
+      row.className = 'price-row' + (entry.sub ? ' sub' : '');
 
       var name = document.createElement('span');
       name.className = 'price-name';
-      name.textContent = it.n;
-      if (showKo && koIt.n && koIt.n !== it.n) {
+      name.textContent = entry.name;
+      if (showKo && entry.ko && entry.ko !== entry.name) {
         var sub = document.createElement('span');
         sub.className = 'ko-sub';
-        sub.textContent = koIt.n;
+        sub.textContent = entry.ko;
         name.appendChild(sub);
       }
 
@@ -949,14 +984,17 @@
 
       var amount = document.createElement('span');
       amount.className = 'price-amount';
-      amount.textContent = it.p;
+      amount.textContent = entry.text;
 
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'add-btn';
       btn.textContent = '+';
-      btn.setAttribute('aria-label', M.add + ' — ' + it.n);
-      btn.addEventListener('click', function () { addFromMenu(it.n, it.min, true, 'item:' + idx); });
+      btn.setAttribute('aria-label', M.add + ' — ' + entry.name);
+      btn.addEventListener('click', function () {
+        var ranged = entry.svcKey.indexOf('item:') === 0 && String(entry.text).indexOf('~') >= 0;
+        addFromMenu(entry.name, entry.amount, ranged, entry.svcKey);
+      });
 
       row.appendChild(name);
       row.appendChild(dots);
@@ -965,6 +1003,14 @@
       li.appendChild(row);
       ul.appendChild(li);
     });
+  }
+
+  function renderMenu() {
+    var M = (D[state.lang] || D.ko).menu;
+    var Mko = D.ko.menu;
+    var showKo = state.lang !== 'ko';
+
+    renderPriceList();
 
     var noteEl = $('#price-note');
     noteEl.textContent = M.priceNote;
@@ -1184,6 +1230,7 @@
         reset.addEventListener('click', function () {
           setTreatPrice(t.key, defaultTreatPrice(t.key));
           renderTreats();
+          renderPriceList();
         });
         card.appendChild(reset);
       }
@@ -1207,6 +1254,7 @@
     if (!key) return;
     setTreatPrice(key, parseMoney(input.value));
     renderTreats();
+    renderPriceList();
     toast(fill(T('toast.treatSaved'), { name: svcByKey(key, state.lang) || svcByKey(key, 'ko') || key }));
   }
 
