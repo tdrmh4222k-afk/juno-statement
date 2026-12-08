@@ -30,6 +30,20 @@
     { key: 's5', rate: 0.10 }
   ];
 
+  /* Treatments and care rituals, each with its own price. The defaults come from the
+     brief; the stylist's own numbers live in this browser (see treatPrices below),
+     so every treatment price can be set separately. */
+  var TREATS = [
+    { key: 'treat:0', price: 150000 },
+    { key: 'treat:1', price: 200000 },
+    { key: 'treat:2', price: 300000 },
+    { key: 'treat:3', price: 300000 },
+    { key: 'headSpa', price: 200000 }
+  ];
+
+  /* The quick rates offered for a single line, plus a free entry. */
+  var DISCOUNTS = [0, 5, 10, 15, 20, 25, 30, 40, 50];
+
   /* ---------------- pure helpers ---------------- */
 
   function nf(n) {
@@ -53,15 +67,26 @@
     return findOption(MEMBERSHIP, key).rate;
   }
 
+  function clipRate(value) {
+    var n = Math.round(Number(value) || 0);
+    return Math.max(0, Math.min(100, n));
+  }
+
   function computeRow(row, memRate, list, keyField) {
     var base = Math.max(0, Math.round(Number(row && row.base) || 0));
     var memDisc = Math.round(base * (memRate || 0));
     var opt = findOption(list, row && row[keyField]);
     var benDisc = Math.round(base * (opt ? opt.rate : 0));
+    var discRate = clipRate(row && row.disc);
+    var itemDisc = Math.round(base * discRate / 100);
     var after = (row && row.manual)
       ? Math.max(0, Math.round(Number(row.after) || 0))
-      : Math.max(0, base - memDisc - benDisc);
-    return { base: base, memDisc: memDisc, benDisc: benDisc, after: after, benefit: opt ? opt.key : 'none' };
+      : Math.max(0, base - memDisc - benDisc - itemDisc);
+    return {
+      base: base, memDisc: memDisc, benDisc: benDisc,
+      discRate: discRate, itemDisc: itemDisc,
+      after: after, benefit: opt ? opt.key : 'none'
+    };
   }
 
   function computeTotals(rows1, rows2, membershipKey) {
@@ -81,9 +106,12 @@
     var opt = findOption(list, row[keyField]);
     var memDisc = row.memDisc != null ? Math.max(0, Math.round(Number(row.memDisc) || 0)) : Math.round(base * (memRate || 0));
     var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * opt.rate);
-    var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc);
+    var discRate = clipRate(row.disc);
+    var itemDisc = row.itemDisc != null ? Math.max(0, Math.round(Number(row.itemDisc) || 0)) : Math.round(base * discRate / 100);
+    var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc - itemDisc);
     return {
-      svc: String(row.svc || ''), svcKey: row.svcKey || '', base: base, memDisc: memDisc, benDisc: benDisc, after: after,
+      svc: String(row.svc || ''), svcKey: row.svcKey || '', base: base, memDisc: memDisc, benDisc: benDisc,
+      disc: discRate, itemDisc: itemDisc, after: after,
       premKey: row.premKey || 'none', pkgKey: row.pkgKey || 'none'
     };
   }
@@ -91,6 +119,13 @@
   function inferSvcKey(name) {
     var target = String(name || '').trim();
     if (!target) return '';
+    for (var ti = 0; ti < TREATS.length; ti++) {
+      if (svcByKey(TREATS[ti].key, 'ko') === target) return TREATS[ti].key;
+      for (var tl = 0; tl < LANGS.length; tl++) {
+        var tf = (I18N[LANGS[tl]] || {}).form;
+        if (tf && (tf.treats || [])[ti] === target) return TREATS[ti].key;
+      }
+    }
     for (var li = 0; li < LANGS.length; li++) {
       var m = (I18N[LANGS[li]] || {}).menu;
       if (!m) continue;
@@ -107,8 +142,14 @@
   }
 
   function svcByKey(key, lang) {
-    var m = ((I18N[lang] || I18N.ko) || {}).menu;
+    var pack = (I18N[lang] || I18N.ko) || {};
+    var m = pack.menu;
     if (!m || !key) return '';
+    if (key.indexOf('treat:') === 0) {
+      var tIdx = parseInt(key.slice(6), 10);
+      var treats = (pack.form && pack.form.treats) || [];
+      return treats[tIdx] || '';
+    }
     if (key === 'scalp') return m.scalpTitle || '';
     if (key === 'headSpa') return m.headSpaTitle || '';
     if (key.indexOf('item:') === 0) {
@@ -439,18 +480,20 @@
 
     /* ---- tables ---- */
     var COLS1 = [
-      { w: 372, align: 'left' },
+      { w: 328, align: 'left' },
+      { w: 136, align: 'right' },
       { w: 148, align: 'right' },
-      { w: 168, align: 'right' },
-      { w: 258, align: 'right' },
-      { w: 166, align: 'right' }
+      { w: 214, align: 'right' },
+      { w: 140, align: 'right' },
+      { w: 146, align: 'right' }
     ];
     var COLS2 = [
-      { w: 372, align: 'left' },
+      { w: 328, align: 'left' },
+      { w: 136, align: 'right' },
       { w: 148, align: 'right' },
-      { w: 168, align: 'right' },
-      { w: 258, align: 'right' },
-      { w: 166, align: 'right' }
+      { w: 214, align: 'right' },
+      { w: 140, align: 'right' },
+      { w: 146, align: 'right' }
     ];
 
     function colX(cols, index) {
@@ -529,8 +572,19 @@
             txt('–', bxp, mid + 4.5, { size: 12, align: 'right', color: MUTED });
           }
 
+          /* this row's own discount rate */
+          var dx = colX(cols, 4) + cols[4].w - 10;
+          var itemDisc = Math.max(0, Math.round(Number(row.itemDisc) || 0));
+          var rate = Math.max(0, Math.min(100, Math.round(Number(row.disc) || 0)));
+          if (rate > 0) {
+            txt(rate + '%', dx, mid - 3, { size: 8.5, weight: 500, color: GOLD, align: 'right' });
+            txt('-' + nf(itemDisc), dx, mid + 12, { size: 12, align: 'right', color: INK2 });
+          } else {
+            txt('–', dx, mid + 4.5, { size: 12, align: 'right', color: MUTED });
+          }
+
           /* after */
-          var ax = colX(cols, 4) + cols[4].w - 10;
+          var ax = colX(cols, 5) + cols[5].w - 10;
           var after = Math.max(0, Math.round(Number(row.after) || 0));
           txt(after ? nf(after) : '', ax, mid + 4.5, { size: 13, weight: 700, align: 'right' });
         }
@@ -541,7 +595,7 @@
       c.fillStyle = '#f3ecdc';
       c.fillRect(MARGIN, footY, wsum, TFOOT);
       hline(MARGIN, MARGIN + wsum, footY, '#cbbfa5', 1.2);
-      txt(totalLabel || '', MARGIN + wsum - cols[4].w - 14, footY + TFOOT / 2 + 4, {
+      txt(totalLabel || '', MARGIN + wsum - cols[5].w - 14, footY + TFOOT / 2 + 4, {
         size: 11, weight: 600, color: INK2, align: 'right'
       });
       txt(nf(totalValue) + '  ' + (F.unit || ''), MARGIN + wsum - 10, footY + TFOOT / 2 + 5, {
@@ -558,11 +612,11 @@
     function hdr(val, koVal) { return biLabel(val, koVal, '\n'); }
 
     drawTable(yTable1, COLS1,
-      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.prem, Fko.col.prem), hdr(F.col.after, Fko.col.after)],
+      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.prem, Fko.col.prem), hdr(F.col.disc, Fko.col.disc), hdr(F.col.after, Fko.col.after)],
       rows1, biLabel(F.subtotal, Fko.subtotal), totals.table1, 'premium');
 
     drawTable(yTable2, COLS2,
-      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.pkg, Fko.col.pkg), hdr(F.col.after, Fko.col.after)],
+      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.pkg, Fko.col.pkg), hdr(F.col.disc, Fko.col.disc), hdr(F.col.after, Fko.col.after)],
       rows2, biLabel(F.subtotal, Fko.subtotal), totals.table2, 'package');
 
     /* ---- grand total ---- */
@@ -711,8 +765,11 @@
     MEMBERSHIP: MEMBERSHIP,
     PREMIUM: PREMIUM,
     PACKAGE: PACKAGE,
+    TREATS: TREATS,
+    DISCOUNTS: DISCOUNTS,
     nf: nf,
     parseMoney: parseMoney,
+    clipRate: clipRate,
     membershipRate: membershipRate,
     findOption: findOption,
     computeRow: computeRow,
@@ -777,7 +834,40 @@
   var uid = 0;
   function newRow() {
     uid += 1;
-    return { key: 'r' + Date.now().toString(36) + '-' + uid, svc: '', svcKey: '', base: 0, premKey: 'none', pkgKey: 'none', manual: false, after: 0, memDisc: 0, benDisc: 0 };
+    return {
+      key: 'r' + Date.now().toString(36) + '-' + uid,
+      svc: '', svcKey: '', base: 0, premKey: 'none', pkgKey: 'none',
+      manual: false, after: 0, memDisc: 0, benDisc: 0, disc: 0, itemDisc: 0
+    };
+  }
+
+  /* ---------------- treatment prices ---------------- */
+
+  var TREAT_LS = 'juno.treat.price.v1';
+  var treatPrices = {};
+
+  function defaultTreatPrice(key) {
+    for (var i = 0; i < TREATS.length; i++) if (TREATS[i].key === key) return TREATS[i].price;
+    return 0;
+  }
+
+  function loadTreatPrices() {
+    var stored = null;
+    try { stored = JSON.parse(lsGet(TREAT_LS) || 'null'); } catch (e) { stored = null; }
+    TREATS.forEach(function (t) {
+      var v = stored && stored[t.key] != null ? Math.round(Number(stored[t.key]) || 0) : t.price;
+      treatPrices[t.key] = v >= 0 ? v : t.price;
+    });
+  }
+
+  function treatPrice(key) {
+    if (treatPrices[key] == null) loadTreatPrices();
+    return treatPrices[key] == null ? defaultTreatPrice(key) : treatPrices[key];
+  }
+
+  function setTreatPrice(key, value) {
+    treatPrices[key] = Math.max(0, Math.round(Number(value) || 0));
+    try { lsSet(TREAT_LS, JSON.stringify(treatPrices)); } catch (e) {}
   }
 
   function T(path) { return t(path, state.lang); }
@@ -930,7 +1020,9 @@
     var care = $('#care-grid');
     care.innerHTML = '';
     care.appendChild(careCard(M.scalpTitle, M.scalp, 150000, M, 'scalp', Mko.scalpTitle, Mko.scalp));
-    care.appendChild(careCard(M.headSpaTitle, M.headSpa, 250000, M, 'headSpa', Mko.headSpaTitle, Mko.headSpa));
+    care.appendChild(careCard(M.headSpaTitle, M.headSpa, treatPrice('headSpa'), M, 'headSpa', Mko.headSpaTitle, Mko.headSpa));
+
+    renderTreats();
 
     function careCard(title, steps, price, MM, svcKey, koTitle, koSteps) {
       var card = document.createElement('article');
@@ -1013,6 +1105,134 @@
     }
   }
 
+  /* Treatment prices, each set on its own and kept in this browser. Tapping + drops the
+     ritual into the statement at exactly the price shown here. */
+  function renderTreats() {
+    var host = $('#treat-grid');
+    if (!host) return;
+    var f = F();
+    var showKo = state.lang !== 'ko';
+    host.innerHTML = '';
+
+    TREATS.forEach(function (t) {
+      var name = svcByKey(t.key, state.lang) || svcByKey(t.key, 'ko') || t.key;
+      var koName = svcByKey(t.key, 'ko');
+      var price = treatPrice(t.key);
+      var isDefault = price === defaultTreatPrice(t.key);
+
+      var card = document.createElement('div');
+      card.className = 'treat-card';
+
+      var head = document.createElement('div');
+      head.className = 'treat-name';
+      head.textContent = name;
+      if (showKo && koName && koName !== name) {
+        var sub = document.createElement('span');
+        sub.className = 'ko-sub';
+        sub.textContent = koName;
+        head.appendChild(sub);
+      }
+
+      var line = document.createElement('div');
+      line.className = 'treat-line';
+
+      var box = document.createElement('span');
+      box.className = 'moneybox treat-money';
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'in num js-treat-price';
+      input.setAttribute('inputmode', 'numeric');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('aria-label', name + ' ' + (f.treatPrice || ''));
+      input.setAttribute('data-treat', t.key);
+      input.value = nf(price);
+      var won = document.createElement('span');
+      won.className = 'unit';
+      won.textContent = f.unit || '';
+      box.appendChild(input);
+      box.appendChild(won);
+
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'add-btn';
+      add.textContent = '+';
+      add.setAttribute('aria-label', name + ' — ' + (f.treatAdd || ''));
+      add.addEventListener('click', function () {
+        addFromMenu(name, treatPrice(t.key), false, t.key);
+      });
+
+      line.appendChild(box);
+      line.appendChild(add);
+      card.appendChild(head);
+      card.appendChild(line);
+
+      if (!isDefault) {
+        var reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'treat-reset';
+        reset.textContent = '↺ ' + (f.treatReset || '') + ' ' + nf(defaultTreatPrice(t.key));
+        reset.addEventListener('click', function () {
+          setTreatPrice(t.key, defaultTreatPrice(t.key));
+          renderTreats();
+        });
+        card.appendChild(reset);
+      }
+
+      host.appendChild(card);
+    });
+  }
+
+  function onTreatPriceInput(e) {
+    var input = e.target;
+    if (!input || !input.classList || !input.classList.contains('js-treat-price')) return;
+    var key = input.getAttribute('data-treat');
+    if (!key) return;
+    setTreatPrice(key, parseMoney(input.value));
+  }
+
+  function onTreatPriceChange(e) {
+    var input = e.target;
+    if (!input || !input.classList || !input.classList.contains('js-treat-price')) return;
+    var key = input.getAttribute('data-treat');
+    if (!key) return;
+    setTreatPrice(key, parseMoney(input.value));
+    renderTreats();
+    toast(fill(T('toast.treatSaved'), { name: svcByKey(key, state.lang) || svcByKey(key, 'ko') || key }));
+  }
+
+  function renderDiscBulk() {
+    var host = $('#disc-chips');
+    if (!host) return;
+    var f = F();
+    var fko = D.ko.form || {};
+    var showKo = state.lang !== 'ko';
+    var used = state.rows1.concat(state.rows2).filter(function (r) { return r.svc || r.base; });
+    var shared = used.length ? clipRate(used[0].disc) : -1;
+    var uniform = used.length > 0 && used.every(function (r) { return clipRate(r.disc) === shared; });
+    host.innerHTML = '';
+    DISCOUNTS.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var on = uniform && shared === v;
+      b.className = 'chip' + (on ? ' active' : '');
+      var lbl = v === 0 ? (f.none || '—') : v + '%';
+      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' · ' + fko.none;
+      b.textContent = lbl;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        state.rows1.concat(state.rows2).forEach(function (r) {
+          if (r.svc || r.base) { r.disc = v; r.manual = false; }
+        });
+        buildRows();
+        recalcAll();
+        renderDiscBulk();
+        saveDraftSoon();
+        toast(v === 0 ? T('toast.bulkCleared') : fill(T('toast.bulkApplied'), { n: v }));
+      });
+      host.appendChild(b);
+    });
+  }
+
   function addFromMenu(name, price, hasPrice, svcKey) {
     var row = null;
     for (var i = 0; i < state.rows1.length; i++) {
@@ -1029,6 +1249,7 @@
     row.manual = false;
     buildTable(1);
     recalcAll();
+    renderDiscBulk();
     saveDraftSoon();
     var msg = fill(T('toast.added'), { name: name });
     if (hasPrice) msg += '\n' + T('toast.rangeFilled');
@@ -1041,8 +1262,8 @@
     var f = F();
     var fko = D.ko.form || {};
     var showKo = state.lang !== 'ko';
-    var cols = [f.col.service, f.col.base, f.col.mem, n === 1 ? f.col.prem : f.col.pkg, f.col.after, ''];
-    var koCols = [fko.col.service, fko.col.base, fko.col.mem, n === 1 ? fko.col.prem : fko.col.pkg, fko.col.after, ''];
+    var cols = [f.col.service, f.col.base, f.col.mem, n === 1 ? f.col.prem : f.col.pkg, f.col.disc, f.col.after, ''];
+    var koCols = [fko.col.service, fko.col.base, fko.col.mem, n === 1 ? fko.col.prem : fko.col.pkg, fko.col.disc, fko.col.after, ''];
     var host = $('#thead' + n);
     host.innerHTML = '';
     cols.forEach(function (label, idx) {
@@ -1073,6 +1294,21 @@
     }).join('');
   }
 
+  function discOptionsHTML(row) {
+    var f = F();
+    var fko = D.ko.form || {};
+    var showKo = state.lang !== 'ko';
+    var rate = clipRate(row && row.disc);
+    var inList = DISCOUNTS.indexOf(rate) >= 0;
+    var html = DISCOUNTS.map(function (v) {
+      var lbl = v === 0 ? (f.none || '—') : v + '%';
+      if (v === 0 && showKo && fko.none && fko.none !== lbl) lbl += ' · ' + fko.none;
+      return '<option value="' + v + '"' + (v === rate ? ' selected' : '') + '>' + esc(lbl) + '</option>';
+    }).join('');
+    html += '<option value="custom"' + (inList ? '' : ' selected') + '>' + esc(f.discCustom || '') + '</option>';
+    return html;
+  }
+
   function rowNode(row, n) {
     var f = F();
     var fko = D.ko.form || {};
@@ -1097,6 +1333,14 @@
       '<div class="cell c-benefit"><label>' + cellLbl(n === 1 ? f.col.prem : f.col.pkg, n === 1 ? fko.col.prem : fko.col.pkg) + '</label>' +
       '<div class="benefit-cell"><span class="selwrap"><select class="sel js-benefit" aria-label="' + esc(n === 1 ? f.col.prem : f.col.pkg) + '">' + optionsHTML(n, row) + '</select></span>' +
       '<span class="benefit-amt js-benamt">–</span></div></div>' +
+      '<div class="cell c-disc"><label>' + cellLbl(f.col.disc, fko.col.disc) + '</label>' +
+      '<div class="disc-cell">' +
+      '<span class="selwrap"><select class="sel js-disc" aria-label="' + esc(f.col.disc) + '">' + discOptionsHTML(row) + '</select></span>' +
+      '<div class="moneybox disc-custom"' + (DISCOUNTS.indexOf(clipRate(row.disc)) >= 0 ? ' hidden' : '') + '>' +
+      '<input class="in num js-discnum" inputmode="numeric" value="' + (DISCOUNTS.indexOf(clipRate(row.disc)) >= 0 ? '' : clipRate(row.disc)) + '" aria-label="' + esc(f.disc) + '">' +
+      '<span class="unit">%</span></div>' +
+      '<span class="disc-amt js-discamt' + (row.itemDisc ? '' : ' zero') + '">' + (row.itemDisc ? '−' + nf(row.itemDisc) : '–') + '</span>' +
+      '</div></div>' +
       '<div class="cell c-after"><label>' + cellLbl(f.col.after, fko.col.after) + '</label>' +
       '<div class="moneybox"><input class="in num js-after" inputmode="numeric" value="' + (row.after ? nf(row.after) : '') + '" aria-label="' + esc(f.col.after) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
       '<div class="cell c-del"><button type="button" class="x js-del" aria-label="' + esc(f.delRow) + '">×</button></div>';
@@ -1187,6 +1431,7 @@
     updateTabCount();
     reflectRows();
     refreshUnits();
+    renderDiscBulk();
   }
 
   function refreshUnits() {
@@ -1222,6 +1467,22 @@
         if (ben) {
           ben.textContent = row.benDisc ? '-' + nf(row.benDisc) : '–';
           ben.classList.toggle('zero', !row.benDisc);
+        }
+        var discAmt = el.querySelector('.js-discamt');
+        if (discAmt) {
+          discAmt.textContent = row.itemDisc ? '−' + nf(row.itemDisc) : '–';
+          discAmt.classList.toggle('zero', !row.itemDisc);
+        }
+        var discSel = el.querySelector('.js-disc');
+        var discNum = el.querySelector('.js-discnum');
+        var discBox = el.querySelector('.disc-custom');
+        var discCell = el.querySelector('.disc-cell');
+        var editing = discCell && discCell.contains(document.activeElement);
+        var customRate = DISCOUNTS.indexOf(clipRate(row.disc)) < 0;
+        if (!editing) {
+          if (discSel) discSel.value = customRate ? 'custom' : String(clipRate(row.disc));
+          if (discBox) discBox.hidden = !customRate;
+          if (discNum) discNum.value = customRate ? String(clipRate(row.disc)) : '';
         }
         var after = el.querySelector('.js-after');
         if (after && document.activeElement !== after) after.value = row.after ? nf(row.after) : '';
@@ -1324,6 +1585,8 @@
     row.pkgKey = PACKAGE.some(function (o) { return o.key === r.pkgKey; }) ? r.pkgKey : 'none';
     row.manual = !!r.manual;
     row.after = Math.max(0, Number(r.after) || 0);
+    row.disc = clipRate(r.disc);
+    row.itemDisc = Math.max(0, Number(r.itemDisc) || 0);
     return row;
   }
 
@@ -1390,6 +1653,13 @@
       saveDraftSoon();
       return;
     }
+    if (input.classList.contains('js-discnum')) {
+      ctx.row.disc = clipRate(parseMoney(input.value));
+      ctx.row.manual = false;
+      recalcAll();
+      saveDraftSoon();
+      return;
+    }
     if (input.classList.contains('js-base')) {
       ctx.row.base = parseMoney(input.value);
       ctx.row.manual = false;
@@ -1415,6 +1685,45 @@
       if (ctx.n === 1) ctx.row.premKey = target.value;
       else ctx.row.pkgKey = target.value;
       ctx.row.manual = false;
+      recalcAll();
+      saveDraftSoon();
+      return;
+    }
+
+    if (target.classList && target.classList.contains('js-disc')) {
+      var dctx = rowOf(target);
+      if (!dctx) return;
+      if (target.value === 'custom') {
+        var dbox = dctx.el.querySelector('.disc-custom');
+        var dnum = dbox ? dbox.querySelector('input') : null;
+        if (dbox) dbox.hidden = false;
+        if (dnum) {
+          if (!dnum.value) dnum.value = dctx.row.disc ? String(dctx.row.disc) : '';
+          dnum.focus();
+          if (dnum.select) dnum.select();
+        }
+        return;
+      }
+      dctx.row.disc = clipRate(target.value);
+      dctx.row.manual = false;
+      var dbox2 = dctx.el.querySelector('.disc-custom');
+      if (dbox2) dbox2.hidden = true;
+      recalcAll();
+      saveDraftSoon();
+      return;
+    }
+
+    if (target.classList && target.classList.contains('js-discnum')) {
+      var nctx = rowOf(target);
+      if (!nctx) return;
+      var nrate = clipRate(parseMoney(target.value));
+      nctx.row.disc = nrate;
+      nctx.row.manual = false;
+      var nsel = nctx.el.querySelector('.js-disc');
+      var nbox = nctx.el.querySelector('.disc-custom');
+      var known = DISCOUNTS.indexOf(nrate) >= 0;
+      if (nsel) nsel.value = known ? String(nrate) : 'custom';
+      if (nbox) nbox.hidden = known;
       recalcAll();
       saveDraftSoon();
       return;
@@ -1943,10 +2252,10 @@
       lang: state.lang,
       date: state.date,
       rows1: state.rows1.map(function (r) {
-        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, after: r.after };
+        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, disc: r.disc || 0, itemDisc: r.itemDisc || 0, after: r.after };
       }),
       rows2: state.rows2.map(function (r) {
-        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, after: r.after };
+        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, disc: r.disc || 0, itemDisc: r.itemDisc || 0, after: r.after };
       }),
       payments: payments,
       memo: state.memo || '',
@@ -2249,6 +2558,7 @@
       html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
         (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
         (r.benDisc ? '<span class="disc">' + esc(f.col.prem) + ' −' + nf(r.benDisc) + '</span>' : '') +
+        (r.itemDisc ? '<span class="disc">' + esc(f.col.disc) + ' ' + clipRate(r.disc) + '% −' + nf(r.itemDisc) + '</span>' : '') +
         '</span><span class="am">' + nf(r.after) + '</span></div>';
     });
     (rec.rows2 || []).forEach(function (r) {
@@ -2256,6 +2566,7 @@
       html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
         (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
         (r.benDisc ? '<span class="disc">' + esc(f.col.pkg) + ' −' + nf(r.benDisc) + '</span>' : '') +
+        (r.itemDisc ? '<span class="disc">' + esc(f.col.disc) + ' ' + clipRate(r.disc) + '% −' + nf(r.itemDisc) + '</span>' : '') +
         '</span><span class="am">' + nf(r.after) + '</span></div>';
     });
     html += '<div class="dtotal"><span>' + esc(f.totalTreatment) + '</span><span>' + nf(rec.totalTreatment) + ' ' + esc(f.unit) + '</span></div>';
@@ -2447,6 +2758,12 @@
       });
     });
 
+    var treatHost = $('#treat-grid');
+    if (treatHost) {
+      treatHost.addEventListener('input', onTreatPriceInput);
+      treatHost.addEventListener('change', onTreatPriceChange);
+    }
+
     ['rows1', 'rows2'].forEach(function (id) {
       var host = document.getElementById(id);
       if (!host) return;
@@ -2617,6 +2934,7 @@
   /* ---------------- start ---------------- */
 
   function init() {
+    loadTreatPrices();
     state.rows1 = [newRow(), newRow(), newRow()];
     state.rows2 = [newRow(), newRow()];
 
