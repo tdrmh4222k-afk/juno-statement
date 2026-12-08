@@ -46,9 +46,20 @@
   var SCALP_IMGS = ['hayashi-shampoo', 'hayashi-conditioner', 'hayashi-plus', 'hayashi-ample'];
   var SPA_IMGS = ['spa-shampoo', 'spa-scrub', 'spa-serum', 'spa-tonic', 'spa-oil'];
 
-  /* Prices that the price list states for the two rituals. */
+  /* Prices that the price list states for the two rituals (2026-12-08). */
   var SCALP_PRICE = 150000;
-  var SPA_PRICE = 250000;
+  var SPA_PRICE = 200000;
+
+  /* Treatment tiers, in the order the plate runs them. The plate lists the four
+     tiers under 트리트먼트, and the three clinic cards keep the tier price that
+     belongs to each of them (BUNYADI · Shiseido · RE-BUILD). */
+  var CLINIC_PRICES = [150000, 200000, 300000];
+  var TREATMENT_TIERS = [
+    { p: 150000, n: { ko: '베이직', en: 'Basic', zh: '基础', ja: 'ベーシック' } },
+    { p: 200000, n: { ko: '시세이도', en: 'Shiseido', zh: '资生堂', ja: '資生堂' } },
+    { p: 300000, n: { ko: '복구케어', en: 'Repair Care', zh: '修复护理', ja: 'リペアケア' } },
+    { p: 300000, n: { ko: '리빌드', en: 'Re-build', zh: 'Re-build', ja: 'リビルド' } }
+  ];
 
   /* Care names, taglines and one-line "who it is for" for the two rituals.
      The clinic side takes its copy from data.js / care.js. */
@@ -339,22 +350,50 @@
 
   function langText(o) { return (o && (o[lang] || o.ko)) || ''; }
 
+  /* The plate is data.js's price list, with two changes the salon made for the
+     menu board: the single treatment row opens into its four tiers, and the
+     head-spa row carries the ritual price. The rows are built here so the
+     shared statement app keeps reading data.js as it is. */
+  function priceRows(items, koItems) {
+    var rows = [];
+    var tierAt = -1;
+    (koItems || []).forEach(function (it, idx) {
+      if (it && it.n === '트리트먼트') tierAt = idx;
+    });
+    (items || []).forEach(function (it, idx) {
+      var koIt = (koItems || [])[idx] || {};
+      var isTreatment = idx === (tierAt < 0 ? 6 : tierAt);
+
+      if (isTreatment) {
+        rows.push({ name: it.n, ko: koIt.n, head: true });
+        TREATMENT_TIERS.forEach(function (t) {
+          rows.push({ name: t.n[lang] || t.n.ko, ko: t.n.ko, amount: money(t.p, false), tier: true });
+        });
+        return;
+      }
+
+      rows.push({
+        name: it.n,
+        ko: koIt.n,
+        amount: koIt.n === '헤드 스파' ? money(SPA_PRICE, false) : it.p
+      });
+    });
+    return rows;
+  }
+
   function renderPrices(M, Mko) {
     var ul = $('#m-prices');
     if (!ul) return;
     ul.textContent = '';
-    var koItems = (Mko && Mko.items) || [];
-    (M.items || []).forEach(function (it, idx) {
-      var li = el('li', 'price-row');
-      var koIt = koItems[idx] || {};
-      var name = pairText('span', 'price-name', it.n, koIt.n, false);
-      var dots = el('span', 'dotline');
-      dots.setAttribute('aria-hidden', 'true');
-      var amount = el('span', 'price-amount', it.p);
-
-      li.appendChild(name);
-      li.appendChild(dots);
-      li.appendChild(amount);
+    priceRows((M || {}).items, (Mko || {}).items).forEach(function (row) {
+      var li = el('li', 'price-row' + (row.head ? ' price-row--head' : '') + (row.tier ? ' price-row--tier' : ''));
+      li.appendChild(pairText('span', 'price-name', row.name, row.ko, false));
+      if (!row.head) {
+        var dots = el('span', 'dotline');
+        dots.setAttribute('aria-hidden', 'true');
+        li.appendChild(dots);
+        li.appendChild(el('span', 'price-amount', row.amount));
+      }
       ul.appendChild(li);
     });
   }
@@ -388,8 +427,8 @@
         img: meta.src || '', w: meta.w, h: meta.h,
         name: { v: CLINIC_NAMES[i] || item.n || '', ko: lang === 'ko' ? '' : (CLINIC_NAMES[i] || item.n || '') },
         sub: { v: item.t || '', ko: itemKo.t || '' },
-        price: money(150000, true),
-        priceNote: (UI[lang] || UI.ko).priceFrom,
+        price: money(CLINIC_PRICES[i] != null ? CLINIC_PRICES[i] : 150000, false),
+        priceNote: '',
         dur: '',
         desc: { v: item.d || '', ko: itemKo.d || '' },
         forWho: { v: extra.forWho || '', ko: extraKo.forWho || '' },
