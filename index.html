@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261205c">
+<link rel="stylesheet" href="styles.css?v=20261208b">
 </head>
 <body>
 
@@ -67,6 +67,15 @@
       <ul class="price-list" id="price-list"></ul>
       <p class="fine" id="price-note"></p>
       <p class="member-line" id="member-line"></p>
+    </div>
+
+    <div class="treat-panel">
+      <div class="treat-head">
+        <span class="sec-meta">TREATMENT PRICE</span>
+        <h2 data-i18n="form.treatTitle"></h2>
+        <p class="treat-sub" data-i18n="form.treatSub"></p>
+      </div>
+      <div class="treat-grid" id="treat-grid"></div>
     </div>
 
     <div class="section-title">
@@ -137,6 +146,12 @@
       <div class="member-bar">
         <span class="lbl" data-i18n="form.membership">준오 멤버십</span>
         <div class="chips" id="member-chips"></div>
+      </div>
+
+      <div class="member-bar disc-bar">
+        <span class="lbl" data-i18n="form.discBulk">전체 항목 할인</span>
+        <div class="chips" id="disc-chips"></div>
+        <p class="disc-hint" data-i18n="form.discHint"></p>
       </div>
 
       <section class="tbl">
@@ -287,8 +302,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a id="dl" download hidden></a>
 
-<script src="data.js?v=20261205a"></script>
+<script src="data.js?v=20261208b"></script>
 <script src="store.js?v=20261205a"></script>
-<script src="app.js?v=20261207a"></script>
+<script src="app.js?v=20261208b"></script>
 </body>
 </html>

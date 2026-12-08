@@ -28,9 +28,9 @@ window.JUNO_I18N = {
         { "n": "남성 펌", "p": "160,000 ~ 290,000원", "min": 160000 },
         { "n": "여성 펌", "p": "200,000 ~ 365,000원", "min": 200000 },
         { "n": "염색", "p": "150,000 ~ 250,000원", "min": 150000 },
-        { "n": "트리트먼트", "p": "150,000 ~ 350,000원", "min": 150000 },
+        { "n": "트리트먼트", "p": "150,000 ~ 300,000원", "min": 150000 },
         { "n": "두피 케어", "p": "150,000원", "min": 150000 },
-        { "n": "헤드 스파", "p": "250,000원", "min": 250000 }
+        { "n": "헤드 스파", "p": "200,000원", "min": 200000 }
       ],
       "clinic": [
         { "n": "BUNYADI", "t": "베이직 헤어 케어 프로그램", "d": "가장 기본이 되는 헤어 케어 프로그램입니다. 모발의 윤기와 부드러움을 높여 매끄럽고 건강한 모습으로 가꿔 줍니다." },
@@ -84,6 +84,7 @@ window.JUNO_I18N = {
         "mem": "멤버십 할인금액",
         "prem": "프리미엄 회원권 할인금액",
         "pkg": "트리트먼트 시술 횟수권 할인금액",
+        "disc": "항목별 할인",
         "after": "할인 후 금일 시술 금액"
       },
       "subtotal": "소계",
@@ -119,7 +120,18 @@ window.JUNO_I18N = {
       "svcPlaceholder": "시술명",
       "unit": "원",
       "premiumOptions": ["없음", "200만 (+15%)", "100만 (+15%)", "50만 (+10%)"],
-      "packageOptions": ["없음", "20회 (20% 할인 + 업그레이드 2회)", "10회 (15% 할인 + 업그레이드 1회)", "5회 (10% 할인)"]
+      "packageOptions": ["없음", "20회 (20% 할인 + 업그레이드 2회)", "10회 (15% 할인 + 업그레이드 1회)", "5회 (10% 할인)"],
+      "disc": "항목별 할인",
+      "discBulk": "전체 항목 할인",
+      "discCustom": "직접 입력",
+      "discApply": "모든 항목에 적용",
+      "discHint": "항목마다 다른 할인율을 적용할 수 있습니다",
+      "treatTitle": "트리트먼트 · 케어 단가",
+      "treatSub": "항목마다 단가를 직접 정하고, 그 금액 그대로 내역서에 담습니다.",
+      "treatAdd": "담기",
+      "treatReset": "기본 단가",
+      "treatPrice": "단가",
+      "treats": ["베이직 트리트먼트", "시세이도 트리트먼트", "복구케어 트리트먼트", "리빌드 트리트먼트", "헤드스파"]
     },
     "saved": {
       "title": "서명 보관함",
@@ -148,6 +160,9 @@ window.JUNO_I18N = {
       "deleted": "삭제되었습니다",
       "exported": "이미지를 저장했어요",
       "rangeFilled": "금액은 최저가로 채웠어요 — 확인해 주세요",
+      "bulkApplied": "모든 항목에 {n}% 할인을 적용했어요",
+      "bulkCleared": "모든 항목의 개별 할인을 지웠어요",
+      "treatSaved": "단가를 저장했어요 — {name}",
       "cleared": "서명을 지웠어요",
       "resetDone": "새 내역서를 시작합니다",
       "confirmReset": "한 번 더 누르면 모든 입력이 지워집니다",
@@ -182,9 +197,9 @@ window.JUNO_I18N = {
         { "n": "Men's Perm", "p": "160,000 ~ 290,000 KRW", "min": 160000 },
         { "n": "Women's Perm", "p": "200,000 ~ 365,000 KRW", "min": 200000 },
         { "n": "Color", "p": "150,000 ~ 250,000 KRW", "min": 150000 },
-        { "n": "Treatment", "p": "150,000 ~ 350,000 KRW", "min": 150000 },
+        { "n": "Treatment", "p": "150,000 ~ 300,000 KRW", "min": 150000 },
         { "n": "Scalp Care", "p": "150,000 KRW", "min": 150000 },
-        { "n": "Head Spa", "p": "250,000 KRW", "min": 250000 }
+        { "n": "Head Spa", "p": "200,000 KRW", "min": 200000 }
       ],
       "clinic": [
         { "n": "BUNYADI", "t": "Basic Hair Care Program", "d": "This is our most basic hair care program. It enhances hair shine and softness, leaving your hair smooth and healthy-looking." },
@@ -238,6 +253,7 @@ window.JUNO_I18N = {
         "mem": "Membership Discount",
         "prem": "Premium Membership Discount",
         "pkg": "Treatment Session Discount",
+        "disc": "Item Discount",
         "after": "Discounted Amount for Today"
       },
       "subtotal": "Subtotal",
@@ -273,7 +289,18 @@ window.JUNO_I18N = {
       "svcPlaceholder": "Service",
       "unit": "KRW",
       "premiumOptions": ["None", "2,000,000 (+15%)", "1,000,000 (+15%)", "500,000 (+10%)"],
-      "packageOptions": ["None", "20 sessions (20% off + 2 upgrades)", "10 sessions (15% off + 1 upgrade)", "5 sessions (10% off)"]
+      "packageOptions": ["None", "20 sessions (20% off + 2 upgrades)", "10 sessions (15% off + 1 upgrade)", "5 sessions (10% off)"],
+      "disc": "Item discount",
+      "discBulk": "Discount for all items",
+      "discCustom": "Custom",
+      "discApply": "Apply to all items",
+      "discHint": "Each item can carry its own discount rate",
+      "treatTitle": "Treatment & Care Prices",
+      "treatSub": "Set the price of each treatment here, and it is added to the statement at that price.",
+      "treatAdd": "Add",
+      "treatReset": "Default",
+      "treatPrice": "Price",
+      "treats": ["Basic Treatment", "Shiseido Treatment", "Repair Care Treatment", "Rebuild Treatment", "Head Spa"]
     },
     "saved": {
       "title": "Signed Statements",
@@ -302,6 +329,9 @@ window.JUNO_I18N = {
       "deleted": "Deleted",
       "exported": "Image saved",
       "rangeFilled": "Price filled with the starting price — please check",
+      "bulkApplied": "{n}% off applied to every item",
+      "bulkCleared": "Item discounts cleared on every item",
+      "treatSaved": "Price saved — {name}",
       "cleared": "Signature cleared",
       "resetDone": "Started a new statement",
       "confirmReset": "Tap again to clear everything",
@@ -336,9 +366,9 @@ window.JUNO_I18N = {
         { "n": "男士烫发", "p": "160,000 ~ 290,000 韩元", "min": 160000 },
         { "n": "女士烫发", "p": "200,000 ~ 365,000 韩元", "min": 200000 },
         { "n": "染发", "p": "150,000 ~ 250,000 韩元", "min": 150000 },
-        { "n": "护理", "p": "150,000 ~ 350,000 韩元", "min": 150000 },
+        { "n": "护理", "p": "150,000 ~ 300,000 韩元", "min": 150000 },
         { "n": "头皮护理", "p": "150,000 韩元", "min": 150000 },
-        { "n": "头部水疗", "p": "250,000 韩元", "min": 250000 }
+        { "n": "头部水疗", "p": "200,000 韩元", "min": 200000 }
       ],
       "clinic": [
         { "n": "BUNYADI", "t": "基础头发护理", "d": "这是我们最基础的头发护理项目，能够提升头发的光泽和柔顺度，使您的秀发看起来更加顺滑健康。" },
@@ -392,6 +422,7 @@ window.JUNO_I18N = {
         "mem": "会员折扣金额",
         "prem": "高级会员卡折扣金额",
         "pkg": "疗程卡折扣金额",
+        "disc": "单项折扣",
         "after": "今日折后服务金额"
       },
       "subtotal": "小计",
@@ -427,7 +458,18 @@ window.JUNO_I18N = {
       "svcPlaceholder": "服务名称",
       "unit": "韩元",
       "premiumOptions": ["无", "200万 (+15%)", "100万 (+15%)", "50万 (+10%)"],
-      "packageOptions": ["无", "20次（8折 + 升级2次）", "10次（85折 + 升级1次）", "5次（9折）"]
+      "packageOptions": ["无", "20次（8折 + 升级2次）", "10次（85折 + 升级1次）", "5次（9折）"],
+      "disc": "单项折扣",
+      "discBulk": "全部项目折扣",
+      "discCustom": "手动输入",
+      "discApply": "应用到全部项目",
+      "discHint": "每个项目可以设置不同的折扣率",
+      "treatTitle": "护理价格设置",
+      "treatSub": "可分别设置每个项目的价格，并按该价格加入明细单。",
+      "treatAdd": "加入",
+      "treatReset": "默认价格",
+      "treatPrice": "价格",
+      "treats": ["基础护理", "资生堂护理", "修护护理", "重建护理", "头部水疗"]
     },
     "saved": {
       "title": "签名存档",
@@ -456,6 +498,9 @@ window.JUNO_I18N = {
       "deleted": "已删除",
       "exported": "图片已保存",
       "rangeFilled": "已填入最低价格，请确认金额",
+      "bulkApplied": "已对全部项目应用 {n}% 折扣",
+      "bulkCleared": "已清除全部项目的单项折扣",
+      "treatSaved": "价格已保存 — {name}",
       "cleared": "已清除签名",
       "resetDone": "已开始新建明细单",
       "confirmReset": "再点一次将清空所有内容",
@@ -490,9 +535,9 @@ window.JUNO_I18N = {
         { "n": "メンズパーマ", "p": "160,000 ~ 290,000 ウォン", "min": 160000 },
         { "n": "レディースパーマ", "p": "200,000 ~ 365,000 ウォン", "min": 200000 },
         { "n": "カラー", "p": "150,000 ~ 250,000 ウォン", "min": 150000 },
-        { "n": "トリートメント", "p": "150,000 ~ 350,000 ウォン", "min": 150000 },
+        { "n": "トリートメント", "p": "150,000 ~ 300,000 ウォン", "min": 150000 },
         { "n": "頭皮ケア", "p": "150,000 ウォン", "min": 150000 },
-        { "n": "ヘッドスパ", "p": "250,000 ウォン", "min": 250000 }
+        { "n": "ヘッドスパ", "p": "200,000 ウォン", "min": 200000 }
       ],
       "clinic": [
         { "n": "BUNYADI", "t": "ベーシックヘアケアプログラム", "d": "最も基本的なヘアケアプログラムです。髪のツヤと柔らかさを高め、なめらかで健康的な髪へ導きます。" },
@@ -546,6 +591,7 @@ window.JUNO_I18N = {
         "mem": "メンバー割引金額",
         "prem": "プレミアム会員券割引金額",
         "pkg": "トリートメント回数券割引金額",
+        "disc": "項目別割引",
         "after": "割引後の本日施術金額"
       },
       "subtotal": "小計",
@@ -581,7 +627,18 @@ window.JUNO_I18N = {
       "svcPlaceholder": "施術名",
       "unit": "ウォン",
       "premiumOptions": ["なし", "200万 (+15%)", "100万 (+15%)", "50万 (+10%)"],
-      "packageOptions": ["なし", "20回（20%割引＋アップグレード2回）", "10回（15%割引＋アップグレード1回）", "5回（10%割引）"]
+      "packageOptions": ["なし", "20回（20%割引＋アップグレード2回）", "10回（15%割引＋アップグレード1回）", "5回（10%割引）"],
+      "disc": "項目別割引",
+      "discBulk": "全項目割引",
+      "discCustom": "直接入力",
+      "discApply": "すべてに適用",
+      "discHint": "項目ごとに異なる割引率を適用できます",
+      "treatTitle": "トリートメント・ケア料金",
+      "treatSub": "項目ごとに料金を設定し、その金額で明細書に追加できます。",
+      "treatAdd": "追加",
+      "treatReset": "基本料金",
+      "treatPrice": "料金",
+      "treats": ["ベーシックトリートメント", "シセイドウトリートメント", "リペアケアトリートメント", "リビルドトリートメント", "ヘッドスパ"]
     },
     "saved": {
       "title": "署名アーカイブ",
@@ -610,6 +667,9 @@ window.JUNO_I18N = {
       "deleted": "削除しました",
       "exported": "画像を保存しました",
       "rangeFilled": "基本料金は最低価格で入力しました。金額をご確認ください",
+      "bulkApplied": "すべての項目に {n}% 割引を適用しました",
+      "bulkCleared": "すべての項目の個別割引を解除しました",
+      "treatSaved": "料金を保存しました — {name}",
       "cleared": "署名をクリアしました",
       "resetDone": "新しい明細書を開始しました",
       "confirmReset": "もう一度押すとすべての入力が消去されます",
