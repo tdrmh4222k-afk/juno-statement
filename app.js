@@ -1693,7 +1693,11 @@
         state.pay.premium = Number(d.pay.premium) || 0;
         state.pay.package = Number(d.pay.package) || 0;
         state.pay.premiumAuto = d.pay.premiumAuto !== false;
-        state.pay.regularAuto = d.pay.regularAuto !== false;
+        /* a draft written before the payment followed the statement keeps the amount
+           the stylist typed there instead of losing it to the first recalculation */
+        state.pay.regularAuto = typeof d.pay.regularAuto === 'boolean'
+          ? d.pay.regularAuto
+          : !(Number(d.pay.regular) > 0);
       }
       if (Array.isArray(d.rows1) && d.rows1.length) state.rows1 = d.rows1.map(hydrateRow);
       if (Array.isArray(d.rows2) && d.rows2.length) state.rows2 = d.rows2.map(hydrateRow);
