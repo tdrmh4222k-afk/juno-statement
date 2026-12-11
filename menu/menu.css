@@ -617,7 +617,7 @@ main { display: block; }
 
 /* 복구매직 carries one line of its own under the price row, saying what it does. */
 .price-desc {
-  flex-basis: 100%;
+  flex: 0 0 100%;
   max-width: 64ch;
   margin-top: 5px;
   font-family: var(--sans);
