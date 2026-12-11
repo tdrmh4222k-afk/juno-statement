@@ -400,13 +400,15 @@
     ul.textContent = '';
     priceRows((M || {}).items, (Mko || {}).items).forEach(function (row) {
       var li = el('li', 'price-row' + (row.head ? ' price-row--head' : '') + (row.tier ? ' price-row--tier' : ''));
-      li.appendChild(pairText('span', 'price-name', row.name, row.ko, false));
+      var line = el('div', 'price-line');
+      line.appendChild(pairText('span', 'price-name', row.name, row.ko, false));
       if (!row.head) {
         var dots = el('span', 'dotline');
         dots.setAttribute('aria-hidden', 'true');
-        li.appendChild(dots);
-        li.appendChild(el('span', 'price-amount', row.amount));
+        line.appendChild(dots);
+        line.appendChild(el('span', 'price-amount', row.amount));
       }
+      li.appendChild(line);
       if (row.desc) li.appendChild(pairText('span', 'price-desc', row.desc.v, row.desc.ko, false));
       ul.appendChild(li);
     });
