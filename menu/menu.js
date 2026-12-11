@@ -61,6 +61,15 @@
     { p: 300000, n: { ko: '리빌드', en: 'Re-build', zh: 'Re-build', ja: 'リビルド' } }
   ];
 
+  /* 복구매직 appears in data.js's price list; the menu board also says, under the
+     row, what the treatment does for the hair. */
+  var MAGIC_DESC = {
+    ko: '탈색이나 잦은 시술로 끊어지고 부스스해진 모발 속을 단백질·수분으로 채우면서 곱슬기를 매끄럽게 펴는 시술. 일반 매직보다 열 손상을 줄이고 차분한 윤기와 결감을 오래 유지해 줍니다.',
+    en: 'Fills hair left broken and frizzy by bleaching or repeated treatments with protein and moisture while smoothing the wave — less heat damage than a standard straight perm, with a calm sheen and texture that lasts.',
+    zh: '用蛋白质与水分填补因漂发或反复烫染而断裂、蓬乱的发丝内部，同时将卷度柔顺拉直。比普通拉直减少热损伤，持久保持沉静的亮泽与纹理。',
+    ja: 'ブリーチや繰り返しの施術で切れ・広がった髪の内側をタンパク質と水分で満たしながら、くせをなめらかに伸ばす施術。通常の縮毛矯正より熱ダメージを抑え、落ち着いたツヤと質感が長持ちします。'
+  };
+
   /* Care names, taglines and one-line "who it is for" for the two rituals.
      The clinic side takes its copy from data.js / care.js. */
   var SCALP_META = {
@@ -372,11 +381,15 @@
         return;
       }
 
-      rows.push({
+      var row = {
         name: it.n,
         ko: koIt.n,
         amount: koIt.n === '헤드 스파' ? money(SPA_PRICE, false) : it.p
-      });
+      };
+      if (koIt.n === '복구매직') {
+        row.desc = { v: MAGIC_DESC[lang] || MAGIC_DESC.ko, ko: MAGIC_DESC.ko };
+      }
+      rows.push(row);
     });
     return rows;
   }
@@ -394,6 +407,7 @@
         li.appendChild(dots);
         li.appendChild(el('span', 'price-amount', row.amount));
       }
+      if (row.desc) li.appendChild(pairText('span', 'price-desc', row.desc.v, row.desc.ko, false));
       ul.appendChild(li);
     });
   }

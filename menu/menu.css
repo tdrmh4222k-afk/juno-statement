@@ -537,6 +537,7 @@ main { display: block; }
 .price-row {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 14px;
   padding: clamp(11px, 1.5vw, 15px) 2px;
   border-bottom: 1px solid var(--hair-2);
@@ -613,6 +614,20 @@ main { display: block; }
   white-space: nowrap;
   color: #241c13;
 }
+
+/* 복구매직 carries one line of its own under the price row, saying what it does. */
+.price-desc {
+  flex-basis: 100%;
+  max-width: 64ch;
+  margin-top: 5px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--muted, #7c7265);
+}
+.price-desc .ko-sub { font-size: 14px; margin-top: 3px; }
 
 .fine {
   margin-top: clamp(18px, 2.4vw, 26px);
@@ -1205,6 +1220,7 @@ main { display: block; }
   .cover { padding-left: 20px; padding-right: 20px; }
   .price-row { padding: 14px 0; gap: 10px; }
   .price-name { font-size: 18px; }
+  .price-desc { font-size: 14.5px; line-height: 1.7; }
   .price-amount { font-size: 19px; }
   .dotline { transform: translateY(-4px); }
   .price-row--head .price-name { font-size: 12.5px; letter-spacing: 0.16em; }
