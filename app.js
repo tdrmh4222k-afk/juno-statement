@@ -30,6 +30,39 @@
     { key: 's5', rate: 0.10 }
   ];
 
+  /* One statement, one table: a premium membership and a session package both take a
+     share off the cover price of a line, so the single benefit column offers them
+     together (premium first, then the session packages). */
+  var BENEFITS = PREMIUM.concat(PACKAGE.filter(function (o) { return o.key !== 'none'; }));
+
+  function benefitMeta(key, lang) {
+    var f = (I18N[lang] || I18N.ko || {}).form || {};
+    var fko = (I18N.ko || {}).form || {};
+    var groups = f.benefitGroups || {};
+    var groupsKo = fko.benefitGroups || {};
+    for (var pi = 0; pi < PREMIUM.length; pi++) {
+      if (PREMIUM[pi].key === key) {
+        return {
+          kind: 'premium', index: pi, rate: PREMIUM[pi].rate, amount: PREMIUM[pi].amount,
+          group: groups.premium || 'Premium', groupKo: groupsKo.premium || '프리미엄 회원권',
+          label: (f.premiumOptions || [])[pi] || key,
+          labelKo: (fko.premiumOptions || [])[pi] || ''
+        };
+      }
+    }
+    for (var si = 0; si < PACKAGE.length; si++) {
+      if (PACKAGE[si].key === key) {
+        return {
+          kind: 'package', index: si, rate: PACKAGE[si].rate, amount: 0,
+          group: groups.package || 'Package', groupKo: groupsKo.package || '트리트먼트 시술 횟수권',
+          label: (f.packageOptions || [])[si] || key,
+          labelKo: (fko.packageOptions || [])[si] || ''
+        };
+      }
+    }
+    return null;
+  }
+
   /* Treatments and care rituals, each with its own price. The defaults come from the
      brief; the stylist's own numbers live in this browser (see treatPrices below),
      so every treatment price can be set separately. */
@@ -80,10 +113,12 @@
     return clipRate(n);
   }
 
-  function computeRow(row, memRate, list, keyField) {
+  function computeRow(row, memRate) {
     var base = Math.max(0, Math.round(Number(row && row.base) || 0));
     var memDisc = Math.round(base * (memRate || 0));
-    var opt = findOption(list, row && row[keyField]);
+    var key = row && row.benKey;
+    var opt = null;
+    for (var bi = 0; bi < BENEFITS.length; bi++) if (BENEFITS[bi].key === key) opt = BENEFITS[bi];
     var benDisc = Math.round(base * (opt ? opt.rate : 0));
     var discRate = clipRate(row && row.disc);
     var itemDisc = Math.round(base * discRate / 100);
@@ -97,23 +132,22 @@
     };
   }
 
-  function computeTotals(rows1, rows2, membershipKey) {
+  function computeTotals(rows, membershipKey) {
     var rate = membershipRate(membershipKey);
-    var t1 = 0, t2 = 0, i;
-    for (i = 0; i < (rows1 || []).length; i++) t1 += computeRow(rows1[i], rate, PREMIUM, 'premKey').after;
-    for (i = 0; i < (rows2 || []).length; i++) t2 += computeRow(rows2[i], rate, PACKAGE, 'pkgKey').after;
-    return { table1: t1, table2: t2, treatment: t1 + t2 };
+    var total = 0;
+    for (var i = 0; i < (rows || []).length; i++) total += computeRow(rows[i], rate).after;
+    return { treatment: total };
   }
 
   /* A saved statement carries its own amounts; only fill gaps by calculating. */
-  function normalizeRow(row, kind, memRate) {
+  function normalizeRow(row) {
     if (!row) return null;
-    var list = kind === 'premium' ? PREMIUM : PACKAGE;
-    var keyField = kind === 'premium' ? 'premKey' : 'pkgKey';
     var base = Math.max(0, Math.round(Number(row.base) || 0));
-    var opt = findOption(list, row[keyField]);
-    var memDisc = row.memDisc != null ? Math.max(0, Math.round(Number(row.memDisc) || 0)) : Math.round(base * (memRate || 0));
-    var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * opt.rate);
+    var key = row.benKey || (row.premKey && row.premKey !== 'none' ? row.premKey : '') ||
+      (row.pkgKey && row.pkgKey !== 'none' ? row.pkgKey : '') || 'none';
+    var meta = benefitMeta(key, 'ko');
+    var memDisc = row.memDisc != null ? Math.max(0, Math.round(Number(row.memDisc) || 0)) : 0;
+    var benDisc = row.benDisc != null ? Math.max(0, Math.round(Number(row.benDisc) || 0)) : Math.round(base * (meta ? meta.rate : 0));
     var discRate = clipRate(row.disc);
     /* the line discount is always the rate on the cover price, so a saved record
        recomputed later comes out the same */
@@ -121,8 +155,7 @@
     var after = row.after != null ? Math.max(0, Math.round(Number(row.after) || 0)) : Math.max(0, base - memDisc - benDisc - itemDisc);
     return {
       svc: String(row.svc || ''), svcKey: row.svcKey || '', base: base, memDisc: memDisc, benDisc: benDisc,
-      disc: discRate, itemDisc: itemDisc, after: after,
-      premKey: row.premKey || 'none', pkgKey: row.pkgKey || 'none'
+      disc: discRate, itemDisc: itemDisc, after: after, benKey: key
     };
   }
 
@@ -147,6 +180,9 @@
       for (var j = 0; j < (m.clinic || []).length; j++) {
         if (m.clinic[j].n === target) return 'clinic:' + j;
       }
+      for (var pj = 0; pj < (m.partial || []).length; pj++) {
+        if (m.partial[pj].n === target) return 'partial:' + pj;
+      }
     }
     return '';
   }
@@ -169,6 +205,10 @@
     if (key.indexOf('clinic:') === 0) {
       var cidx = parseInt(key.slice(7), 10);
       return (m.clinic && m.clinic[cidx] && m.clinic[cidx].n) || '';
+    }
+    if (key.indexOf('partial:') === 0) {
+      var pidx = parseInt(key.slice(8), 10);
+      return (m.partial && m.partial[pidx] && m.partial[pidx].n) || '';
     }
     return '';
   }
@@ -318,10 +358,10 @@
     var pc = probe.getContext('2d');
 
     var memRate = membershipRate(rec.membership);
-    var rows1 = (rec.rows1 || []).slice(0, 8).map(function (r) { return normalizeRow(r, 'premium', memRate); });
-    var rows2 = (rec.rows2 || []).slice(0, 8).map(function (r) { return normalizeRow(r, 'package', memRate); });
-    while (rows1.length < 3) rows1.push(null);
-    while (rows2.length < 2) rows2.push(null);
+    /* every line of the one table; older statements kept two separate lists */
+    var rows = (rec.rows1 || []).concat(rec.rows2 || []).slice(0, 10).map(function (r) { return normalizeRow(r); });
+    if (!rows.length) rows = [null];
+    while (rows.length < 4) rows.push(null);
 
     var noteW = 404;
     var note1 = wrapText(pc, F.note1 || '', noteW, 10, 400, SANS);
@@ -341,9 +381,8 @@
     var yBrand = MARGIN;
     var yRule = yBrand + 92;
     var yInfo = yRule + 32;
-    var yTable1 = yInfo + 110;
-    var yTable2 = yTable1 + THEAD + rows1.length * ROW + TFOOT + GAP;
-    var yTotal = yTable2 + THEAD + rows2.length * ROW + TFOOT + 26;
+    var yTable = yInfo + 70;
+    var yTotal = yTable + THEAD + rows.length * ROW + GAP;
     var yPay = yTotal + 58 + 26;
 
     var payH = 34 + 3 * 40 + 44;
@@ -476,33 +515,21 @@
     }
 
     var infoW = (CW - 40) / 2;
-    infoCell(MARGIN, yInfo, biLabel(F.customer, Fko.customer), rec.customer || '', infoW, opts.customerImage);
-    infoCell(MARGIN + infoW + 40, yInfo, biLabel(F.designer, Fko.designer), rec.designer || '', infoW, opts.designerImage);
+    infoCell(MARGIN, yInfo, biLabel(F.designer, Fko.designer), rec.designer || '', infoW, opts.designerImage);
 
     var memLabel = biLabel(F.none || 'None', Fko.none || '없음');
     if (rec.membership === 'blue') memLabel = 'Blue 10%';
     if (rec.membership === 'red') memLabel = 'Red 15%';
     if (rec.membership === 'black') memLabel = 'Black 20%';
-    var memText = memLabel;
-
-    infoCell(MARGIN, yInfo + 56, biLabel(F.membership, Fko.membership), memText, infoW);
-    infoCell(MARGIN + infoW + 40, yInfo + 56, biLabel(F.date, Fko.date), formatDate(rec.date, lang), infoW);
+    infoCell(MARGIN + infoW + 40, yInfo, biLabel(F.membership, Fko.membership), memLabel, infoW);
 
     /* ---- tables ---- */
-    var COLS1 = [
-      { w: 328, align: 'left' },
+    var COLS = [
+      { w: 330, align: 'left' },
       { w: 136, align: 'right' },
-      { w: 148, align: 'right' },
-      { w: 214, align: 'right' },
-      { w: 140, align: 'right' },
-      { w: 146, align: 'right' }
-    ];
-    var COLS2 = [
-      { w: 328, align: 'left' },
-      { w: 136, align: 'right' },
-      { w: 148, align: 'right' },
-      { w: 214, align: 'right' },
-      { w: 140, align: 'right' },
+      { w: 170, align: 'right' },
+      { w: 200, align: 'right' },
+      { w: 130, align: 'right' },
       { w: 146, align: 'right' }
     ];
 
@@ -512,7 +539,7 @@
       return x;
     }
 
-    function drawTable(yTop, cols, headers, rows, totalLabel, totalValue, kind) {
+    function drawTable(yTop, cols, headers, rows, kind) {
       var x = MARGIN;
       var wsum = 0;
       cols.forEach(function (col) { wsum += col.w; });
@@ -529,7 +556,7 @@
         var lineH = 12;
         var baseY = yTop + THEAD / 2 - ((lines.length - 1) * lineH) / 2 + 3.5;
         for (var li = 0; li < lines.length; li++) {
-          txt(lines[li], tx, baseY + li * lineH, { size: 9.5, weight: 600, color: MUTED, align: col.align === 'right' ? 'right' : 'left' });
+          txt(fitText(c, lines[li], col.w - 16, 9.5, 600, SANS), tx, baseY + li * lineH, { size: 9.5, weight: 600, color: MUTED, align: col.align === 'right' ? 'right' : 'left' });
         }
       }
 
@@ -567,16 +594,14 @@
           var memDisc = Math.max(0, Math.round(Number(row.memDisc) || 0));
           txt(memDisc ? '-' + nf(memDisc) : '–', mx, mid + 4.5, { size: 12, align: 'right', color: memDisc ? INK2 : MUTED });
 
-          /* benefit (premium / package) */
+          /* membership / session benefit */
           var bxp = colX(cols, 3) + cols[3].w - 10;
-          var keyField = kind === 'premium' ? 'premKey' : 'pkgKey';
-          var optList = kind === 'premium' ? PREMIUM : PACKAGE;
-          var opt = findOption(optList, row[keyField]);
+          var meta = benefitMeta(row.benKey, lang);
           var ben = Math.max(0, Math.round(Number(row.benDisc) || 0));
-          if (opt && opt.key !== 'none') {
-            var labels = (kind === 'premium' ? F.premiumOptions : F.packageOptions) || [];
-            var idx = optList.indexOf(opt);
-            txt(fitText(c, labels[idx] || '', cols[3].w - 20, 8.5, 500, SANS), bxp, mid - 3, { size: 8.5, weight: 500, color: GOLD, align: 'right' });
+          if (meta && meta.kind && row.benKey !== 'none') {
+            var benLabel = meta.label;
+            if (showKo && meta.labelKo && meta.labelKo !== benLabel) benLabel = benLabel;
+            txt(fitText(c, benLabel, cols[3].w - 20, 8.5, 500, SANS), bxp, mid - 3, { size: 8.5, weight: 500, color: GOLD, align: 'right' });
             txt('-' + nf(ben), bxp, mid + 12, { size: 12, align: 'right', color: INK2 });
           } else {
             txt('–', bxp, mid + 4.5, { size: 12, align: 'right', color: MUTED });
@@ -600,34 +625,18 @@
         }
         hline(MARGIN, MARGIN + wsum, ry + ROW, LINE_SOFT);
       }
-
-      var footY = yTop + THEAD + rows.length * ROW;
-      c.fillStyle = '#f3ecdc';
-      c.fillRect(MARGIN, footY, wsum, TFOOT);
-      hline(MARGIN, MARGIN + wsum, footY, '#cbbfa5', 1.2);
-      txt(totalLabel || '', MARGIN + wsum - cols[5].w - 14, footY + TFOOT / 2 + 4, {
-        size: 11, weight: 600, color: INK2, align: 'right'
-      });
-      txt(nf(totalValue) + '  ' + (F.unit || ''), MARGIN + wsum - 10, footY + TFOOT / 2 + 5, {
-        size: 14.5, weight: 700, align: 'right'
-      });
     }
 
     /* odd row tint helper (rounded float guard) */
     function ryRounded(v) { return v; }
 
-    var totals = { table1: sumRows(rows1), table2: sumRows(rows2) };
-    totals.treatment = totals.table1 + totals.table2;
+    var totals = { treatment: sumRows(rows) };
 
     function hdr(val, koVal) { return biLabel(val, koVal, '\n'); }
 
-    drawTable(yTable1, COLS1,
-      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.prem, Fko.col.prem), hdr(F.col.disc, Fko.col.disc), hdr(F.col.after, Fko.col.after)],
-      rows1, biLabel(F.subtotal, Fko.subtotal), totals.table1, 'premium');
-
-    drawTable(yTable2, COLS2,
-      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.pkg, Fko.col.pkg), hdr(F.col.disc, Fko.col.disc), hdr(F.col.after, Fko.col.after)],
-      rows2, biLabel(F.subtotal, Fko.subtotal), totals.table2, 'package');
+    drawTable(yTable, COLS,
+      [hdr(F.col.service, Fko.col.service), hdr(F.col.base, Fko.col.base), hdr(F.col.mem, Fko.col.mem), hdr(F.col.benefit, Fko.col.benefit), hdr(F.col.disc, Fko.col.disc), hdr(F.col.after, Fko.col.after)],
+      rows);
 
     /* ---- grand total ---- */
     c.fillStyle = '#f1e8d6';
@@ -746,16 +755,18 @@
     }
 
     txt(biLabel(F.date, Fko.date) + ' : ' + formatDate(rec.date, lang), MARGIN, sigY + 48, { size: 12, color: INK2 });
-    var signPrefix = biLabel(F.signName, Fko.signName) + ' : ';
-    var signImgToDraw = opts.signNameImage || (!rec.signName ? opts.customerImage : null);
-    if (signImgToDraw && signImgToDraw.width) {
-      txt(signPrefix, MARGIN, sigY + 82, { size: 13, weight: 600 });
+    /* one name field: the customer writes it here, by hand or by typing */
+    var namePrefix = biLabel(F.customer, Fko.customer) + ' : ';
+    var nameImg = opts.customerImage || null;
+    var nameText = String(rec.customer || rec.signName || '').trim();
+    if (nameImg && nameImg.width) {
+      txt(namePrefix, MARGIN, sigY + 82, { size: 13, weight: 600 });
       setFont(c, 13, 600, SANS);
-      var prefixW = c.measureText(signPrefix).width;
-      drawImageInBox(signImgToDraw, MARGIN + prefixW + 4, sigY + 60, 220, 30, 'left');
-      txt(F.sealMark || '', MARGIN + prefixW + 230, sigY + 82, { size: 13, weight: 600 });
+      var namePrefixW = c.measureText(namePrefix).width;
+      drawImageInBox(nameImg, MARGIN + namePrefixW + 4, sigY + 60, 240, 30, 'left');
+      txt(F.sealMark || '', MARGIN + namePrefixW + 250, sigY + 82, { size: 13, weight: 600 });
     } else {
-      txt(signPrefix + (rec.signName || rec.customer || '') + (F.sealMark || ''), MARGIN, sigY + 82, { size: 13, weight: 600 });
+      txt(namePrefix + nameText + (F.sealMark || ''), MARGIN, sigY + 82, { size: 13, weight: 600 });
     }
 
     /* ---- legal + footer ---- */
@@ -823,7 +834,6 @@
     date: isoToday(),
     dateAuto: true,
     rows1: [],
-    rows2: [],
     pay: { regular: 0, premium: 0, package: 0, premiumAuto: true, regularAuto: true },
     memo: '',
     memoMode: 'draw',
@@ -832,11 +842,7 @@
     customerDrawing: null,
     designerMode: 'text',
     designerDrawing: null,
-    signNameMode: 'text',
-    signNameDrawing: null,
     ack: false,
-    signName: '',
-    signNameTouched: false,
     signature: null,
     thumb: null,
     sigImg: null,
@@ -853,7 +859,7 @@
     uid += 1;
     return {
       key: 'r' + Date.now().toString(36) + '-' + uid,
-      svc: '', svcKey: '', base: 0, premKey: 'none', pkgKey: 'none',
+      svc: '', svcKey: '', base: 0, benKey: 'none',
       manual: false, after: 0, memDisc: 0, benDisc: 0, disc: 0, itemDisc: 0
     };
   }
@@ -895,7 +901,8 @@
   var BLK_KEYS = {
     'form.title': 1, 'form.note1': 1, 'form.note2': 1, 'form.agreement': 1,
     'form.legal': 1, 'form.memoHint': 1, 'form.signHint': 1,
-    'form.table1Title': 1, 'form.table2Title': 1, 'saved.sub': 1, 'saved.device': 1
+    'form.tableTitle': 1, 'menu.partialTitle': 1, 'menu.partialNote': 1,
+    'saved.sub': 1, 'saved.device': 1
   };
   var SKIP_KO_KEYS = { 'form.unit': 1, 'tabs.menu': 1, 'tabs.form': 1, 'tabs.saved': 1 };
 
@@ -967,51 +974,80 @@
     return out;
   }
 
+  /* Point services (앞머리 펌, 옆뒤머리 매직 …): one short line each, added the
+     same way as every other price. */
+  function partialEntries() {
+    var M = (D[state.lang] || D.ko).menu;
+    var Mko = D.ko.menu;
+    var out = [];
+    (M.partial || []).forEach(function (it, idx) {
+      var koIt = (Mko.partial || [])[idx] || {};
+      out.push({
+        name: it.n, ko: koIt.n, svcKey: 'partial:' + idx,
+        amount: it.min || 0, text: it.p || '', kind: 'partial'
+      });
+    });
+    return out;
+  }
+
+  function priceRowNode(entry, M) {
+    var showKo = state.lang !== 'ko';
+    var li = document.createElement('li');
+    var row = document.createElement('div');
+    row.className = 'price-row' + (entry.sub ? ' sub' : '');
+
+    var name = document.createElement('span');
+    name.className = 'price-name';
+    name.textContent = entry.name;
+    if (showKo && entry.ko && entry.ko !== entry.name) {
+      var sub = document.createElement('span');
+      sub.className = 'ko-sub';
+      sub.textContent = entry.ko;
+      name.appendChild(sub);
+    }
+
+    var dots = document.createElement('span');
+    dots.className = 'dotline';
+
+    var amount = document.createElement('span');
+    amount.className = 'price-amount';
+    amount.textContent = entry.text;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'add-btn';
+    btn.textContent = '+';
+    btn.setAttribute('aria-label', M.add + ' — ' + entry.name);
+    btn.addEventListener('click', function () {
+      var ranged = entry.svcKey.indexOf('item:') === 0 && String(entry.text).indexOf('~') >= 0;
+      addFromMenu(entry.name, entry.amount, ranged, entry.svcKey);
+    });
+
+    row.appendChild(name);
+    row.appendChild(dots);
+    row.appendChild(amount);
+    row.appendChild(btn);
+    li.appendChild(row);
+    return li;
+  }
+
   function renderPriceList() {
     var ul = $('#price-list');
     if (!ul) return;
     var M = (D[state.lang] || D.ko).menu;
-    var showKo = state.lang !== 'ko';
     ul.innerHTML = '';
-
     priceEntries().forEach(function (entry) {
-      var li = document.createElement('li');
-      var row = document.createElement('div');
-      row.className = 'price-row' + (entry.sub ? ' sub' : '');
+      ul.appendChild(priceRowNode(entry, M));
+    });
+  }
 
-      var name = document.createElement('span');
-      name.className = 'price-name';
-      name.textContent = entry.name;
-      if (showKo && entry.ko && entry.ko !== entry.name) {
-        var sub = document.createElement('span');
-        sub.className = 'ko-sub';
-        sub.textContent = entry.ko;
-        name.appendChild(sub);
-      }
-
-      var dots = document.createElement('span');
-      dots.className = 'dotline';
-
-      var amount = document.createElement('span');
-      amount.className = 'price-amount';
-      amount.textContent = entry.text;
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'add-btn';
-      btn.textContent = '+';
-      btn.setAttribute('aria-label', M.add + ' — ' + entry.name);
-      btn.addEventListener('click', function () {
-        var ranged = entry.svcKey.indexOf('item:') === 0 && String(entry.text).indexOf('~') >= 0;
-        addFromMenu(entry.name, entry.amount, ranged, entry.svcKey);
-      });
-
-      row.appendChild(name);
-      row.appendChild(dots);
-      row.appendChild(amount);
-      row.appendChild(btn);
-      li.appendChild(row);
-      ul.appendChild(li);
+  function renderPartialList() {
+    var ul = $('#partial-list');
+    if (!ul) return;
+    var M = (D[state.lang] || D.ko).menu;
+    ul.innerHTML = '';
+    partialEntries().forEach(function (entry) {
+      ul.appendChild(priceRowNode(entry, M));
     });
   }
 
@@ -1021,6 +1057,7 @@
     var showKo = state.lang !== 'ko';
 
     renderPriceList();
+    renderPartialList();
 
     var noteEl = $('#price-note');
     noteEl.textContent = M.priceNote;
@@ -1274,7 +1311,7 @@
     var f = F();
     var fko = D.ko.form || {};
     var showKo = state.lang !== 'ko';
-    var used = state.rows1.concat(state.rows2).filter(function (r) { return r.svc || r.base; });
+    var used = state.rows1.filter(function (r) { return r.svc || r.base; });
     var shared = used.length ? clipRate(used[0].disc) : -1;
     var uniform = used.length > 0 && used.every(function (r) { return clipRate(r.disc) === shared; });
     host.innerHTML = '';
@@ -1288,7 +1325,7 @@
       b.textContent = lbl;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.addEventListener('click', function () {
-        state.rows1.concat(state.rows2).forEach(function (r) {
+        state.rows1.forEach(function (r) {
           if (r.svc || r.base) { r.disc = v; r.manual = false; }
         });
         buildRows();
@@ -1315,24 +1352,40 @@
     row.svcKey = svcKey || inferSvcKey(name);
     row.base = price || 0;
     row.manual = false;
-    buildTable(1);
+    buildTable();
     recalcAll();
     renderDiscBulk();
     saveDraftSoon();
+    flashRow(row.key);
     var msg = fill(T('toast.added'), { name: name });
     if (hasPrice) msg += '\n' + T('toast.rangeFilled');
     toast(msg);
   }
 
+  /* the line that just landed in the statement lights up once, so the stylist sees
+     what the + on the price list did */
+  function flashRow(key) {
+    var host = $('#rows1');
+    if (!host || !key) return;
+    var el = host.querySelector('[data-key="' + key + '"]');
+    if (!el) return;
+    el.classList.remove('just-added');
+    void el.offsetWidth;
+    el.classList.add('just-added');
+    if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    setTimeout(function () { el.classList.remove('just-added'); }, 1600);
+  }
+
   /* ---------------- form tables ---------------- */
 
-  function renderThead(n) {
+  function renderThead() {
     var f = F();
     var fko = D.ko.form || {};
     var showKo = state.lang !== 'ko';
-    var cols = [f.col.service, f.col.base, f.col.mem, n === 1 ? f.col.prem : f.col.pkg, f.col.disc, f.col.after, ''];
-    var koCols = [fko.col.service, fko.col.base, fko.col.mem, n === 1 ? fko.col.prem : fko.col.pkg, fko.col.disc, fko.col.after, ''];
-    var host = $('#thead' + n);
+    var cols = [f.col.service, f.col.base, f.col.mem, f.col.benefit, f.col.disc, f.col.after, ''];
+    var koCols = [fko.col.service, fko.col.base, fko.col.mem, fko.col.benefit, fko.col.disc, fko.col.after, ''];
+    var host = $('#thead1');
+    if (!host) return;
     host.innerHTML = '';
     cols.forEach(function (label, idx) {
       var d = document.createElement('div');
@@ -1347,19 +1400,26 @@
     });
   }
 
-  function optionsHTML(n, row) {
+  function optionsHTML(row) {
     var f = F();
     var fko = D.ko.form || {};
     var showKo = state.lang !== 'ko';
-    var list = n === 1 ? PREMIUM : PACKAGE;
-    var labels = (n === 1 ? f.premiumOptions : f.packageOptions) || [];
-    var koLabels = (n === 1 ? fko.premiumOptions : fko.packageOptions) || [];
-    var key = n === 1 ? row.premKey : row.pkgKey;
-    return list.map(function (opt, i) {
-      var lbl = labels[i] || opt.key;
-      if (showKo && koLabels[i] && koLabels[i] !== lbl) lbl += ' · ' + koLabels[i];
+    var key = row.benKey || 'none';
+    function optHTML(opt, kind) {
+      var meta = benefitMeta(opt.key, state.lang);
+      var lbl = meta ? meta.label : opt.key;
+      if (showKo && meta && meta.labelKo && meta.labelKo !== lbl) lbl += ' · ' + meta.labelKo;
       return '<option value="' + opt.key + '"' + (opt.key === key ? ' selected' : '') + '>' + esc(lbl) + '</option>';
-    }).join('');
+    }
+    var noneLbl = f.none || '—';
+    if (showKo && fko.none && fko.none !== noneLbl) noneLbl += ' (' + fko.none + ')';
+    var html = '<optgroup label="' + esc(f.benefitNoneGroup || (f.none || '—')) + '">' +
+      '<option value="none"' + (key === 'none' ? ' selected' : '') + '>' + esc(noneLbl) + '</option></optgroup>';
+    html += '<optgroup label="' + esc((f.benefitGroups || {}).premium || 'Premium') + '">' +
+      PREMIUM.filter(function (o) { return o.key !== 'none'; }).map(function (o) { return optHTML(o, 'premium'); }).join('') + '</optgroup>';
+    html += '<optgroup label="' + esc((f.benefitGroups || {}).package || 'Package') + '">' +
+      PACKAGE.filter(function (o) { return o.key !== 'none'; }).map(function (o) { return optHTML(o, 'package'); }).join('') + '</optgroup>';
+    return html;
   }
 
   function discOptionsHTML(row) {
@@ -1377,7 +1437,7 @@
     return html;
   }
 
-  function rowNode(row, n) {
+  function rowNode(row) {
     var f = F();
     var fko = D.ko.form || {};
     var showKo = state.lang !== 'ko';
@@ -1398,8 +1458,8 @@
       '<div class="cell c-base"><label>' + cellLbl(f.col.base, fko.col.base) + '</label>' +
       '<div class="moneybox"><input class="in num js-base" inputmode="numeric" value="' + (row.base ? nf(row.base) : '') + '" aria-label="' + esc(f.col.base) + '"><span class="unit">' + esc(f.unit || '') + '</span></div></div>' +
       '<div class="cell c-mem"><label>' + cellLbl(f.col.mem, fko.col.mem) + '</label><span class="calc js-memdisc">–</span></div>' +
-      '<div class="cell c-benefit"><label>' + cellLbl(n === 1 ? f.col.prem : f.col.pkg, n === 1 ? fko.col.prem : fko.col.pkg) + '</label>' +
-      '<div class="benefit-cell"><span class="selwrap"><select class="sel js-benefit" aria-label="' + esc(n === 1 ? f.col.prem : f.col.pkg) + '">' + optionsHTML(n, row) + '</select></span>' +
+      '<div class="cell c-benefit"><label>' + cellLbl(f.col.benefit, fko.col.benefit) + '</label>' +
+      '<div class="benefit-cell"><span class="selwrap"><select class="sel js-benefit" aria-label="' + esc(f.col.benefit) + '">' + optionsHTML(row) + '</select></span>' +
       '<span class="benefit-amt js-benamt">–</span></div></div>' +
       '<div class="cell c-disc"><label>' + cellLbl(f.col.disc, fko.col.disc) + '</label>' +
       '<div class="disc-cell">' +
@@ -1415,21 +1475,20 @@
     return el;
   }
 
-  function buildTable(n) {
-    var rows = n === 1 ? state.rows1 : state.rows2;
-    var host = $('#rows' + n);
+  function buildTable() {
+    var host = $('#rows1');
+    if (!host) return;
     host.innerHTML = '';
-    rows.forEach(function (row) { host.appendChild(rowNode(row, n)); });
-    renderThead(n);
+    state.rows1.forEach(function (row) { host.appendChild(rowNode(row)); });
+    renderThead();
   }
 
   function buildRows() {
-    buildTable(1);
-    buildTable(2);
+    buildTable();
   }
 
-  function findRow(n, key) {
-    var rows = n === 1 ? state.rows1 : state.rows2;
+  function findRow(key) {
+    var rows = state.rows1;
     for (var i = 0; i < rows.length; i++) if (rows[i].key === key) return rows[i];
     return null;
   }
@@ -1437,10 +1496,8 @@
   function rowOf(el) {
     var rowEl = el.closest ? el.closest('.row') : null;
     if (!rowEl) return null;
-    var host = rowEl.parentNode;
-    var n = host && host.id === 'rows1' ? 1 : 2;
-    var row = findRow(n, rowEl.getAttribute('data-key'));
-    return row ? { n: n, row: row, el: rowEl } : null;
+    var row = findRow(rowEl.getAttribute('data-key'));
+    return row ? { n: 1, row: row, el: rowEl } : null;
   }
 
   function renderMembership() {
@@ -1457,7 +1514,6 @@
       b.addEventListener('click', function () {
         state.membership = pair[0];
         state.rows1.forEach(function (r) { r.manual = false; });
-        state.rows2.forEach(function (r) { r.manual = false; });
         renderMembership();
         recalcAll();
         saveDraftSoon();
@@ -1527,24 +1583,17 @@
     var rate = membershipRate(state.membership);
 
     state.rows1.forEach(function (row) {
-      var c = computeRow(row, rate, PREMIUM, 'premKey');
-      row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.itemDisc = c.itemDisc; row.after = c.after;
-    });
-    state.rows2.forEach(function (row) {
-      var c = computeRow(row, rate, PACKAGE, 'pkgKey');
+      var c = computeRow(row, rate);
       row.memDisc = c.memDisc; row.benDisc = c.benDisc; row.itemDisc = c.itemDisc; row.after = c.after;
     });
 
     syncPremiumPay();
 
-    var totals = computeTotals(state.rows1, state.rows2, state.membership);
-    state.total1 = totals.table1;
-    state.total2 = totals.table2;
+    var totals = computeTotals(state.rows1, state.membership);
+    state.total1 = totals.treatment;
 
     syncRegularPay(totals.treatment);
 
-    setMoney('#sub1', totals.table1);
-    setMoney('#sub2', totals.table2);
     setMoney('#total-treatment', totals.treatment);
     setMoney('#sign-total', totals.treatment);
     setMoney('#pay-total', paymentTotal());
@@ -1568,56 +1617,57 @@
   function updateTabCount() {
     var badge = $('#tab-count');
     if (!badge) return;
-    var used = state.rows1.concat(state.rows2).filter(function (r) { return r.svc || r.base; }).length;
+    var used = state.rows1.filter(function (r) { return r.svc || r.base; }).length;
     badge.textContent = used ? String(used) : '';
     badge.hidden = !used;
   }
 
   function reflectRows() {
-    [1, 2].forEach(function (n) {
-      var rows = n === 1 ? state.rows1 : state.rows2;
-      var host = $('#rows' + n);
-      if (!host) return;
-      rows.forEach(function (row) {
-        var el = host.querySelector('[data-key="' + row.key + '"]');
-        if (!el) return;
-        var mem = el.querySelector('.js-memdisc');
-        if (mem) {
-          mem.textContent = row.memDisc ? '-' + nf(row.memDisc) : '–';
-          mem.classList.toggle('zero', !row.memDisc);
-        }
-        var ben = el.querySelector('.js-benamt');
-        if (ben) {
-          ben.textContent = row.benDisc ? '-' + nf(row.benDisc) : '–';
-          ben.classList.toggle('zero', !row.benDisc);
-        }
-        var discAmt = el.querySelector('.js-discamt');
-        if (discAmt) {
-          discAmt.textContent = row.itemDisc ? '−' + nf(row.itemDisc) : '–';
-          discAmt.classList.toggle('zero', !row.itemDisc);
-        }
-        var discSel = el.querySelector('.js-disc');
-        var discNum = el.querySelector('.js-discnum');
-        var discBox = el.querySelector('.disc-custom');
-        var discCell = el.querySelector('.disc-cell');
-        var editing = discCell && discCell.contains(document.activeElement);
-        var customRate = DISCOUNTS.indexOf(clipRate(row.disc)) < 0;
-        if (!editing) {
-          if (discSel) discSel.value = customRate ? 'custom' : String(clipRate(row.disc));
-          if (discBox) discBox.hidden = !customRate;
-          if (discNum) discNum.value = customRate ? String(clipRate(row.disc)) : '';
-        }
-        var after = el.querySelector('.js-after');
-        if (after && document.activeElement !== after) after.value = row.after ? nf(row.after) : '';
-      });
+    var host = $('#rows1');
+    if (!host) return;
+    state.rows1.forEach(function (row) {
+      var el = host.querySelector('[data-key="' + row.key + '"]');
+      if (!el) return;
+      var mem = el.querySelector('.js-memdisc');
+      if (mem) {
+        mem.textContent = row.memDisc ? '-' + nf(row.memDisc) : '–';
+        mem.classList.toggle('zero', !row.memDisc);
+      }
+      var ben = el.querySelector('.js-benamt');
+      if (ben) {
+        ben.textContent = row.benDisc ? '-' + nf(row.benDisc) : '–';
+        ben.classList.toggle('zero', !row.benDisc);
+      }
+      var discAmt = el.querySelector('.js-discamt');
+      if (discAmt) {
+        discAmt.textContent = row.itemDisc ? '−' + nf(row.itemDisc) : '–';
+        discAmt.classList.toggle('zero', !row.itemDisc);
+      }
+      var discSel = el.querySelector('.js-disc');
+      var discNum = el.querySelector('.js-discnum');
+      var discBox = el.querySelector('.disc-custom');
+      var discCell = el.querySelector('.disc-cell');
+      var editing = discCell && discCell.contains(document.activeElement);
+      var customRate = DISCOUNTS.indexOf(clipRate(row.disc)) < 0;
+      if (!editing) {
+        if (discSel) discSel.value = customRate ? 'custom' : String(clipRate(row.disc));
+        if (discBox) discBox.hidden = !customRate;
+        if (discNum) discNum.value = customRate ? String(clipRate(row.disc)) : '';
+      }
+      var benSel = el.querySelector('.js-benefit');
+      if (benSel && document.activeElement !== benSel) benSel.value = row.benKey || 'none';
+      var after = el.querySelector('.js-after');
+      if (after && document.activeElement !== after) after.value = row.after ? nf(row.after) : '';
     });
   }
 
+  /* A premium membership bought today is a payment of its own; its amount follows the
+     tier picked on the statement lines. */
   function syncPremiumPay() {
     var tiers = {};
     state.rows1.forEach(function (row) {
-      var opt = findOption(PREMIUM, row.premKey);
-      if (opt && opt.amount) tiers[opt.amount] = true;
+      var meta = benefitMeta(row.benKey, state.lang);
+      if (meta && meta.kind === 'premium' && meta.amount) tiers[meta.amount] = true;
     });
     var keys = Object.keys(tiers);
     var suggested = keys.length === 1 ? Number(keys[0]) : 0;
@@ -1646,7 +1696,6 @@
         dateAuto: state.dateAuto,
         savedDay: isoToday(),
         rows1: state.rows1,
-        rows2: state.rows2,
         pay: state.pay,
         memo: state.memo,
         memoMode: state.memoMode,
@@ -1655,11 +1704,7 @@
         customerDrawing: state.customerDrawing,
         designerMode: state.designerMode,
         designerDrawing: state.designerDrawing,
-        signNameMode: state.signNameMode,
-        signNameDrawing: state.signNameDrawing,
-        ack: state.ack,
-        signName: state.signName,
-        signNameTouched: state.signNameTouched
+        ack: state.ack
       }));
     } catch (e) {}
   }
@@ -1670,9 +1715,12 @@
     try {
       var d = JSON.parse(raw);
       if (!d) return;
-      ['customer', 'designer', 'membership', 'memo', 'signName', 'memoMode', 'customerMode', 'designerMode', 'signNameMode'].forEach(function (k) {
+      ['customer', 'designer', 'membership', 'memo', 'memoMode', 'customerMode', 'designerMode'].forEach(function (k) {
         if (typeof d[k] === 'string') state[k] = d[k];
       });
+      /* a draft written before the two name fields became one kept the name in
+         signName; carry it into the single field instead of dropping it */
+      if (!state.customer && typeof d.signName === 'string') state.customer = d.signName;
       if (typeof d.date === 'string' && d.date) state.date = d.date;
       if (typeof d.dateAuto === 'boolean') state.dateAuto = d.dateAuto;
       /* A statement belongs to the day it is written. A draft the stylist left in this
@@ -1683,11 +1731,11 @@
         state.date = today;
         state.dateAuto = true;
       }
-      ['memoDrawing', 'customerDrawing', 'designerDrawing', 'signNameDrawing'].forEach(function (k) {
+      ['memoDrawing', 'customerDrawing', 'designerDrawing'].forEach(function (k) {
         if (typeof d[k] === 'string' || d[k] === null) state[k] = d[k];
       });
+      if (!state.customerDrawing && typeof d.signNameDrawing === 'string') state.customerDrawing = d.signNameDrawing;
       if (typeof d.ack === 'boolean') state.ack = d.ack;
-      if (typeof d.signNameTouched === 'boolean') state.signNameTouched = d.signNameTouched;
       if (d.pay && typeof d.pay === 'object') {
         state.pay.regular = Number(d.pay.regular) || 0;
         state.pay.premium = Number(d.pay.premium) || 0;
@@ -1700,7 +1748,24 @@
           : !(Number(d.pay.regular) > 0);
       }
       if (Array.isArray(d.rows1) && d.rows1.length) state.rows1 = d.rows1.map(hydrateRow);
-      if (Array.isArray(d.rows2) && d.rows2.length) state.rows2 = d.rows2.map(hydrateRow);
+      /* statements written while the sheet had two tables kept the session-package
+         lines in rows2; they belong in the one table now */
+      if (Array.isArray(d.rows2) && d.rows2.length) {
+        var carried = d.rows2.map(hydrateRow).filter(function (r) { return r.svc || r.base; });
+        var blanks = state.rows1.filter(function (r) { return !r.svc && !r.base; });
+        if (carried.length > blanks.length) {
+          var extra = carried.length - blanks.length;
+          for (var ei = 0; ei < extra; ei++) state.rows1.push(newRow());
+        }
+        var slot = state.rows1.filter(function (r) { return !r.svc && !r.base; });
+        carried.forEach(function (r, ri) {
+          if (!slot[ri]) return;
+          var target = slot[ri];
+          target.svc = r.svc; target.svcKey = r.svcKey; target.base = r.base;
+          target.benKey = r.benKey; target.manual = r.manual; target.after = r.after;
+          target.disc = r.disc; target.itemDisc = r.itemDisc;
+        });
+      }
     } catch (e) {}
   }
 
@@ -1709,13 +1774,20 @@
     row.svc = String(r.svc || '');
     row.svcKey = String(r.svcKey || inferSvcKey(row.svc));
     row.base = Math.max(0, Number(r.base) || 0);
-    row.premKey = PREMIUM.some(function (o) { return o.key === r.premKey; }) ? r.premKey : 'none';
-    row.pkgKey = PACKAGE.some(function (o) { return o.key === r.pkgKey; }) ? r.pkgKey : 'none';
+    row.benKey = hydrateBenefitKey(r);
     row.manual = !!r.manual;
     row.after = Math.max(0, Number(r.after) || 0);
     row.disc = clipRate(r.disc);
     row.itemDisc = Math.max(0, Number(r.itemDisc) || 0);
     return row;
+  }
+
+  /* rows written while the two benefits had a column each carry premKey / pkgKey */
+  function hydrateBenefitKey(r) {
+    if (r && typeof r.benKey === 'string' && benefitMeta(r.benKey, 'ko')) return r.benKey;
+    if (r && r.premKey && r.premKey !== 'none' && benefitMeta(r.premKey, 'ko')) return r.premKey;
+    if (r && r.pkgKey && r.pkgKey !== 'none' && benefitMeta(r.pkgKey, 'ko')) return r.pkgKey;
+    return 'none';
   }
 
   /* ---------------- inputs ---------------- */
@@ -1724,7 +1796,6 @@
     $('#f-customer').value = state.customer;
     $('#f-designer').value = state.designer;
     $('#f-date').value = state.date;
-    $('#f-signname').value = state.signName;
     $('#f-memo').value = state.memo;
     $('#f-ack').checked = !!state.ack;
     $('#pay-regular').value = state.pay.regular ? nf(state.pay.regular) : '';
@@ -1810,8 +1881,7 @@
     if (target.classList && target.classList.contains('js-benefit')) {
       var ctx = rowOf(target);
       if (!ctx) return;
-      if (ctx.n === 1) ctx.row.premKey = target.value;
-      else ctx.row.pkgKey = target.value;
+      ctx.row.benKey = target.value;
       ctx.row.manual = false;
       recalcAll();
       saveDraftSoon();
@@ -1869,7 +1939,7 @@
     if (!btn) return;
     var ctx = rowOf(btn);
     if (!ctx) return;
-    var rows = ctx.n === 1 ? state.rows1 : state.rows2;
+    var rows = state.rows1;
     if (rows.length <= 1) {
       /* keep at least one line, just empty it */
       ctx.row.svc = '';
@@ -1877,13 +1947,13 @@
       ctx.row.after = 0;
       ctx.row.manual = false;
       recalcAll();
-      buildTable(ctx.n);
+      buildTable();
       saveDraftSoon();
       return;
     }
     var idx = rows.indexOf(ctx.row);
     if (idx >= 0) rows.splice(idx, 1);
-    buildTable(ctx.n);
+    buildTable();
     recalcAll();
     saveDraftSoon();
   }
@@ -2273,7 +2343,7 @@
   var freePads = {};
 
   function setPencilFieldMode(name, mode) {
-    var modeKey = name === 'signname' ? 'signNameMode' : name + 'Mode';
+    var modeKey = name + 'Mode';
     state[modeKey] = mode;
     var field = $('[data-pencil-field="' + name + '"]');
     if (!field) return;
@@ -2332,10 +2402,6 @@
       state.designerDrawing = url;
       saveDraftSoon();
     });
-    freePads.signname = createFreePad('pad-signname', $('[data-mini-pad="signname"]'), function (url) {
-      state.signNameDrawing = url;
-      saveDraftSoon();
-    });
 
     Object.keys(freePads).forEach(function (k) { freePads[k].init(); });
 
@@ -2345,12 +2411,10 @@
     }
     if (state.customerDrawing) freePads.customer.loadDataUrl(state.customerDrawing);
     if (state.designerDrawing) freePads.designer.loadDataUrl(state.designerDrawing);
-    if (state.signNameDrawing) freePads.signname.loadDataUrl(state.signNameDrawing);
 
     setMemoMode(state.memoMode || 'draw');
     setPencilFieldMode('customer', state.customerMode || 'text');
     setPencilFieldMode('designer', state.designerMode || 'text');
-    setPencilFieldMode('signname', state.signNameMode || 'text');
   }
 
   /* ---------------- toast ---------------- */
@@ -2368,7 +2432,7 @@
   /* ---------------- record ---------------- */
 
   function buildRecord() {
-    var totals = computeTotals(state.rows1, state.rows2, state.membership);
+    var totals = computeTotals(state.rows1, state.membership);
     var payments = {
       regular: state.pay.regular || 0,
       premium: state.pay.premium || 0,
@@ -2381,10 +2445,7 @@
       lang: state.lang,
       date: state.date,
       rows1: state.rows1.map(function (r) {
-        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, premKey: r.premKey, benDisc: r.benDisc, disc: r.disc || 0, itemDisc: r.itemDisc || 0, after: r.after };
-      }),
-      rows2: state.rows2.map(function (r) {
-        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, pkgKey: r.pkgKey, benDisc: r.benDisc, disc: r.disc || 0, itemDisc: r.itemDisc || 0, after: r.after };
+        return { svc: r.svc, svcKey: r.svcKey || '', base: r.base, memDisc: r.memDisc, benKey: r.benKey || 'none', benDisc: r.benDisc, disc: r.disc || 0, itemDisc: r.itemDisc || 0, after: r.after };
       }),
       payments: payments,
       memo: state.memo || '',
@@ -2394,10 +2455,10 @@
       customerDrawing: state.customerDrawing || null,
       designerMode: state.designerMode || 'text',
       designerDrawing: state.designerDrawing || null,
-      signNameMode: state.signNameMode || 'text',
-      signNameDrawing: state.signNameDrawing || null,
       ack: !!state.ack,
-      signName: (state.signName || state.customer || '').trim(),
+      /* the same name, kept in the older key as well so a statement printed from
+         the archive still shows it */
+      signName: (state.customer || '').trim(),
       signature: state.signature || null,
       thumb: state.thumb || null,
       totalTreatment: totals.treatment,
@@ -2484,24 +2545,21 @@
       loadOptionalImage(rec.memoMode !== 'text' ? rec.memoDrawing : null, function (memoImg) {
         loadOptionalImage(rec.customerMode === 'draw' ? rec.customerDrawing : null, function (custImg) {
           loadOptionalImage(rec.designerMode === 'draw' ? rec.designerDrawing : null, function (desImg) {
-            loadOptionalImage(rec.signNameMode === 'draw' ? rec.signNameDrawing : null, function (snImg) {
-              var canvas;
-              try {
-                canvas = drawStatement(rec, {
-                  scale: 2,
-                  signatureImage: img,
-                  memoImage: memoImg,
-                  customerImage: custImg,
-                  designerImage: desImg,
-                  signNameImage: snImg
-                });
-              } catch (e) {
-                toast(T('toast.saveFail'));
-                return;
-              }
-              downloadCanvas(canvas, fileName(rec));
-              if (done) done();
-            });
+            var canvas;
+            try {
+              canvas = drawStatement(rec, {
+                scale: 2,
+                signatureImage: img,
+                memoImage: memoImg,
+                customerImage: custImg,
+                designerImage: desImg
+              });
+            } catch (e) {
+              toast(T('toast.saveFail'));
+              return;
+            }
+            downloadCanvas(canvas, fileName(rec));
+            if (done) done();
           });
         });
       });
@@ -2515,16 +2573,12 @@
     state.date = isoToday();
     state.dateAuto = true;
     state.rows1 = [newRow(), newRow(), newRow()];
-    state.rows2 = [newRow(), newRow()];
     state.pay = { regular: 0, premium: 0, package: 0, premiumAuto: true, regularAuto: true };
     state.memo = '';
     state.memoDrawing = null;
     state.customerDrawing = null;
     state.designerDrawing = null;
-    state.signNameDrawing = null;
     state.ack = false;
-    state.signName = '';
-    state.signNameTouched = false;
     state.signature = null;
     state.thumb = null;
     state.sigImg = null;
@@ -2659,8 +2713,9 @@
     var rec = record.payload || {};
     var S = (D[state.lang] || D.ko).saved;
     var f = F();
+    var name = String(rec.customer || rec.signName || '').trim();
 
-    $('#modal-title').textContent = (rec.customer || '') + '  ·  ' + formatDate(rec.date, state.lang);
+    $('#modal-title').textContent = (name || '—') + '  ·  ' + formatDate(rec.date, state.lang);
 
     var body = $('#modal-body');
     body.innerHTML = '';
@@ -2671,30 +2726,27 @@
     /* info */
     var sec1 = document.createElement('div');
     sec1.className = 'dsec';
+    var nameCell = name;
+    if (!nameCell && rec.customerDrawing) {
+      nameCell = '<img class="dname" alt="" src="' + rec.customerDrawing + '">';
+    }
     sec1.innerHTML = '<h4>' + esc(f.title) + '</h4>' +
-      kv(f.customer, rec.customer) +
+      '<div class="dkv"><span class="k">' + esc(f.customer) + '</span><span class="v">' + (name ? esc(name) : nameCell) + '</span></div>' +
       kv(f.designer, rec.designer) +
       kv(f.membership, membershipLabel(rec.membership, f)) +
       kv(f.date, formatDate(rec.date, state.lang));
     wrap.appendChild(sec1);
 
-    /* rows */
+    /* rows — a statement saved with two tables still shows all of its lines */
     var sec2 = document.createElement('div');
     sec2.className = 'dsec';
     var html = '<h4>' + esc(f.col.service) + '</h4>';
-    (rec.rows1 || []).forEach(function (r) {
+    var recRows = (rec.rows1 || []).concat(rec.rows2 || []);
+    recRows.forEach(function (r) {
       if (!r.svc && !r.base) return;
       html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
         (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
-        (r.benDisc ? '<span class="disc">' + esc(f.col.prem) + ' −' + nf(r.benDisc) + '</span>' : '') +
-        (r.itemDisc ? '<span class="disc">' + esc(f.col.disc) + ' ' + clipRate(r.disc) + '% −' + nf(r.itemDisc) + '</span>' : '') +
-        '</span><span class="am">' + nf(r.after) + '</span></div>';
-    });
-    (rec.rows2 || []).forEach(function (r) {
-      if (!r.svc && !r.base) return;
-      html += '<div class="dline"><span class="nm">' + esc(r.svc || '—') +
-        (r.memDisc ? '<span class="disc">' + esc(f.col.mem) + ' −' + nf(r.memDisc) + '</span>' : '') +
-        (r.benDisc ? '<span class="disc">' + esc(f.col.pkg) + ' −' + nf(r.benDisc) + '</span>' : '') +
+        (r.benDisc ? '<span class="disc">' + esc(f.col.benefit) + ' −' + nf(r.benDisc) + '</span>' : '') +
         (r.itemDisc ? '<span class="disc">' + esc(f.col.disc) + ' ' + clipRate(r.disc) + '% −' + nf(r.itemDisc) + '</span>' : '') +
         '</span><span class="am">' + nf(r.after) + '</span></div>';
     });
@@ -2726,8 +2778,7 @@
     var sec5 = document.createElement('div');
     sec5.className = 'dsec';
     sec5.innerHTML = '<h4>' + esc(f.signature) + '</h4>' +
-      (rec.signature ? '<div class="dsign"><img alt="signature" src="' + rec.signature + '"></div>' : '<div class="dkv"><span class="v">' + esc(S.noSignature) + '</span></div>') +
-      '<div class="dkv"><span class="k">' + esc(f.signName) + '</span><span class="v">' + esc(rec.signName || rec.customer || '') + '</span></div>';
+      (rec.signature ? '<div class="dsign"><img alt="signature" src="' + rec.signature + '"></div>' : '<div class="dkv"><span class="v">' + esc(S.noSignature) + '</span></div>');
     wrap.appendChild(sec5);
 
     body.appendChild(wrap);
@@ -2742,9 +2793,11 @@
     exportBtn.textContent = '🖼️ ' + S.exportPng;
     exportBtn.addEventListener('click', function () {
       ensureRecordSignature(rec, function (img) {
-        var canvas = drawStatement(rec, { scale: 2, signatureImage: img });
-        downloadCanvas(canvas, fileName(rec));
-        toast(T('toast.exported'));
+        loadOptionalImage(rec.customerMode === 'draw' ? rec.customerDrawing : null, function (custImg) {
+          var canvas = drawStatement(rec, { scale: 2, signatureImage: img, customerImage: custImg });
+          downloadCanvas(canvas, fileName(rec));
+          toast(T('toast.exported'));
+        });
       });
     });
 
@@ -2819,10 +2872,8 @@
   function setTab(name) {
     if (['menu', 'form', 'saved'].indexOf(name) < 0) name = 'menu';
     state.tab = name;
-    ['menu', 'form', 'saved'].forEach(function (k) {
-      var view = $('#view-' + k);
-      if (view) view.hidden = k !== name;
-    });
+    applyDual();
+    syncViewVisibility();
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
       b.classList.toggle('active', on);
@@ -2830,18 +2881,16 @@
     });
     ssSet('juno.tab', name);
     if (name === 'saved') loadSaved();
-    if (name === 'form') {
-      if (pad.ready) pad.resize();
-      Object.keys(freePads).forEach(function (k) { if (freePads[k] && freePads[k].ready) freePads[k].resize(); });
-    }
-    if (global.scrollTo) global.scrollTo(0, 0);
+    if (pad.ready) pad.resize();
+    Object.keys(freePads).forEach(function (k) { if (freePads[k] && freePads[k].ready) freePads[k].resize(); });
+    if (global.scrollTo && !dualOn) global.scrollTo(0, 0);
   }
 
   function setLang(code) {
     if (!D[code]) return;
     state.lang = code;
     lsSet('juno.lang', code);
-    state.rows1.concat(state.rows2).forEach(function (r) {
+    state.rows1.forEach(function (r) {
       if (r.svcKey) {
         var translated = svcByKey(r.svcKey, code);
         if (translated) r.svc = translated;
@@ -2857,13 +2906,88 @@
     renderSaved();
     updateSignState(pad.hasInk());
     setMemoMode(state.memoMode || 'draw');
-    ['customer', 'designer', 'signname'].forEach(function (n) {
-      var modeKey = n === 'signname' ? 'signNameMode' : n + 'Mode';
-      setPencilFieldMode(n, state[modeKey] || 'text');
+    ['customer', 'designer'].forEach(function (n) {
+      setPencilFieldMode(n, state[n + 'Mode'] || 'text');
     });
     var resetBtn = $('#btn-reset');
     if (resetBtn && !resetBtn.dataset.armed) resetBtn.textContent = T('form.reset');
     $('#saved-sub').textContent = T('saved.sub') + (state.savedTotal ? '  ·  ' + fill(T('saved.countFmt'), { n: state.savedTotal }) : '');
+    measureTop();
+  }
+
+  /* ---------------- landscape dual view ---------------- */
+
+  /* A tablet held sideways shows the price list on the left and the statement on the
+     right, so the stylist taps + on a price and watches the line land in the sheet
+     without switching tabs. Narrower screens and portrait keep the tab bar. */
+  var dualMQ = global.matchMedia ? global.matchMedia('(min-width: 900px) and (orientation: landscape)') : null;
+  var dualOn = false;
+
+  function dualActive() {
+    return !!(dualMQ && dualMQ.matches);
+  }
+
+  function applyDual() {
+    var body = document.body;
+    if (!body) return;
+    var on = dualActive() && state.tab !== 'saved';
+    var changed = on !== dualOn;
+    dualOn = on;
+    body.classList.toggle('dual', on);
+    document.documentElement.classList.toggle('dual-on', on);
+    if (changed) {
+      syncViewVisibility();
+      measureTop();
+      if (pad.ready) pad.resize();
+      Object.keys(freePads).forEach(function (k) { if (freePads[k] && freePads[k].ready) freePads[k].resize(); });
+    }
+  }
+
+  function syncViewVisibility() {
+    var dual = state.tab !== 'saved' && dualActive();
+    var menu = $('#view-menu'), form = $('#view-form'), saved = $('#view-saved');
+    if (saved) saved.hidden = state.tab !== 'saved';
+    if (menu) menu.hidden = !(dual || state.tab === 'menu');
+    if (form) form.hidden = !(dual || state.tab === 'form');
+  }
+
+  /* the sticky header shrinks as the page scrolls, so its height is measured */
+  function measureTop() {
+    var top = $('.top');
+    if (!top) return;
+    var h = Math.round(top.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--top-h', h + 'px');
+  }
+
+  function watchDual() {
+    if (dualMQ) {
+      if (dualMQ.addEventListener) dualMQ.addEventListener('change', function () { applyDual(); syncViewVisibility(); });
+      else if (dualMQ.addListener) dualMQ.addListener(function () { applyDual(); syncViewVisibility(); });
+    }
+    var onResize = function () {
+      measureTop();
+      applyDual();
+      syncViewVisibility();
+    };
+    global.addEventListener('resize', onResize);
+    global.addEventListener('orientationchange', function () { setTimeout(onResize, 260); });
+    global.addEventListener('scroll', function () { measureTop(); }, { passive: true });
+  }
+
+  /* the sheet lays its rows out as cards whenever its own column is narrower than the
+     table needs — a phone, or the right-hand column of the dual view */
+  function watchSheetWidth() {
+    var sheet = $('#statement');
+    if (!sheet) return;
+    var apply = function () {
+      var w = sheet.getBoundingClientRect().width;
+      if (!w) return;
+      sheet.classList.toggle('stack', w < 760);
+      sheet.classList.toggle('tile', w >= 430 && w < 760);
+    };
+    apply();
+    if (global.ResizeObserver) new global.ResizeObserver(apply).observe(sheet);
+    else global.addEventListener('resize', apply);
   }
 
   /* ---------------- events ---------------- */
@@ -2874,14 +2998,19 @@
     });
 
     $$('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-tab');
+        /* in the dual view the archive tab is the only one left: it opens the
+           archive, and pressing it again comes back to the sheet */
+        if (name === 'saved' && state.tab === 'saved') name = 'form';
+        setTab(name);
+      });
     });
 
     $$('[data-add]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var n = b.getAttribute('data-add') === '1' ? state.rows1 : state.rows2;
-        n.push(newRow());
-        buildTable(b.getAttribute('data-add') === '1' ? 1 : 2);
+        state.rows1.push(newRow());
+        buildTable();
         recalcAll();
         saveDraftSoon();
       });
@@ -2893,20 +3022,15 @@
       treatHost.addEventListener('change', onTreatPriceChange);
     }
 
-    ['rows1', 'rows2'].forEach(function (id) {
-      var host = document.getElementById(id);
-      if (!host) return;
-      host.addEventListener('input', onRowsInput);
-      host.addEventListener('change', onRowsChange);
-      host.addEventListener('click', onRowsClick);
-    });
+    var rowsHost = document.getElementById('rows1');
+    if (rowsHost) {
+      rowsHost.addEventListener('input', onRowsInput);
+      rowsHost.addEventListener('change', onRowsChange);
+      rowsHost.addEventListener('click', onRowsClick);
+    }
 
     $('#f-customer').addEventListener('input', function (e) {
       state.customer = e.target.value;
-      if (!state.signNameTouched) {
-        state.signName = e.target.value;
-        $('#f-signname').value = e.target.value;
-      }
       saveDraftSoon();
     });
 
@@ -2919,12 +3043,6 @@
       state.date = e.target.value || isoToday();
       state.dateAuto = state.date === isoToday();
       renderDocDate();
-      saveDraftSoon();
-    });
-
-    $('#f-signname').addEventListener('input', function (e) {
-      state.signName = e.target.value;
-      state.signNameTouched = true;
       saveDraftSoon();
     });
 
@@ -2944,15 +3062,14 @@
       });
     }
 
-    [['customer', '#f-customer'], ['designer', '#f-designer'], ['signname', '#f-signname']].forEach(function (pair) {
+    [['customer', '#f-customer'], ['designer', '#f-designer']].forEach(function (pair) {
       var name = pair[0], sel = pair[1];
       var input = $(sel);
       var btn = $('[data-pencil-btn="' + name + '"]');
       var clr = $('[data-mini-clear="' + name + '"]');
       if (btn) {
         btn.addEventListener('click', function () {
-          var modeKey = name === 'signname' ? 'signNameMode' : name + 'Mode';
-          setPencilFieldMode(name, state[modeKey] === 'draw' ? 'text' : 'draw');
+          setPencilFieldMode(name, state[name + 'Mode'] === 'draw' ? 'text' : 'draw');
         });
       }
       if (clr) {
@@ -2970,6 +3087,10 @@
         });
       }
     });
+
+    /* a keyboard that leaves a field gives the statement back to the stylist, and
+       a name typed here is saved right away even if they close the page */
+    $('#f-customer').addEventListener('blur', saveDraftSoon);
 
     $('#f-ack').addEventListener('change', function (e) {
       state.ack = e.target.checked;
@@ -3079,7 +3200,6 @@
   function init() {
     loadTreatPrices();
     state.rows1 = [newRow(), newRow(), newRow()];
-    state.rows2 = [newRow(), newRow()];
 
     restoreDraft();
 
@@ -3097,9 +3217,12 @@
     initFreePads();
     updateSignState(false);
     setTab(state.tab);
+    watchDual();
+    watchSheetWidth();
+    measureTop();
     $('#saved-sub').textContent = T('saved.sub');
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { if (pad.ready) pad.redraw(); });
+      document.fonts.ready.then(function () { if (pad.ready) pad.redraw(); measureTop(); });
     }
   }
 

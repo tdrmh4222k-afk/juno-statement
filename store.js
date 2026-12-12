@@ -162,8 +162,10 @@
 
   function add(input) {
     var data = input || {};
-    var customer = String(data.customer || '').trim().slice(0, 80);
-    if (!customer) return fail('customer_required');
+    var customer = String(data.customer || data.signName || '').trim().slice(0, 80);
+    /* the name may be written by hand instead of typed; that drawing is the name */
+    var customerDrawing = isImage(data.customerDrawing, 'data:image/png;base64,', 600000) ? data.customerDrawing : null;
+    if (!customer && !customerDrawing) return fail('customer_required');
 
     var signature = isImage(data.signature, 'data:image/png;base64,', 2000000) ? data.signature : null;
     if (!signature) return fail('signature_required');
@@ -191,8 +193,14 @@
       rows2: rows2,
       payments: payments,
       memo: String(data.memo || '').slice(0, 2000),
+      memoMode: String(data.memoMode || 'text').slice(0, 8),
+      memoDrawing: isImage(data.memoDrawing, 'data:image/png;base64,', 2000000) ? data.memoDrawing : null,
+      customerMode: customerDrawing ? 'draw' : 'text',
+      customerDrawing: customerDrawing,
+      designerMode: String(data.designerMode || 'text').slice(0, 8),
+      designerDrawing: isImage(data.designerDrawing, 'data:image/png;base64,', 600000) ? data.designerDrawing : null,
       ack: !!data.ack,
-      signName: String(data.signName || '').trim().slice(0, 80),
+      signName: String(data.signName || customer).trim().slice(0, 80),
       signature: signature,
       totalTreatment: totalTreatment,
       totalPayment: totalPayment,

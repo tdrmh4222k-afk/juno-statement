@@ -186,6 +186,7 @@ img { max-width: 100%; }
   font-weight: 600;
   letter-spacing: 0.005em;
   white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -297,11 +298,13 @@ img { max-width: 100%; }
   .price-list {
     display: grid;
     grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(6, auto);
     column-gap: 46px;
   }
   /* the last row of each column closes the list without a rule */
   .price-list > li:nth-child(6n) .price-row { border-bottom: 0; }
+  .price-list > li { min-width: 0; }
 }
 
 .price-row {
@@ -309,6 +312,7 @@ img { max-width: 100%; }
   align-items: center;
   gap: 8px;
   padding: 13px 0;
+  min-width: 0;
   border-bottom: 1px solid rgba(211, 199, 172, 0.45);
 }
 
@@ -336,7 +340,11 @@ img { max-width: 100%; }
   font-size: 15.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  line-height: 1.35;
 }
 
 .dotline {
@@ -574,6 +582,11 @@ img { max-width: 100%; }
 .info-grid { display: grid; gap: 12px; }
 
 @media (min-width: 640px) { .info-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+
+/* one designer line, as wide as the sheet */
+.info-grid.single { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .info-grid.single { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.info-grid.single > .field { grid-column: 1 / -1; max-width: 520px; }
 
 .field { display: block; position: relative; }
 
@@ -1425,51 +1438,64 @@ textarea.memo:focus { outline: none; border-color: var(--gold); }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* ---------------- narrow: table rows become cards ---------------- */
-@media (max-width: 759px) {
-  .thead { display: none; }
+/* ---------------- narrow sheet: table rows become cards ----------------
+   The class is put on the sheet by script whenever its own width is below 760px —
+   which is a phone, or the right-hand column of the landscape dual view. */
+#statement.stack .thead { display: none; }
 
-  .rows { gap: 10px; padding: 10px 0 2px; }
+#statement.stack .rows { gap: 10px; padding: 10px 0 2px; }
 
-  .row {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 10px;
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--paper-2);
-    position: relative;
-  }
-
-  .cell label {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 1px;
-  }
-
-  .c-svc, .c-benefit, .c-disc, .c-after { grid-column: 1 / -1; }
-
-  .c-svc { padding-right: 34px; }
-
-  .c-del { position: absolute; top: 8px; right: 8px; }
-
-  .calc { text-align: right; padding: 8px 0; }
-
-  .benefit-cell { flex-direction: row; align-items: center; gap: 8px; }
-  .benefit-cell .selwrap { flex: 1; }
-  .benefit-amt { flex: none; min-width: 74px; }
-
-  .disc-cell { flex-direction: row; align-items: center; gap: 8px; }
-  .disc-cell .selwrap { flex: 1; }
-  .disc-cell .disc-custom { flex: 1; }
-  .disc-amt { flex: none; min-width: 74px; }
-
-  .row .cell.c-mem .calc { font-size: 15px; }
-  .moneybox .unit { font-size: 10.5px; }
+#statement.stack .row {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  position: relative;
 }
+
+#statement.stack .cell label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+
+#statement.stack .c-svc,
+#statement.stack .c-benefit,
+#statement.stack .c-disc,
+#statement.stack .c-after { grid-column: 1 / -1; }
+
+#statement.stack .c-svc { padding-right: 34px; }
+
+#statement.stack .c-del { position: absolute; top: 8px; right: 8px; }
+
+#statement.stack .calc { text-align: right; padding: 8px 0; }
+
+#statement.stack .benefit-cell,
+#statement.stack .disc-cell { flex-direction: column; align-items: stretch; gap: 2px; }
+#statement.stack .benefit-cell .selwrap { flex: 1; }
+#statement.stack .benefit-amt { flex: none; min-width: 0; text-align: right; }
+
+#statement.stack .disc-cell .selwrap { flex: 1; }
+#statement.stack .disc-cell .disc-custom { flex: 1; }
+#statement.stack .disc-amt { flex: none; min-width: 0; text-align: right; }
+
+#statement.stack .row .cell.c-mem .calc { font-size: 15px; }
+#statement.stack .moneybox .unit { font-size: 10.5px; }
+
+/* in the stacked sheet the widened table typography would be too small */
+#statement.stack .in { font-size: 16px; padding: 6px 2px; }
+#statement.stack select.sel { font-size: 12.5px; padding: 6px 16px 6px 6px; min-height: 36px; }
+#statement.stack .row { padding: 11px 12px; gap: 7px 10px; }
+
+/* a wide enough card keeps the two discount pickers side by side, so one line of
+   the statement stays one card and not a whole screen */
+#statement.stack.tile .c-benefit,
+#statement.stack.tile .c-disc { grid-column: auto; }
 
 /* ---------------- typography: Korean line breaking ---------------- */
 
@@ -1534,6 +1560,10 @@ html[lang="ko"] .doc-id h1 {
     letter-spacing: 0.01em;
     padding-top: 1px;
   }
+  /* three tabs in one row must not push their labels out of the pill */
+  .tab { padding: 9px 7px; font-size: 12.5px; }
+  .tab .ico { display: none; }
+  .tab-count { margin-left: 3px; }
 }
 
 .saved-grid .more {
@@ -1722,3 +1752,131 @@ body.scrolled .top .tabs { padding-bottom: 8px; }
 
 .memo-padwrap.signed .pad-hint { opacity: 0; }
 
+
+/* ---------------- point service price list (부분 시술) ---------------- */
+
+.partial-title { margin-top: 34px; }
+.partial-panel { padding-top: 4px; }
+.partial-list .price-name { font-size: 15px; }
+
+/* a price line the stylist just tapped lights up as it lands in the sheet */
+@keyframes junoRowFlash {
+  0% { background-color: rgba(217, 196, 155, 0.55); }
+  100% { background-color: transparent; }
+}
+
+.row.just-added,
+#statement.stack .row.just-added {
+  animation: junoRowFlash 1.5s ease-out;
+  border-radius: 10px;
+}
+
+/* ---------------- landscape dual view: prices left, sheet right ----------------
+
+   An iPad held sideways keeps both halves on screen, so the stylist taps + on a
+   price and watches the line land in the statement. Each column scrolls on its
+   own and the page itself does not move sideways. */
+
+html.dual-on .tab[data-tab="menu"],
+html.dual-on .tab[data-tab="form"] { display: none; }
+html.dual-on .tabs { justify-content: center; }
+
+body.dual .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1560px;
+  padding-top: 16px;
+}
+
+body.dual #view-menu,
+body.dual #view-form {
+  min-width: 0;
+  position: sticky;
+  top: var(--top-h, 96px);
+  max-height: calc(100dvh - var(--top-h, 96px) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.dual #view-menu {
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+}
+
+body.dual #view-form { padding-left: 2px; }
+
+body.dual .doc { max-width: none; }
+
+/* the narrow columns lay themselves out like a phone, whatever the window width */
+body.dual .hero { padding: 0 0 16px; }
+body.dual .display { font-size: clamp(21px, 2.2vw, 27px); }
+body.dual .hero-sub { font-size: 12px; }
+body.dual .section-title { margin: 26px 0 12px; }
+
+body.dual .price-list,
+body.dual .partial-list { display: block; }
+body.dual .price-list > li { min-width: 0; }
+body.dual .price-list > li:nth-child(6n) .price-row { border-bottom: 1px solid rgba(211, 199, 172, 0.45); }
+body.dual .price-list > li:last-child .price-row { border-bottom: 0; }
+
+body.dual .price-panel { padding: 4px 14px 16px; }
+
+body.dual .price-row {
+  flex-wrap: wrap;
+  gap: 1px 8px;
+  padding: 11px 0;
+  min-width: 0;
+}
+body.dual .price-name { order: 1; flex: 1 1 auto; font-size: 14.5px; }
+body.dual .dotline { display: none; }
+body.dual .add-btn { order: 2; width: 28px; height: 28px; font-size: 15px; }
+body.dual .price-amount {
+  order: 3;
+  flex: 1 0 100%;
+  min-width: 0;
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+  padding-top: 1px;
+  white-space: normal;
+}
+
+body.dual .treat-grid,
+body.dual .clinic-grid,
+body.dual .care-grid { grid-template-columns: minmax(0, 1fr); }
+
+body.dual .pay-wrap { grid-template-columns: minmax(0, 1fr); }
+
+body.dual .treat-panel { padding: 16px 14px; }
+
+body.dual .clinic-card,
+body.dual .care { min-width: 0; }
+
+/* the sheet head stacks in the narrow dual column so the brand never crowds it */
+body.dual .doc-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+body.dual .doc-id { text-align: left; max-width: 100%; }
+body.dual .doc-id h1 { font-size: 22px; }
+body.dual .lk-sub { white-space: normal; max-width: 100%; }
+
+/* keep the dual view's two columns free of the toast */
+body.dual .toast {
+  left: auto;
+  right: 22px;
+  transform: translateY(12px);
+  max-width: min(52vw, 420px);
+}
+body.dual .toast.show { transform: translateY(0); }
+
+/* a hand-written name shown in the archive */
+.dkv img.dname { max-height: 30px; max-width: 100%; display: block; margin-left: auto; }
+
+/* the sheet's own brand line wraps instead of running past the paper edge */
+.doc .lk-sub { white-space: normal; max-width: 100%; height: auto; }
