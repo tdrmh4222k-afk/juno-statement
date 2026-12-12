@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f1e7">
+<title>扫码预约 · 设计师 SAMUEL | JUNO HAIR 明洞艺术剧场店</title>
+<meta name="description" content="JUNO HAIR 明洞艺术剧场店 设计师 SAMUEL 的预约二维码。用微信或相机扫码，直接进入中文预约页面。">
+<meta property="og:title" content="扫码预约 · 设计师 SAMUEL | JUNO HAIR 明洞艺术剧场店">
+<meta property="og:description" content="用微信或相机扫码，直接进入设计师 SAMUEL 的中文预约页面。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Noto+Serif+KR:wght@300;400;600&amp;family=Noto+Serif+JP:wght@300;400;600&amp;family=Noto+Serif+Thai:wght@400;600&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;family=Noto+Sans+Thai:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="qr.css?v=20261212a">
+</head>
+<body>
+
+<div class="stage">
+
+  <main class="card" id="card">
+
+    <header class="lockup">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="6" cy="18" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <circle cx="6" cy="6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.35"></circle>
+        <path d="M8.3 16.3 20.2 4.2M8.3 7.7 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+      </svg>
+      <span class="lk-brand">JUNO HAIR</span>
+      <span class="lk-x" aria-hidden="true">×</span>
+      <span class="lk-name">박사무엘</span>
+    </header>
+    <p class="lk-sub">STYLIST SAMUEL PARK <span class="lk-dot">·</span> 명동예술극장점</p>
+
+    <div class="orn" aria-hidden="true"><i></i><span></span><i></i></div>
+
+    <p class="kicker" data-i18n="kicker">RESERVATION · 预约</p>
+    <h1 class="title" data-i18n="title">扫码预约</h1>
+    <p class="lead" data-i18n="lead">微信 / 相机扫码，直接进入预约页面</p>
+
+    <div class="qr-plate">
+      <svg id="qr" class="qr" role="img" aria-label="预约二维码 · Booking QR code"></svg>
+    </div>
+
+    <p class="designer"><span data-i18n="designerLabel">设计师</span><span class="dot">·</span><b>SAMUEL PARK</b></p>
+    <p class="shop" data-i18n="shop">JUNO HAIR 明洞艺术剧场店</p>
+    <p class="phone"><a href="tel:+8223180605">02-318-0605</a></p>
+    <p class="url" id="urlLine">junohair-myeongdong.com/zh-hans/designers/samuel</p>
+
+  </main>
+
+  <div class="tools">
+    <nav class="langs" role="group" aria-label="Language / 语言">
+      <button type="button" class="pill is-on" data-lang="zh-hans" aria-pressed="true" lang="zh-Hans">中文</button>
+      <button type="button" class="pill" data-lang="en" aria-pressed="false" lang="en">English</button>
+      <button type="button" class="pill" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+      <button type="button" class="pill" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+      <button type="button" class="pill" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+    </nav>
+    <div class="actions">
+      <button type="button" class="btn btn--solid" id="saveBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-i18n="btnPng">保存高清二维码</span>
+      </button>
+      <button type="button" class="btn" id="printBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5V9h14v8h-2M7 13h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-i18n="btnPrint">打印</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<p class="sr-live" id="live" role="status" aria-live="polite"></p>
+
+<script src="qrcode.js"></script>
+<script src="qr.js?v=20261212a"></script>
+</body>
+</html>

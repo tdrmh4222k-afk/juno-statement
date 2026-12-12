@@ -1,0 +1,404 @@
+/* JUNO HAIR × 박사무엘 — Chinese booking QR placard (/qr/)
+   Travertine ivory, deep espresso ink, champagne gold hairlines. */
+
+:root {
+  --ivory: #f6f1e7;
+  --paper: #fffdf8;
+  --ink: #1d1710;
+  --ink-2: #3a3227;
+  --muted: #857c6c;
+  --gold: #a9854f;
+  --gold-soft: #d9c49b;
+  --line: #e6dbc5;
+  --line-2: #d5c7aa;
+
+  --qr: clamp(150px, min(64vw, 33vh), 318px);
+  --pad: clamp(15px, 4vw, 28px);
+
+  --serif-lat: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --serif-cjk: "Noto Serif SC", "Noto Serif KR", "Noto Serif JP", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --display: "Noto Serif SC";
+  --sans: "Noto Sans SC", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans", "Microsoft YaHei", "Noto Sans Thai", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+
+/* the display serif follows the card's language, so a headline never mixes faces */
+html[lang="zh-Hans"] { --display: "Noto Serif SC"; }
+html[lang="en"] { --display: "Cormorant Garamond"; }
+html[lang="ko"] { --display: "Noto Serif KR"; }
+html[lang="ja"] { --display: "Noto Serif JP"; }
+html[lang="th"] { --display: "Noto Serif Thai"; }
+
+/* Thai needs its own face first, or the small labels fall back to a bitmap font */
+html[lang="th"] {
+  --sans: "Noto Sans Thai", "Noto Serif Thai", "Noto Sans SC", "Noto Sans KR",
+    -apple-system, "PingFang SC", Tahoma, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vh, 22px) 14px calc(clamp(8px, 2vh, 22px) + env(safe-area-inset-bottom));
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(120% 72% at 50% -6%, #fdfaf2 0%, rgba(253, 250, 242, 0) 58%),
+    radial-gradient(95% 64% at 50% 104%, #eae0cb 0%, rgba(234, 224, 203, 0) 62%),
+    linear-gradient(180deg, #f7f2e8 0%, #f3ecdf 56%, #efe6d5 100%);
+}
+
+/* travertine veining + grain, kept faint */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  background-image: repeating-linear-gradient(112deg,
+      rgba(169, 133, 79, 0.05) 0 1px,
+      rgba(255, 255, 255, 0) 1px 14px);
+  opacity: 0.55;
+}
+body::after {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+h1, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.sr-live {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------- stage ---------------- */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vh, 14px);
+  width: 100%;
+  max-width: 470px;
+}
+
+/* ---------------- the placard ---------------- */
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: calc(var(--pad) + 4px) var(--pad) calc(var(--pad) - 2px);
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf8 0%, #fdf8ef 58%, #f9f2e4 100%);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow:
+    0 34px 62px -48px rgba(58, 42, 14, 0.55),
+    0 12px 26px -24px rgba(58, 42, 14, 0.35);
+}
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.card::before { inset: 6px; border: 1px solid rgba(169, 133, 79, 0.32); }
+.card::after { inset: 9px; border: 1px solid rgba(169, 133, 79, 0.14); }
+
+/* ---- brand lockup ---- */
+
+.lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ink);
+}
+.mark { width: 13px; height: 13px; flex: 0 0 auto; color: var(--gold); }
+.lk-brand {
+  font-family: var(--serif-lat);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.26em;
+  margin-right: -0.26em;
+  color: #241c14;
+}
+.lk-x { color: var(--gold); font-size: 11px; line-height: 1; }
+.lk-name {
+  font-family: "Noto Serif KR", var(--serif-cjk);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.lk-sub {
+  margin-top: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lk-sub .lk-dot { color: var(--gold-soft); }
+
+/* ---- ornament ---- */
+
+.orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: clamp(7px, 1.4vh, 12px) auto;
+}
+.orn i {
+  display: block;
+  height: 1px;
+  width: clamp(24px, 8vw, 46px);
+  background: linear-gradient(90deg, rgba(217, 196, 155, 0), var(--gold-soft));
+}
+.orn i:last-child { background: linear-gradient(90deg, var(--gold-soft), rgba(217, 196, 155, 0)); }
+.orn span {
+  width: 4px; height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ---- headline ---- */
+
+.kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.title {
+  margin-top: 4px;
+  font-family: var(--display), var(--serif-cjk);
+  font-weight: 600;
+  font-size: clamp(24px, 6.8vw, 36px);
+  letter-spacing: 0.12em;
+  margin-right: -0.12em;
+  line-height: 1.2;
+  color: #1c1610;
+}
+.lead {
+  margin-top: 5px;
+  font-size: clamp(12.5px, 3.2vw, 13.5px);
+  letter-spacing: 0.01em;
+  color: #6d6455;
+}
+
+/* Thai marks sit on their consonant: wide tracking breaks them */
+html[lang="th"] .title,
+html[lang="th"] .lead { letter-spacing: 0.005em; margin-right: 0; }
+html[lang="th"] .kicker { letter-spacing: 0.16em; margin-right: -0.16em; }
+
+/* ---- QR ---- */
+
+.qr-plate {
+  width: var(--qr);
+  margin: clamp(9px, 1.8vh, 15px) auto clamp(8px, 1.6vh, 13px);
+  padding: clamp(8px, 2.2vw, 12px);
+  background: #fff;
+  border: 1px solid #e9dfca;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+    0 12px 20px -18px rgba(50, 36, 10, 0.55);
+}
+.qr { display: block; width: 100%; height: auto; }
+
+/* ---- below the QR ---- */
+
+.designer {
+  font-size: 12.5px;
+  color: #5f5749;
+  letter-spacing: 0.02em;
+}
+.designer .dot { color: var(--gold-soft); margin: 0 6px; }
+.designer b {
+  font-family: var(--serif-lat);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: #241c14;
+}
+.shop {
+  margin-top: 3px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: #5f5749;
+}
+.phone {
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.phone a { color: inherit; text-decoration: none; }
+
+.url {
+  display: block;
+  margin-top: 7px;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: #a89f8e;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+/* ---------------- tools ---------------- */
+
+.tools {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.pill {
+  padding: 6px 11px;
+  font-size: 11.5px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #5d5648;
+  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid #ddd2bb;
+  border-radius: 999px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.pill:hover { border-color: var(--line-2); }
+
+/* each pill shows its own script, whichever language the card is in */
+.pill[lang="th"] { font-family: "Noto Sans Thai", "Noto Serif Thai", Tahoma, sans-serif; }
+.pill[lang="ko"] { font-family: "Noto Sans KR", sans-serif; }
+.pill.is-on {
+  color: #f8f3e7;
+  background: #241c14;
+  border-color: #241c14;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: #332b21;
+  background: rgba(255, 253, 248, 0.8);
+  border: 1px solid #d8cbae;
+  border-radius: 999px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.btn svg { width: 13px; height: 13px; flex: 0 0 auto; }
+.btn:hover { border-color: var(--gold); }
+.btn--solid {
+  color: #f8f3e7;
+  background: #241c14;
+  border-color: #241c14;
+}
+.btn--solid:hover { background: #33291d; border-color: #33291d; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+/* keep the placard whole on squat landscape screens */
+@media (max-height: 620px) {
+  :root { --qr: clamp(130px, min(46vw, 30vh), 220px); }
+  .lk-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------------- print: one clean stand card ---------------- */
+
+@media print {
+  @page { size: A5 portrait; margin: 8mm; }
+
+  html, body {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body::before, body::after, .tools, .sr-live { display: none !important; }
+
+  .stage { display: block; max-width: none; }
+  .card {
+    max-width: none;
+    width: 100%;
+    height: 192mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 9mm 8mm 7mm;
+    border: 1px solid rgba(169, 133, 79, 0.55);
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .card::before { inset: 2mm; }
+  .card::after { inset: 3mm; }
+
+  .mark { width: 11pt; height: 11pt; }
+  .lk-brand { font-size: 13pt; }
+  .lk-name { font-size: 11pt; }
+  .lk-x { font-size: 9pt; }
+  .lk-sub { font-size: 7pt; margin-top: 1.5mm; }
+
+  .orn { margin: 3.5mm auto 3mm; }
+  .orn i { width: 15mm; }
+
+  .kicker { font-size: 7pt; }
+  .title { font-size: 26pt; margin-top: 1mm; }
+  .lead { font-size: 10pt; margin-top: 1mm; }
+
+  .qr-plate { width: 86mm; padding: 4mm; margin: 4mm auto 4mm; }
+
+  .designer { font-size: 9.5pt; }
+  .designer b { font-size: 11pt; }
+  .shop { font-size: 9pt; margin-top: 1mm; }
+  .phone { font-size: 8.5pt; margin-top: 1mm; }
+  .url { font-size: 6.5pt; margin-top: 2.5mm; }
+}
