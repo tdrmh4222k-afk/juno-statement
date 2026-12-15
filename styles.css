@@ -380,6 +380,32 @@ img { max-width: 100%; }
 
 .add-btn:active { transform: scale(0.9); background: var(--gold); color: #fff; border-color: var(--gold); }
 
+/* 복구매직: a gold line under its price row opens the detail before signing. */
+.magic-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 2px 0 13px;
+  padding: 9px 12px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  background: rgba(169, 133, 79, 0.07);
+  color: var(--ink-2);
+  text-align: left;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.magic-link:hover { background: rgba(169, 133, 79, 0.15); border-color: var(--gold); }
+.magic-link:active { transform: scale(0.995); }
+.magic-link__ico { flex: none; font-size: 14px; line-height: 1; color: var(--gold); }
+.magic-link__t { display: inline-flex; flex-direction: column; gap: 1px; min-width: 0; }
+.magic-link__t .ko-sub { font-size: 11.5px; }
+.magic-link__go { flex: none; margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+
 .fine {
   font-size: 11.5px;
   line-height: 1.7;
@@ -1363,6 +1389,134 @@ textarea.memo:focus { outline: none; border-color: var(--gold); }
 }
 
 .modal-actions .btn { padding: 11px 16px; font-size: 13.5px; flex: 1 1 auto; }
+
+/* ---------------- 복구매직 detail ---------------- */
+
+.mdet { display: flex; flex-direction: column; gap: 16px; }
+
+.mdet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  padding: 12px 14px;
+  background: rgba(169, 133, 79, 0.09);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mdet-meta-i { display: inline-flex; align-items: baseline; gap: 8px; }
+.mdet-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold); }
+.mdet-v {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.mdet-v--sm { font-size: 15px; font-weight: 600; }
+.mdet-v .ko-in { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+.mdet-lead { font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+
+.mdet-sec { display: flex; flex-direction: column; gap: 8px; }
+.mdet-sec.has-badge {
+  gap: 10px;
+  padding: 14px;
+  background: rgba(169, 133, 79, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mdet-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.mdet-label .ko-in {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.mdet-p { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+.mdet-p .ko-sub { margin-top: 3px; font-size: 12.5px; }
+
+.mdet-free {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 7px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: rgba(169, 133, 79, 0.07);
+}
+.mdet-free__dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+.mdet-free__t { font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--gold); }
+.mdet-free .ko-in { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+.mdet-list { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.mdet-list li { position: relative; padding-left: 14px; }
+.mdet-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.66em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+}
+.mdet-li { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.mdet-li .ko-sub { margin-top: 2px; font-size: 12px; }
+
+.mdet-steps { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.mdet-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 9px; align-items: start; }
+.mdet-n {
+  padding-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.mdet-step-t { display: block; min-width: 0; }
+.mdet-step-n { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.mdet-step-n .ko-in { margin-left: 6px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.mdet-step-d { margin-top: 2px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.mdet-step-d .ko-sub { margin-top: 2px; font-size: 11.5px; }
+
+.mdet-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #241d14;
+  color: #e8d4ae;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.mdet-badge .ko-in { font-size: 10.5px; font-weight: 500; color: rgba(232, 212, 174, 0.78); }
+.mdet-list--keep li::before { background: var(--gold); }
+
+.mdet-note { font-size: 12px; line-height: 1.65; color: var(--muted); }
+.mdet-note .ko-sub { margin-top: 2px; }
+
+@media (min-width: 760px) {
+  .mdet-p { font-size: 14.5px; }
+  .mdet-li { font-size: 14px; }
+}
 
 .dsum { display: grid; gap: 16px; }
 

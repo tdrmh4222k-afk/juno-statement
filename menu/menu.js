@@ -62,13 +62,9 @@
   ];
 
   /* 복구매직 appears in data.js's price list; the menu board also says, under the
-     row, what the treatment does for the hair. */
-  var MAGIC_DESC = {
-    ko: '탈색이나 잦은 시술로 끊어지고 부스스해진 모발 속을 단백질·수분으로 채우면서 곱슬기를 매끄럽게 펴는 시술. 일반 매직보다 열 손상을 줄이고 차분한 윤기와 결감을 오래 유지해 줍니다.',
-    en: 'Fills hair left broken and frizzy by bleaching or repeated treatments with protein and moisture while smoothing the wave — less heat damage than a standard straight perm, with a calm sheen and texture that lasts.',
-    zh: '用蛋白质与水分填补因漂发或反复烫染而断裂、蓬乱的发丝内部，同时将卷度柔顺拉直。比普通拉直减少热损伤，持久保持沉静的亮泽与纹理。',
-    ja: 'ブリーチや繰り返しの施術で切れ・広がった髪の内側をタンパク質と水分で満たしながら、くせをなめらかに伸ばす施術。通常の縮毛矯正より熱ダメージを抑え、落ち着いたツヤと質感が長持ちします。'
-  };
+     row, what the treatment does for the hair. The full consultation — how the
+     keratin bonds, who it is for, the four steps, and how long the result lasts —
+     opens from that row as its own sheet, built from data.js menu.magic. */
 
   /* Care names, taglines and one-line "who it is for" for the two rituals.
      The clinic side takes its copy from data.js / care.js. */
@@ -306,6 +302,28 @@
         zh: '以柔软刷齿代替指甲清洗头皮，在家重现水疗级清洁。',
         ja: '爪の代わりに柔らかな突起で洗い、スパの洗浄感を自宅で再現します。'
       }]
+    ],
+    /* 복구매직: the keratin bond wants a mild, low-irritation wash, and something
+       that fills the inside of the hair rather than coating it. */
+    [
+      ['vere_pluvia', {
+        ko: '시술 직후 예민해진 두피와 모발을 저자극·약산성으로 씻어, 열로 접합한 결이 일찍 풀리지 않게 지킵니다.',
+        en: 'A mildly acidic, low-irritation wash for the scalp and hair right after the service, so the heat-bonded finish does not loosen early.',
+        zh: '施术后以弱酸性低刺激配方清洁敏感的头皮与发丝，避免热键合的质感过早松散。',
+        ja: '施術直後の敏感な頭皮と髪を弱酸性・低刺激で洗い、熱結合した質感が早く緩まないように守ります。'
+      }],
+      ['mollis_mare_2', {
+        ko: '표면을 덮는 대신 모발 안쪽을 채워, 케라틴이 채운 결을 홈케어에서도 이어 줍니다.',
+        en: 'Refills the inside of the hair instead of coating it, so the keratin-filled finish carries on at home.',
+        zh: '不靠表面包覆而是填补发丝内部，让居家护理延续角蛋白填满的质感。',
+        ja: '表面を覆わず内側を満たし、ケラチンで満たした質感をホームケアでも継続します。'
+      }],
+      ['mitis_1', {
+        ko: '매일 드라이 열로부터 접합된 결을 보호하고, 시술 직후의 엔젤링 윤기를 가볍게 재현합니다.',
+        en: 'Shields the bonded finish from daily blow-dry heat and brings back the angel-ring gloss, lightly.',
+        zh: '抵御每日吹风热度，轻盈重现施术后的天使光环光泽。',
+        ja: '毎日のドライヤー熱から結合した質感を守り、施術直後の天使の輪ツヤを軽やかに再現します。'
+      }]
     ]
   ];
 
@@ -363,8 +381,9 @@
      menu board: the single treatment row opens into its four tiers, and the
      head-spa row carries the ritual price. The rows are built here so the
      shared statement app keeps reading data.js as it is. */
-  function priceRows(items, koItems) {
+  function priceRows(items, koItems, M) {
     var rows = [];
+    var koMagic = ((D.ko || {}).menu || {}).magic || {};
     var tierAt = -1;
     (koItems || []).forEach(function (it, idx) {
       if (it && it.n === '트리트먼트') tierAt = idx;
@@ -386,8 +405,9 @@
         ko: koIt.n,
         amount: koIt.n === '헤드 스파' ? money(SPA_PRICE, false) : it.p
       };
-      if (koIt.n === '복구매직') {
-        row.desc = { v: MAGIC_DESC[lang] || MAGIC_DESC.ko, ko: MAGIC_DESC.ko };
+      if (koIt.n === '복구매직' && M && M.magic) {
+        row.magic = true;
+        row.desc = { v: M.magic.summary || '', ko: koMagic.summary || '' };
       }
       rows.push(row);
     });
@@ -398,7 +418,7 @@
     var ul = $('#m-prices');
     if (!ul) return;
     ul.textContent = '';
-    priceRows((M || {}).items, (Mko || {}).items).forEach(function (row) {
+    priceRows((M || {}).items, (Mko || {}).items, M).forEach(function (row) {
       var li = el('li', 'price-row' + (row.head ? ' price-row--head' : '') + (row.tier ? ' price-row--tier' : ''));
       var line = el('div', 'price-line');
       line.appendChild(pairText('span', 'price-name', row.name, row.ko, false));
@@ -410,6 +430,18 @@
       }
       li.appendChild(line);
       if (row.desc) li.appendChild(pairText('span', 'price-desc', row.desc.v, row.desc.ko, false));
+      if (row.magic) {
+        var mg = (M || {}).magic || {};
+        var mgKo = ((D.ko || {}).menu || {}).magic || {};
+        var open = el('button', 'magic-open');
+        open.type = 'button';
+        open.setAttribute('aria-haspopup', 'dialog');
+        open.appendChild(el('span', 'magic-open__ico', 'ⓘ'));
+        open.appendChild(pairText('span', 'magic-open__t', mg.link || '', mgKo.link || '', true));
+        if (mg.cta) open.appendChild(el('span', 'magic-open__go', mg.cta));
+        open.addEventListener('click', openMagicSheet);
+        li.appendChild(open);
+      }
       ul.appendChild(li);
     });
   }
@@ -501,6 +533,51 @@
         tm: key === 'scalp' ? TM_PLAN[3] : TM_PLAN[4]
       });    });
 
+    /* 복구매직 has no photo card of its own — it opens from its price row — but it
+       shares the same sheet: principle, who it is for, the four steps, how long it
+       lasts, and the home care that keeps the bond. */
+    var MG = M.magic;
+    if (MG) {
+      var MGko = Mko.magic || {};
+      var magicPrice = '';
+      (M.items || []).forEach(function (it, i) {
+        if (((Mko.items || [])[i] || {}).n === '복구매직') magicPrice = it.p;
+      });
+      list.push({
+        id: 'magic',
+        kicker: MG.kicker || 'REPAIR MAGIC',
+        img: '', w: 0, h: 0,
+        name: { v: MG.name || '', ko: lang === 'ko' ? '' : (MGko.name || '') },
+        sub: { v: MG.sub || '', ko: MGko.sub || '' },
+        price: magicPrice,
+        priceNote: MG.note || '',
+        priceNoteKo: MGko.note || '',
+        dur: MG.dur || '',
+        durKo: MGko.dur || '',
+        desc: { v: MG.lead || '', ko: MGko.lead || '' },
+        forWho: { v: '', ko: '' },
+        forList: (MG.forWho || []).map(function (t, k) { return { v: t, ko: (MGko.forWho || [])[k] || '' }; }),
+        forLabel: MG.forLabel || '',
+        principle: { v: '', ko: '' },
+        principleList: (MG.principle || []).map(function (t, k) { return { v: t, ko: (MGko.principle || [])[k] || '' }; }),
+        principleLabel: MG.principleLabel || '',
+        free: { v: MG.free || '', ko: MGko.free || '' },
+        steps: (MG.steps || []).map(function (st, k) {
+          var stKo = (MGko.steps || [])[k] || {};
+          return { n: pad(k + 1), name: { v: st.t || '', ko: stKo.t || '' }, desc: { v: st.d || '', ko: stKo.d || '' }, why: { v: '', ko: '' } };
+        }),
+        stepsLabel: MG.stepsLabel || '',
+        keep: {
+          label: MG.keepLabel || '', koLabel: MGko.keepLabel || '',
+          badge: MG.keepBadge || '', koBadge: MGko.keepBadge || '',
+          list: (MG.keep || []).map(function (t, k) { return { v: t, ko: (MGko.keep || [])[k] || '' }; })
+        },
+        types: [],
+        products: [],
+        tm: TM_PLAN[5] || []
+      });
+    }
+
     return list;
   }
 
@@ -589,6 +666,51 @@
     var wrap = el('section', 'cm-block');
     if (label) wrap.appendChild(blockLabel(label));
     if (data && data.v) wrap.appendChild(pairText('p', 'cm-text', data.v, data.ko, false));
+    return wrap;
+  }
+
+  /* A label with one bulleted line each — who the service is for. */
+  function listBlock(label, items) {
+    var wrap = el('section', 'cm-block');
+    if (label) wrap.appendChild(blockLabel(label));
+    var ul = el('ul', 'cm-list');
+    (items || []).forEach(function (t) {
+      ul.appendChild(pairText('li', '', t.v, t.ko, false));
+    });
+    wrap.appendChild(ul);
+    return wrap;
+  }
+
+  /* A label with a paragraph per point, and an optional note chip under them. */
+  function paragraphsBlock(label, paras, chip) {
+    var wrap = el('section', 'cm-block');
+    if (label) wrap.appendChild(blockLabel(label));
+    (paras || []).forEach(function (t) {
+      wrap.appendChild(pairText('p', 'cm-text', t.v, t.ko, false));
+    });
+    if (chip && chip.v) {
+      var node = el('span', 'cm-free');
+      node.appendChild(el('span', 'cm-free__dot'));
+      node.appendChild(pairText('span', 'cm-free__t', chip.v, chip.ko, true));
+      wrap.appendChild(node);
+    }
+    return wrap;
+  }
+
+  /* How long the result lasts, and how to keep it at home — set on the gold wash. */
+  function keepBlock(keep) {
+    var wrap = el('section', 'cm-keep');
+    var head = el('div', 'cm-keep-head');
+    if (keep.label) head.appendChild(blockLabel(keep.label));
+    if (keep.badge) {
+      var badge = el('span', 'cm-keep-badge', keep.badge);
+      if (lang !== 'ko' && keep.koBadge && keep.koBadge !== keep.badge) badge.appendChild(el('span', 'ko-in', keep.koBadge));
+      head.appendChild(badge);
+    }
+    wrap.appendChild(head);
+    var ul = el('ul', 'cm-keep-list');
+    (keep.list || []).forEach(function (t) { ul.appendChild(pairText('li', '', t.v, t.ko, false)); });
+    wrap.appendChild(ul);
     return wrap;
   }
 
@@ -708,12 +830,14 @@
     top.appendChild(close);
     card.appendChild(top);
 
-    var hero = el('div', 'cm-hero');
-    var himg = document.createElement('img');
-    himg.src = c.img + ASSET_V;
-    himg.alt = '';
-    himg.decoding = 'async';
-    hero.appendChild(himg);
+    var hero = el('div', 'cm-hero' + (c.img ? '' : ' cm-hero--text'));
+    if (c.img) {
+      var himg = document.createElement('img');
+      himg.src = c.img + ASSET_V;
+      himg.alt = '';
+      himg.decoding = 'async';
+      hero.appendChild(himg);
+    }
     var htxt = el('div', 'cm-hero-txt');
     htxt.appendChild(el('span', 'cm-kicker', c.kicker || ''));
     htxt.appendChild(pairText('h2', 'cm-title', c.name.v, c.name.ko, false));
@@ -729,26 +853,44 @@
     if (c.dur) {
       var dw = el('div', 'cm-meta-item');
       dw.appendChild(el('span', 'cm-price-lbl', ui.durLabel));
-      dw.appendChild(el('span', 'cm-dur', c.dur));
+      var durEl = el('span', 'cm-dur', c.dur);
+      if (lang !== 'ko' && c.durKo && c.durKo !== c.dur) durEl.appendChild(el('span', 'ko-in', c.durKo));
+      dw.appendChild(durEl);
       meta.appendChild(dw);
     }
-    meta.appendChild(el('p', 'cm-note', ui.priceNote));
+    var noteEl = el('p', 'cm-note', c.priceNote || ui.priceNote);
+    if (c.priceNote && lang !== 'ko' && c.priceNoteKo && c.priceNoteKo !== c.priceNote) {
+      noteEl.appendChild(el('span', 'ko-blk', c.priceNoteKo));
+    }
+    meta.appendChild(noteEl);
     card.appendChild(meta);
 
     var body = el('div', 'cm-body');
     if (c.desc.v) body.appendChild(pairText('p', 'cm-lead', c.desc.v, c.desc.ko, false));
 
     var cols = el('div', 'cm-cols');
-    if (c.forWho.v) cols.appendChild(textBlock(ui.careFor, c.forWho));
-    if (c.principle.v) cols.appendChild(textBlock(ui.principle, c.principle));
+    if (c.forList && c.forList.length) cols.appendChild(listBlock(c.forLabel || ui.careFor, c.forList));
+    else if (c.forWho.v) cols.appendChild(textBlock(ui.careFor, c.forWho));
+    if (c.principleList && c.principleList.length) {
+      cols.appendChild(paragraphsBlock(c.principleLabel || ui.principle, c.principleList, c.free));
+    } else if (c.principle.v) {
+      cols.appendChild(textBlock(ui.principle, c.principle));
+    }
     if (cols.childNodes.length) body.appendChild(cols);
 
     if (c.types.length) body.appendChild(typesBlock(ui.typesLabel, c.types));
     if (c.products.length) body.appendChild(productsBlock(ui.inSalon, c.products));
-    if (c.steps.length) body.appendChild(stepsBlock(ui.stepsLabel, c.steps));
+    if (c.steps.length) body.appendChild(stepsBlock(c.stepsLabel || ui.stepsLabel, c.steps));
+    if (c.keep && c.keep.list && c.keep.list.length) body.appendChild(keepBlock(c.keep));
     if (c.tm && c.tm.length) body.appendChild(homeBlock(c));
 
     card.appendChild(body);
+  }
+
+  function openMagicSheet() {
+    var index = -1;
+    cares.forEach(function (c, i) { if (c.id === 'magic') index = i; });
+    if (index > -1) openSheet(index);
   }
 
   function openSheet(index) {

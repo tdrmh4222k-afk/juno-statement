@@ -967,7 +967,8 @@
         name: it.n, ko: koIt.n,
         svcKey: isSpa ? 'headSpa' : 'item:' + idx,
         amount: isSpa ? spaAmount : it.min,
-        text: isSpa ? amountText(spaAmount) : it.p
+        text: isSpa ? amountText(spaAmount) : it.p,
+        magic: koIt.n === '복구매직'
       });
     });
 
@@ -1028,7 +1029,241 @@
     row.appendChild(amount);
     row.appendChild(btn);
     li.appendChild(row);
+
+    /* 복구매직 carries its own consultation under the row: the + still adds it, the
+       gold line opens what the treatment does and how long it lasts. */
+    if (entry.magic) {
+      var mg = (D[state.lang] || D.ko).menu.magic || {};
+      var mgKo = D.ko.menu.magic || {};
+      var open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'magic-link';
+      open.setAttribute('aria-haspopup', 'dialog');
+
+      var ico = document.createElement('span');
+      ico.className = 'magic-link__ico';
+      ico.textContent = 'ⓘ';
+
+      var txt = document.createElement('span');
+      txt.className = 'magic-link__t';
+      txt.textContent = mg.link || '';
+      if (showKo && mgKo.link && mgKo.link !== mg.link) {
+        var txtKo = document.createElement('span');
+        txtKo.className = 'ko-sub';
+        txtKo.textContent = mgKo.link;
+        txt.appendChild(txtKo);
+      }
+
+      var go = document.createElement('span');
+      go.className = 'magic-link__go';
+      go.textContent = mg.cta || '';
+
+      open.appendChild(ico);
+      open.appendChild(txt);
+      open.appendChild(go);
+      open.addEventListener('click', function () { openMagicDetail(entry); });
+      li.appendChild(open);
+    }
     return li;
+  }
+
+  /* 복구매직 detail, read before the customer signs: how the keratin bonds, who it
+     is for, the four steps, and the three months the result is kept. */
+  function openMagicDetail(entry) {
+    var M = (D[state.lang] || D.ko).menu;
+    var Mko = D.ko.menu;
+    var g = M.magic || Mko.magic || {};
+    var gKo = Mko.magic || {};
+    var showKo = state.lang !== 'ko';
+    var title = g.name || entry.name;
+
+    $('#modal-title').textContent = title +
+      (showKo && gKo.name && gKo.name !== title ? '  ·  ' + gKo.name : '');
+
+    var body = $('#modal-body');
+    body.innerHTML = '';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'mdet';
+
+    function add(node) { wrap.appendChild(node); return node; }
+
+    function para(text, cls, ko) {
+      var p = document.createElement('p');
+      p.className = cls || 'mdet-p';
+      p.textContent = text || '';
+      if (showKo && ko && ko !== text) {
+        var k = document.createElement('span');
+        k.className = 'ko-sub';
+        k.textContent = ko;
+        p.appendChild(k);
+      }
+      return p;
+    }
+
+    function label(text, ko) {
+      var s = document.createElement('span');
+      s.className = 'mdet-label';
+      s.textContent = text || '';
+      if (showKo && ko && ko !== text) {
+        var k = document.createElement('span');
+        k.className = 'ko-in';
+        k.textContent = ko;
+        s.appendChild(k);
+      }
+      return s;
+    }
+
+    function section(labelText, labelKo, cls) {
+      var sec = document.createElement('section');
+      sec.className = 'mdet-sec' + (cls ? ' ' + cls : '');
+      if (labelText) sec.appendChild(label(labelText, labelKo));
+      return add(sec);
+    }
+
+    /* price + time, on the gold band */
+    var meta = document.createElement('div');
+    meta.className = 'mdet-meta';
+
+    var priceWrap = document.createElement('div');
+    priceWrap.className = 'mdet-meta-i';
+    var priceK = document.createElement('span');
+    priceK.className = 'mdet-k';
+    priceK.textContent = 'PRICE';
+    var priceV = document.createElement('strong');
+    priceV.className = 'mdet-v';
+    priceV.textContent = entry.text;
+    priceWrap.appendChild(priceK);
+    priceWrap.appendChild(priceV);
+    meta.appendChild(priceWrap);
+
+    if (g.dur) {
+      var durWrap = document.createElement('div');
+      durWrap.className = 'mdet-meta-i';
+      var durK = document.createElement('span');
+      durK.className = 'mdet-k';
+      durK.textContent = 'TIME';
+      var durV = document.createElement('span');
+      durV.className = 'mdet-v mdet-v--sm';
+      durV.textContent = g.dur;
+      if (showKo && gKo.dur && gKo.dur !== g.dur) {
+        var durKo = document.createElement('span');
+        durKo.className = 'ko-in';
+        durKo.textContent = gKo.dur;
+        durV.appendChild(durKo);
+      }
+      durWrap.appendChild(durK);
+      durWrap.appendChild(durV);
+      meta.appendChild(durWrap);
+    }
+    wrap.appendChild(meta);
+
+    if (g.lead) add(para(g.lead, 'mdet-lead', gKo.lead));
+
+    /* 시술 원리 */
+    var s1 = section(g.principleLabel, gKo.principleLabel);
+    (g.principle || []).forEach(function (t, i) {
+      s1.appendChild(para(t, 'mdet-p', (gKo.principle || [])[i]));
+    });
+    if (g.free) {
+      var chip = document.createElement('span');
+      chip.className = 'mdet-free';
+      var dot = document.createElement('span');
+      dot.className = 'mdet-free__dot';
+      var chipT = document.createElement('span');
+      chipT.className = 'mdet-free__t';
+      chipT.textContent = g.free;
+      chip.appendChild(dot);
+      chip.appendChild(chipT);
+      if (showKo && gKo.free && gKo.free !== g.free) {
+        var fk = document.createElement('span');
+        fk.className = 'ko-in';
+        fk.textContent = gKo.free;
+        chip.appendChild(fk);
+      }
+      s1.appendChild(chip);
+    }
+
+    /* 추천 대상 */
+    var s2 = section(g.forLabel, gKo.forLabel);
+    var ul = document.createElement('ul');
+    ul.className = 'mdet-list';
+    (g.forWho || []).forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.appendChild(para(t, 'mdet-li', (gKo.forWho || [])[i]));
+      ul.appendChild(li);
+    });
+    s2.appendChild(ul);
+
+    /* 시술 과정 */
+    var s3 = section(g.stepsLabel, gKo.stepsLabel);
+    var ol = document.createElement('ol');
+    ol.className = 'mdet-steps';
+    (g.steps || []).forEach(function (st, i) {
+      var li = document.createElement('li');
+      var n = document.createElement('span');
+      n.className = 'mdet-n';
+      n.textContent = ('0' + (i + 1)).slice(-2);
+      var txt = document.createElement('span');
+      txt.className = 'mdet-step-t';
+      txt.appendChild(para(st.t, 'mdet-step-n', ((gKo.steps || [])[i] || {}).t));
+      txt.appendChild(para(st.d, 'mdet-step-d', ((gKo.steps || [])[i] || {}).d));
+      li.appendChild(n);
+      li.appendChild(txt);
+      ol.appendChild(li);
+    });
+    s3.appendChild(ol);
+
+    /* 유지 효과 & 홈케어 */
+    var s4 = section(g.keepLabel, gKo.keepLabel, 'mdet-sec--keep');
+    if (g.keepBadge) {
+      var badge = document.createElement('span');
+      badge.className = 'mdet-badge';
+      badge.textContent = g.keepBadge;
+      if (showKo && gKo.keepBadge && gKo.keepBadge !== g.keepBadge) {
+        var bk = document.createElement('span');
+        bk.className = 'ko-in';
+        bk.textContent = gKo.keepBadge;
+        badge.appendChild(bk);
+      }
+      s4.appendChild(badge);
+      s4.classList.add('has-badge');
+    }
+    var kul = document.createElement('ul');
+    kul.className = 'mdet-list mdet-list--keep';
+    (g.keep || []).forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.appendChild(para(t, 'mdet-li', (gKo.keep || [])[i]));
+      kul.appendChild(li);
+    });
+    s4.appendChild(kul);
+
+    if (g.note) add(para(g.note, 'mdet-note', gKo.note));
+
+    body.appendChild(wrap);
+    body.scrollTop = 0;
+
+    var actions = $('#modal-actions');
+    actions.innerHTML = '';
+
+    var addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn btn-gold';
+    addBtn.textContent = '＋ ' + ((D[state.lang] || D.ko).menu.add || 'Add');
+    addBtn.addEventListener('click', function () {
+      closeModal();
+      addFromMenu(entry.name, entry.amount, true, entry.svcKey);
+    });
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btn btn-ghost';
+    closeBtn.textContent = ((D[state.lang] || D.ko).saved || {}).close || 'Close';
+    closeBtn.addEventListener('click', closeModal);
+
+    actions.appendChild(addBtn);
+    actions.appendChild(closeBtn);
+    $('#modal').hidden = false;
   }
 
   function renderPriceList() {

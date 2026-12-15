@@ -15,6 +15,44 @@ window.JUNO_I18N = {
       "sub": "명동예술극장점 · 시술 요금 안내",
       "priceNote": "모든 시술 요금은 모발 길이·상태·디자이너에 따라 달라질 수 있습니다.",
       "memberLine": "JUNO MEMBERSHIP | BLACK 20%, RED 15%, BLUE 10% 할인",
+      "magic": {
+        "kicker": "REPAIR MAGIC",
+        "name": "복구매직",
+        "sub": "저분자 케라틴 열접합 복구 클리닉 매직",
+        "dur": "약 2시간",
+        "summary": "탈색·잦은 시술로 끊어지고 부스스해진 모발을 저분자 케라틴으로 채우고, 연화제 없이 열로 접합해 매끈하게 펴는 복구 매직입니다.",
+        "lead": "무연화제 저분자 케라틴 열접합 — 손상을 더하지 않고, 이미 손상된 모발을 채우면서 펴는 복구 매직입니다.",
+        "principleLabel": "시술 원리",
+        "principle": [
+          "브라질 청정 자연 유래 저분자 케라틴 단백질이 손상되어 비어 있는 모발 내부까지 깊숙이 침투해, 끊어진 모발 섬유를 연결하고 손상된 큐티클 틈을 촘촘하게 메웁니다.",
+          "도포 후 정밀 열 프레스로 케라틴을 모발 조직과 직접 접합(용해 후 식으며 응고 결합)시킵니다. 일반 펌제(연화제·알칼리제)를 쓰지 않아, 손상 걱정 없이 매끈한 매직 스트레이트와 엔젤링 윤기를 만듭니다.",
+          "파라벤·설페이트·포름알데히드 프리 처방으로 두피 부담까지 줄였습니다."
+        ],
+        "free": "파라벤 · 설페이트 · 포름알데히드 프리",
+        "forLabel": "추천 대상",
+        "forWho": [
+          "잦은 염색·탈색·열펌 등 화학 시술로 모발이 끊어지거나 부스스한 극손상모(탄머리·녹은머리)",
+          "기존 클리닉으로 효과를 보지 못했거나 실패 경험이 있는 모발",
+          "손상 걱정 때문에 일반 매직 시술을 망설였던 곱슬·반곱슬 모발",
+          "매일 고데기·드라이 없이도 찰랑거리는 윤기와 차분한 결감을 원하는 분"
+        ],
+        "stepsLabel": "시술 과정",
+        "steps": [
+          { "t": "딥 클렌징", "d": "모발 잔여물과 노폐물을 완벽히 제거해 케라틴 흡착력을 높입니다." },
+          { "t": "저분자 케라틴 솔루션 도포", "d": "저분자 케라틴이 모발 심부까지 침투해 끊어진 섬유를 채웁니다." },
+          { "t": "정밀 열 프레스 접합", "d": "열로 단백질을 모발 조직에 결합시키고 큐티클을 실링합니다." },
+          { "t": "쿨링 고정 및 마무리", "d": "식으면서 응고된 결을 고정하고 윤기와 결감을 정돈합니다." }
+        ],
+        "keepLabel": "유지 효과 & 홈케어",
+        "keepBadge": "최대 3개월 유지",
+        "keep": [
+          "3~4단계를 거치는 일반 클리닉과 달리, 고농축 케라틴 본딩 단일 솔루션으로 윤기나고 찰랑거리는 머릿결이 최대 3개월간 지속됩니다. (모발 손상도와 홈케어 습관에 따라 차이가 있습니다.)",
+          "시술 직후에는 고온 세정과 강한 마찰을 피해 주세요. 약산성·저자극 샴푸를 사용하면 본딩 유지력을 더욱 오래 지킬 수 있습니다."
+        ],
+        "note": "모발 길이·상태에 따라 금액과 소요 시간이 달라질 수 있습니다.",
+        "link": "복구매직 상세 안내",
+        "cta": "자세히 보기"
+      },
       "add": "내역서에 담기",
       "partialTitle": "부분기술 가격표",
       "partialNote": "필요한 부위만 시술하는 부분 시술 가격입니다. 모발 상태에 따라 금액이 달라질 수 있습니다.",
@@ -202,6 +240,44 @@ window.JUNO_I18N = {
       "sub": "Myeongdong Theater · Service price guide",
       "priceNote": "All service prices vary according to hair length, condition, and designer.",
       "memberLine": "JUNO MEMBERSHIP | BLACK 20%, RED 15%, BLUE 10% off",
+      "magic": {
+        "kicker": "REPAIR MAGIC",
+        "name": "Repair Magic Straight",
+        "sub": "Low-molecular keratin heat-bond repair magic",
+        "dur": "About 2 hours",
+        "summary": "Fills hair broken and frizzy from bleaching and repeat treatments with low-molecular keratin, then bonds it with heat — smoothing the wave without a relaxing agent.",
+        "lead": "A relaxing-agent-free keratin heat bond: instead of adding damage, it fills hair that is already damaged while straightening it.",
+        "principleLabel": "How it works",
+        "principle": [
+          "Low-molecular keratin protein from clean Brazilian botanicals penetrates deep into the hollowed spaces inside damaged hair, reconnecting broken fibres and densely filling the gaps in a damaged cuticle.",
+          "After application, a precise heat press bonds the keratin directly to the hair structure — melting, then setting as it cools. With no ordinary perm agent (relaxer or alkali), it delivers a smooth magic straight and angel-ring shine without added damage.",
+          "The formula is free of parabens, sulfates and formaldehyde, so the scalp is spared as well."
+        ],
+        "free": "Paraben · Sulfate · Formaldehyde free",
+        "forLabel": "Recommended for",
+        "forWho": [
+          "Extremely damaged hair — melted or burnt by frequent colour, bleach or heat perms — that breaks and frizzes",
+          "Hair that saw no result from other clinics, or has had a failed straightening",
+          "Curly or wavy hair that has been put off a standard straight perm by worry about damage",
+          "Anyone who wants a calm sheen and texture that falls into place without a straightener or blow-dry every day"
+        ],
+        "stepsLabel": "The process",
+        "steps": [
+          { "t": "Deep cleansing", "d": "Residue and build-up are removed completely so the keratin can bond." },
+          { "t": "Low-molecular keratin applied", "d": "The keratin sinks deep and refills the broken fibres." },
+          { "t": "Precise heat press", "d": "Heat bonds the protein to the hair and seals the cuticle." },
+          { "t": "Cooling and finish", "d": "The set is fixed as it cools, then the texture and shine are finished." }
+        ],
+        "keepLabel": "How long it lasts & home care",
+        "keepBadge": "Lasts up to 3 months",
+        "keep": [
+          "Unlike a three- or four-step clinic, one highly concentrated keratin bonding solution keeps the shine and swing in your hair for up to three months. (Results vary with the degree of damage and your home-care routine.)",
+          "Right after the service, avoid very hot water and strong friction. A mildly acidic, low-irritation shampoo protects the bond for longer."
+        ],
+        "note": "The price and the time needed vary with hair length and condition.",
+        "link": "About Repair Magic",
+        "cta": "View details"
+      },
       "add": "Add to statement",
       "partialTitle": "Point Service Price",
       "partialNote": "Point services cover only the area you need. The price can vary with hair condition.",
@@ -389,6 +465,44 @@ window.JUNO_I18N = {
       "sub": "明洞艺术剧场店 · 服务价格指南",
       "priceNote": "所有服务的价格根据发长、发质和设计师的不同而有所变化。",
       "memberLine": "JUNO MEMBERSHIP | BLACK 20%, RED 15%, BLUE 10% 优惠",
+      "magic": {
+        "kicker": "REPAIR MAGIC",
+        "name": "修复拉直",
+        "sub": "低分子角蛋白热键合修复拉直",
+        "dur": "约2小时",
+        "summary": "用低分子角蛋白填补因漂发与反复烫染而断裂、蓬乱的发丝，再以热能键合，不用软化剂也能柔顺拉直。",
+        "lead": "不含软化剂（碱性剂）的角蛋白热键合：不是再增加损伤，而是边填补受损发丝边拉直。",
+        "principleLabel": "护理原理",
+        "principle": [
+          "源自巴西洁净自然的低分子角蛋白，深入渗透至受损发丝内部的空洞，连接断裂的发丝纤维，并细密填补受损毛鳞片的缝隙。",
+          "涂抹后以精密热压，使角蛋白与发丝结构直接键合（先熔解、冷却时凝固结合）。不使用普通烫发剂（软化剂·碱性剂），也能在不增加损伤的前提下做出柔顺的拉直效果与天使光环般的光泽。",
+          "不含对羟基苯甲酸酯、硫酸盐与甲醛，减轻头皮负担。"
+        ],
+        "free": "不含对羟基苯甲酸酯 · 硫酸盐 · 甲醛",
+        "forLabel": "适用人群",
+        "forWho": [
+          "因频繁染发、漂发、热烫等化学处理而断裂、蓬乱的极度受损发（烫焦·熔断发）",
+          "在其他护理项目上没有效果，或曾有过失败经历的发质",
+          "因担心损伤而一直犹豫是否做普通拉直的自然卷·半卷发",
+          "希望每天不用夹板或吹风，也能保持柔顺光泽与沉静纹理的人"
+        ],
+        "stepsLabel": "施术流程",
+        "steps": [
+          { "t": "深层清洁", "d": "彻底去除发丝上的残留与污垢，提升角蛋白的附着效果。" },
+          { "t": "涂抹低分子角蛋白", "d": "低分子角蛋白深入发芯，填补断裂的纤维。" },
+          { "t": "精密热压键合", "d": "以热能令蛋白质与发丝结合，并封闭毛鳞片。" },
+          { "t": "冷却定型与收尾", "d": "冷却凝固后固定纹理，整理光泽与手感。" }
+        ],
+        "keepLabel": "维持效果 & 居家护理",
+        "keepBadge": "最长维持3个月",
+        "keep": [
+          "与需要三至四步的普通护理不同，仅以高浓度角蛋白键合单一配方，就能让柔顺亮泽的发质最长维持3个月。（依受损程度与居家护理习惯有所不同。）",
+          "施术后请避免高温清洗与强烈摩擦。使用弱酸性、低刺激的洗发水，可让键合效果维持更久。"
+        ],
+        "note": "价格与所需时间依发长、发质而异。",
+        "link": "修复拉直详细说明",
+        "cta": "查看详情"
+      },
       "add": "加入明细单",
       "partialTitle": "局部服务价格",
       "partialNote": "局部服务仅针对需要的部位，价格可能因发质状态有所变动。",
@@ -576,6 +690,44 @@ window.JUNO_I18N = {
       "sub": "明洞芸術劇場店・施術料金のご案内",
       "priceNote": "すべてのサービス料金は、髪の長さ、状態、およびデザイナーによって異なります。",
       "memberLine": "JUNO MEMBERSHIP | BLACK 20%, RED 15%, BLUE 10% 割引",
+      "magic": {
+        "kicker": "REPAIR MAGIC",
+        "name": "リペア縮毛矯正",
+        "sub": "低分子ケラチン 熱結合リペア",
+        "dur": "約2時間",
+        "summary": "ブリーチや繰り返しの施術で切れ・広がった髪を低分子ケラチンで満たし、熱で結合して、軟化剤なしでなめらかに伸ばします。",
+        "lead": "軟化剤（アルカリ剤）を使わないケラチン熱結合。ダメージを足すのではなく、傷んだ髪を満たしながら伸ばす施術です。",
+        "principleLabel": "施術の原理",
+        "principle": [
+          "ブラジルの清浄な自然由来の低分子ケラチンが、傷んで空洞になった髪の内側まで深く浸透し、切れた髪の繊維をつなぎ、傷んだキューティクルの隙間を細やかに埋めます。",
+          "塗布後、精密な熱プレスでケラチンを髪の組織と直接結合（溶けて、冷めながら凝固）させます。通常のパーマ剤（軟化剤・アルカリ剤）を使わないため、ダメージを心配せずになめらかなストレートと天使の輪のツヤに導きます。",
+          "パラベン・サルフェート・ホルムアルデヒドフリー処方で、頭皮への負担も抑えました。"
+        ],
+        "free": "パラベン・サルフェート・ホルムアルデヒド フリー",
+        "forLabel": "おすすめの方",
+        "forWho": [
+          "頻繁なカラー・ブリーチ・熱パーマなどで髪が切れ・広がる、極度のダメージ毛（溶け毛・ちぢれ毛）",
+          "他のクリニックで効果を感じなかった、または失敗した経験のある髪",
+          "ダメージが心配で通常の縮毛矯正をためらっていたくせ毛・半くせ毛",
+          "毎日アイロンやドライなしでも、さらりとしたツヤと落ち着いた質感を保ちたい方"
+        ],
+        "stepsLabel": "施術の流れ",
+        "steps": [
+          { "t": "ディープクレンジング", "d": "髪の残留物や汚れを完全に落とし、ケラチンの吸着を高めます。" },
+          { "t": "低分子ケラチンを塗布", "d": "低分子ケラチンが髪の芯まで浸透し、切れた繊維を満たします。" },
+          { "t": "精密熱プレス結合", "d": "熱でタンパク質を髪の組織に結合し、キューティクルをシールします。" },
+          { "t": "クーリングと仕上げ", "d": "冷めて固まった質感を固定し、ツヤと手触りを整えます。" }
+        ],
+        "keepLabel": "持続効果 & ホームケア",
+        "keepBadge": "最長3か月持続",
+        "keep": [
+          "3〜4ステップの一般的なクリニックと違い、高濃度ケラチンボンディングの単一処方で、ツヤのあるさらさらの髪が最長3か月続きます。（ダメージの程度とホームケアの習慣により差があります。）",
+          "施術直後は高温での洗浄や強い摩擦を避けてください。弱酸性・低刺激のシャンプーを使うと、結合の持ちがさらに長くなります。"
+        ],
+        "note": "料金と所要時間は髪の長さ・状態により異なります。",
+        "link": "リペア縮毛矯正の詳細",
+        "cta": "詳細を見る"
+      },
       "add": "明細書に追加",
       "partialTitle": "部分メニュー料金表",
       "partialNote": "必要な箇所だけを行う部分メニューです。髪の状態により料金が変わる場合があります。",
