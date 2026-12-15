@@ -1309,13 +1309,18 @@ main { display: block; }
 
 .care-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 30px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 26px);
   align-items: stretch;
 }
-/* The hair clinic now holds four cards (BUNYADI · Shiseido · 복구케어 · RE-BUILD),
-   so it sets as two by two; the rituals below keep their single wide card. */
-@media (max-width: 780px) {
+/* The hair clinic holds four cards (BUNYADI · Shiseido · 복구케어 · RE-BUILD):
+   four across the wide plate so the whole clinic line-up reads at once, two by
+   two on a tablet in portrait, one column on a phone. The rituals below keep
+   their single wide card. */
+@media (max-width: 1000px) {
+  .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 26px); }
+}
+@media (max-width: 620px) {
   .care-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
@@ -1483,14 +1488,20 @@ main { display: block; }
     radial-gradient(76% 58% at 62% 104%, rgba(160, 122, 66, 0.18), rgba(160, 122, 66, 0) 60%),
     linear-gradient(164deg, #241b12 0%, #17110b 54%, #0d0906 100%);
 }
-.care-media--type::before { display: none; }
+.care-media--type::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(214, 188, 144, 0.14);
+  pointer-events: none;
+}
 .care-media--type::after {
-  inset: 11px;
+  inset: 10px;
   border: 1px solid rgba(214, 188, 144, 0.32);
 }
 .care-media--type .care-num {
-  left: 19px;
-  top: 19px;
+  left: 17px;
+  top: 17px;
   background: rgba(13, 9, 6, 0.55);
   color: var(--gold-lt);
   border: 1px solid rgba(214, 188, 144, 0.26);
@@ -1501,30 +1512,23 @@ main { display: block; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(9px, 1.1vw, 14px);
+  gap: clamp(8px, 1vw, 13px);
   margin: 0 auto;
-  padding: clamp(26px, 3vw, 40px) clamp(20px, 2.6vw, 34px);
+  padding: 0 clamp(16px, 2.2vw, 28px);
   text-align: center;
 }
-.mp::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(214, 188, 144, 0.13);
-  pointer-events: none;
-}
 .mp-k {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.36em;
-  text-indent: 0.36em;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
   color: var(--gold-2);
   text-transform: uppercase;
   white-space: nowrap;
 }
 .mp-rule {
   position: relative;
-  width: 54px;
+  width: 46px;
   height: 1px;
   background: linear-gradient(90deg, rgba(214, 188, 144, 0), rgba(214, 188, 144, 0.85), rgba(214, 188, 144, 0));
 }
@@ -1549,26 +1553,31 @@ main { display: block; }
   font-family: var(--serif);
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(32px, 5.4vw, 46px);
+  font-size: clamp(24px, 2.6vw, 34px);
   letter-spacing: 0.01em;
   color: #f6eedd;
 }
 .mp-2 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(22px, 3.6vw, 30px);
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
+  font-size: clamp(17px, 1.8vw, 23px);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
   color: var(--gold-2);
   margin-top: 0.16em;
 }
 .mp-f {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.24em;
-  text-indent: 0.24em;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
   color: rgba(214, 188, 144, 0.7);
   white-space: nowrap;
+}
+/* Four cards across makes the plate narrow: the foot line steps out there and
+   keeps the mark and its rules centred. */
+@media (min-width: 1001px) {
+  .mp-f { display: none; }
 }
 .care-hint::after {
   content: "\2192";
