@@ -1003,11 +1003,16 @@
       var prev = prevWeekRecord();
       var badge = byId('guestDeltaBadge');
       if (prev && guestTotal(prev) > 0) {
-        var d = gt - guestTotal(prev);
-        var pct = (d / guestTotal(prev)) * 100;
-        var sign = d > 0 ? '▲' : (d < 0 ? '▼' : '-');
-        badge.innerText = sign + ' ' + Math.abs(Math.round(pct)) + '% (지난주 ' + guestTotal(prev) + '명)';
-        badge.className = 'badge ' + (d > 0 ? 'badge-green' : (d < 0 ? 'badge-gold' : 'badge-gold'));
+        if (gt === 0) {
+          badge.innerText = '지난주 ' + guestTotal(prev) + '명';
+          badge.className = 'badge badge-gold';
+        } else {
+          var d = gt - guestTotal(prev);
+          var pct = (d / guestTotal(prev)) * 100;
+          var sign = d > 0 ? '▲' : (d < 0 ? '▼' : '-');
+          badge.innerText = sign + ' ' + Math.abs(Math.round(pct)) + '% (지난주 ' + guestTotal(prev) + '명)';
+          badge.className = 'badge ' + (d > 0 ? 'badge-green' : 'badge-gold');
+        }
       } else {
         badge.innerText = '지난주 기록 없음';
         badge.className = 'badge badge-gold';
