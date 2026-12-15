@@ -691,11 +691,11 @@
     return card;
   }
 
-  function renderGallery(hostSel, cares, indices) {
+  function renderGallery(hostSel, cares, indices, start) {
     var host = $(hostSel);
     if (!host) return;
     host.textContent = '';
-    var num = 0;
+    var num = (start || 1) - 1;
     indices.forEach(function (i) {
       var c = cares[i];
       if (!c) return;
@@ -1079,9 +1079,9 @@
     cares = buildCares(bag, bagKo, care, careKo);
     /* Hair clinic runs in treatment-tier order — 베이직 · 시세이도 · 복구케어 · 리빌드 —
        so the 복구케어 card (the magic sheet) sits third, before RE-BUILD. */
-    renderGallery('#m-clinic', cares, [0, 1, 5, 2]);
-    renderGallery('#m-scalp', cares, [3]);
-    renderGallery('#m-headspa', cares, [4]);
+    renderGallery('#m-clinic', cares, [0, 1, 5, 2], 1);
+    renderGallery('#m-scalp', cares, [3], 5);
+    renderGallery('#m-headspa', cares, [4], 6);
 
     if (modal && !modal.hidden && openIndex > -1) {
       if (cares[openIndex]) fillModal(cares[openIndex]);
