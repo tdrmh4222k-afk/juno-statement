@@ -739,20 +739,21 @@
 
     const todayInfo = getTodayInfo();
 
-    // 12월 14일까지 기본 누적 + 12월 15일 오늘 입력값 = 총 누적 8,740,500 / 464,000 / 59명
+    // 12월 14일까지 마감 누적 기준 (오늘 12월 15일 입력은 0부터 새로 시작)
+    // 누적 미용 8,740,500 / 점판 464,000 / 총 9,204,500원 · 객수 59명
     const DEFAULT_DATA = {
-      version: 2,
+      version: 3,
       lastDate: '2026-12-15',
       targets: { total: 30000000, hair: 27000000, retail: 3000000, guest: 150 },
       baseCum: {
-        hair: 8241000, retail: 464000,
-        grades: { a: 0, c: 2, s: 8, g: 42, bp: 0, b: 2 },
-        membGen: 0, membUse: 0, countGen: 0, countUse: 0
+        hair: 8740500, retail: 464000,
+        grades: { a: 0, c: 2, s: 9, g: 46, bp: 0, b: 2 },
+        membGen: 500000, membUse: 45000, countGen: 0, countUse: 0
       },
       daily: {
-        hair: 499500, retail: 0,
-        grades: { a: 0, c: 0, s: 1, g: 4, bp: 0, b: 0 },
-        membGen: 500000, membUse: 45000, countGen: 0, countUse: 0
+        hair: 0, retail: 0,
+        grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
+        membGen: 0, membUse: 0, countGen: 0, countUse: 0
       }
     };
 
@@ -765,7 +766,7 @@
         if (saved) data = JSON.parse(saved);
       } catch (e) {}
 
-      if (!data || data.version !== 2) {
+      if (!data || data.version !== 3) {
         data = JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
 
