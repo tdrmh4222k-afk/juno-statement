@@ -64,7 +64,42 @@
   /* 복구매직 appears in data.js's price list; the menu board also says, under the
      row, what the treatment does for the hair. The full consultation — how the
      keratin bonds, who it is for, the four steps, and how long the result lasts —
-     opens from that row as its own sheet, built from data.js menu.magic. */
+     opens from that row as its own sheet, built from data.js menu.magic.
+
+     The clinic section also carries it as its third card (복구케어, between
+     Shiseido and RE-BUILD), so a client reading the clinic menu meets it there
+     too. The card says the same thing in one line; the sheet behind it is the
+     one built above. */
+  var MAGIC_CARD = {
+    ko: {
+      name: '복구케어', sub: '저분자 케라틴 열접합 · 무연화제 복구매직', badge: '최대 3개월 유지'
+    },
+    en: {
+      name: 'Repair Care', sub: 'Low-molecular keratin heat-bond · no relaxer',
+      badge: 'Lasts up to 3 months',
+      ko: { name: '복구케어', sub: '저분자 케라틴 열접합 · 무연화제 복구매직', badge: '최대 3개월 유지' }
+    },
+    zh: {
+      name: '修复护理', sub: '低分子角蛋白热键合 · 无软化剂修复拉直',
+      badge: '最长维持3个月',
+      ko: { name: '복구케어', sub: '저분자 케라틴 열접합 · 무연화제 복구매직', badge: '최대 3개월 유지' }
+    },
+    ja: {
+      name: 'リペアケア', sub: '低分子ケラチン熱結合 · 軟化剤なしのリペア縮毛矯正',
+      badge: '最長3か月間持続',
+      ko: { name: '복구케어', sub: '저분자 케라틴 열접합 · 무연화제 복구매직', badge: '최대 3개월 유지' }
+    }
+  };
+
+  /* The type plate on the 복구케어 card — Latin, decorative, the same in every
+     language; the translated copy sits under it in the card body. */
+  var MP = {
+    k: 'REPAIR MAGIC',
+    a: 'Repair',
+    b: 'MAGIC',
+    f: 'NO RELAXER · HEAT SEALED',
+    kicker: 'REPAIR CARE'
+  };
 
   /* Care names, taglines and one-line "who it is for" for the two rituals.
      The clinic side takes its copy from data.js / care.js. */
@@ -448,6 +483,18 @@
 
   /* ---------------- care model ---------------- */
 
+  /* The one-line copy the 복구케어 card carries, in the current language, with
+     the Korean line kept underneath for the foreign modes (as everywhere else). */
+  function magicCardCopy() {
+    var t = MAGIC_CARD[lang] || MAGIC_CARD.ko;
+    var ko = t.ko || MAGIC_CARD.ko;
+    return {
+      name: { v: t.name, ko: ko.name },
+      sub: { v: t.sub, ko: ko.sub },
+      badge: { v: t.badge, ko: ko.badge }
+    };
+  }
+
   function buildCares(bag, bagKo, care, careKo) {
     var list = [];
     var M = bag.menu || {};
@@ -543,10 +590,13 @@
       (M.items || []).forEach(function (it, i) {
         if (((Mko.items || [])[i] || {}).n === '복구매직') magicPrice = it.p;
       });
+      var cardCopy = magicCardCopy();
       list.push({
         id: 'magic',
+        media: 'type',
         kicker: MG.kicker || 'REPAIR MAGIC',
         img: '', w: 0, h: 0,
+        card: cardCopy,
         name: { v: MG.name || '', ko: lang === 'ko' ? '' : (MGko.name || '') },
         sub: { v: MG.sub || '', ko: MGko.sub || '' },
         price: magicPrice,
@@ -583,37 +633,57 @@
 
   /* ---------------- gallery ---------------- */
 
-  function drawCard(c, index) {
-    var card = el('button', 'care-card' + (c.steps.length ? ' care-card--wide' : ''));
+  function drawCard(c, index, num) {
+    var isType = c.media === 'type';
+    var wide = !!(c.steps.length && !isType);
+    var card = el('button', 'care-card' + (wide ? ' care-card--wide' : '') + (isType ? ' care-card--type' : ''));
     card.type = 'button';
     card.setAttribute('data-care', c.id);
     card.setAttribute('aria-haspopup', 'dialog');
 
-    var fig = el('figure', 'care-media');
-    var img = document.createElement('img');
-    img.src = c.img + ASSET_V;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    if (c.w) { img.width = c.w; img.height = c.h; }
-    fig.appendChild(img);
-    fig.appendChild(el('span', 'care-num', pad(index + 1)));
+    var fig = el('figure', 'care-media' + (isType ? ' care-media--type' : ''));
+    if (isType) {
+      /* No salon photograph for this one: an espresso-and-champagne plate set in
+         Cormorant, so it reads as a card, not as a missing image. */
+      var plate = el('span', 'mp');
+      plate.appendChild(el('span', 'mp-k', MP.k));
+      plate.appendChild(el('span', 'mp-rule'));
+      var mark = el('span', 'mp-mark');
+      mark.appendChild(el('span', 'mp-1', MP.a));
+      mark.appendChild(el('span', 'mp-2', MP.b));
+      plate.appendChild(mark);
+      plate.appendChild(el('span', 'mp-rule mp-rule--low'));
+      plate.appendChild(el('span', 'mp-f', MP.f));
+      fig.appendChild(plate);
+    } else {
+      var img = document.createElement('img');
+      img.src = c.img + ASSET_V;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (c.w) { img.width = c.w; img.height = c.h; }
+      fig.appendChild(img);
+    }
+    fig.appendChild(el('span', 'care-num', pad(num)));
 
     var body = el('div', 'care-body');
-    body.appendChild(el('span', 'care-kicker', c.kicker || ''));
+    body.appendChild(el('span', 'care-kicker', isType ? MP.kicker : (c.kicker || '')));
 
-    var name = pairText('span', 'care-name', c.name.v, c.name.ko, false);
-    body.appendChild(name);
+    var copy = c.card || c;
+    body.appendChild(pairText('span', 'care-name', copy.name.v, copy.name.ko, false));
+    body.appendChild(pairText('span', 'care-sub', copy.sub.v, copy.sub.ko, false));
+    if (c.card && c.card.badge && c.card.badge.v) {
+      body.appendChild(pairText('span', 'care-badge', c.card.badge.v, c.card.badge.ko, true));
+    }
 
-    var sub = pairText('span', 'care-sub', c.sub.v, c.sub.ko, false);
-    body.appendChild(sub);
-
+    var ui = UI[lang] || UI.ko;
     var priceRow = el('div', 'care-price-row');
     priceRow.appendChild(el('span', 'care-price', c.price));
-    if (c.priceNote) priceRow.appendChild(el('span', 'care-price-note', c.priceNote));
+    var note = isType ? ui.priceFrom : c.priceNote;
+    if (note) priceRow.appendChild(el('span', 'care-price-note', note));
     body.appendChild(priceRow);
 
-    body.appendChild(el('span', 'care-hint', (UI[lang] || UI.ko).detail));
+    body.appendChild(el('span', 'care-hint', ui.detail));
 
     card.appendChild(fig);
     card.appendChild(body);
@@ -625,9 +695,12 @@
     var host = $(hostSel);
     if (!host) return;
     host.textContent = '';
+    var num = 0;
     indices.forEach(function (i) {
       var c = cares[i];
-      if (c) host.appendChild(drawCard(c, i));
+      if (!c) return;
+      num += 1;
+      host.appendChild(drawCard(c, i, num));
     });
   }
 
@@ -1004,7 +1077,9 @@
     renderPrices(M, Mko);
 
     cares = buildCares(bag, bagKo, care, careKo);
-    renderGallery('#m-clinic', cares, [0, 1, 2]);
+    /* Hair clinic runs in treatment-tier order — 베이직 · 시세이도 · 복구케어 · 리빌드 —
+       so the 복구케어 card (the magic sheet) sits third, before RE-BUILD. */
+    renderGallery('#m-clinic', cares, [0, 1, 5, 2]);
     renderGallery('#m-scalp', cares, [3]);
     renderGallery('#m-headspa', cares, [4]);
 
