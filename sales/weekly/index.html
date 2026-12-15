@@ -460,6 +460,19 @@
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* 좁은 화면: 비교표 첫 열(주차)을 고정해 가로 스크롤 중에도 기준이 보이게 */
+    @media (max-width: 470px) {
+      .week-table th:first-child, .week-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #14181f;
+      }
+      .week-table thead th:first-child { background: #11151a; }
+      #weekTableBody tr.total-row td:first-child { background: #1e2127; }
+      .week-table th, .week-table td { padding: 8px 7px; font-size: 11.5px; }
+    }
+
     @media (max-width: 430px) {
       .tab-btn { font-size: 11.5px; padding: 9px 2px; letter-spacing: -0.3px; }
       .week-chart { gap: 8px; padding: 14px 10px 10px; }
@@ -675,7 +688,7 @@
           <span class="sub-hint">괄호는 포토/글/답글</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="week-table">
             <thead>
               <tr>
                 <th>주차</th>
