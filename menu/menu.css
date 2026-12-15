@@ -1451,14 +1451,16 @@ main { display: block; }
   color: var(--gold);
 }
 
-/* "Lasts up to 3 months" — a champagne chip under the one-line description. */
+/* "Lasts up to 3 months" — a champagne chip under the one-line description.
+   Grid, so the Korean line in the foreign modes sits under the text, not beside it. */
 .care-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  column-gap: 9px;
+  row-gap: 1px;
   align-self: flex-start;
   margin-top: 3px;
-  padding: 5px 12px 5px 11px;
+  padding: 6px 12px 6px 11px;
   border: 1px solid var(--hair-gold);
   background: rgba(160, 122, 66, 0.07);
   color: #6b4f27;
@@ -1469,13 +1471,13 @@ main { display: block; }
 }
 .care-badge::before {
   content: "";
-  flex: none;
   width: 5px;
   height: 5px;
+  margin-top: 7px;
   background: var(--gold);
   transform: rotate(45deg);
 }
-.care-badge .ko-in { display: block; }
+.care-badge .ko-in { display: block; grid-column: 2; }
 
 /* 복구케어 has no salon photograph: an espresso plate set in champagne gold
    instead, so it sits in the same grid without looking like a missing image. */
