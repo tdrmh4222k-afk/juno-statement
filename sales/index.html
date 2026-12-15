@@ -90,6 +90,11 @@
       align-items: center;
       gap: 6px;
     }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .header-btn {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -170,7 +175,8 @@
       gap: 4px;
     }
     .tab-btn {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       padding: 9px 10px;
       border: none;
       background: transparent;
@@ -179,6 +185,9 @@
       font-weight: 600;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab-btn.active {
       background: var(--card-bg);
@@ -437,6 +446,130 @@
       white-space: nowrap;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* 월별 비교 */
+    .chart-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .month-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 16px 14px 12px;
+      min-height: 216px;
+    }
+    .chart-col {
+      flex: 1 0 54px;
+      max-width: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .chart-amount {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .chart-track {
+      width: 100%;
+      height: 124px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .chart-bar {
+      width: 100%;
+      background: linear-gradient(180deg, #757d8b, #3b414c);
+      border-radius: 7px 7px 0 0;
+      transition: height 0.3s ease;
+    }
+    .chart-col.is-current .chart-bar {
+      background: linear-gradient(180deg, #f6ecc4, #d4af37 55%, #a9821b);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+    .chart-col.is-current .chart-amount { color: #fff; }
+    .chart-month {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .chart-now {
+      display: block;
+      font-size: 9.5px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .chart-rate {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-empty {
+      padding: 44px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .delta-up { color: #3fb950; font-weight: 700; }
+    .delta-down { color: #f85149; font-weight: 700; }
+    .delta-flat { color: var(--text-muted); }
+    .month-current-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      vertical-align: 1px;
+    }
+    .btn-danger {
+      background: rgba(248, 81, 73, 0.12);
+      color: #f85149;
+      border: 1px solid rgba(248, 81, 73, 0.4);
+    }
+    .month-hint {
+      font-size: 11.5px;
+      color: var(--gold-light);
+      background: var(--gold-bg);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .month-hint[hidden] { display: none; }
+    .month-modal-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -2px;
+      margin-bottom: 10px;
+    }
+    .modal-label-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 430px) {
+      .tab-btn { font-size: 11.5px; padding: 9px 2px; letter-spacing: -0.3px; }
+      .month-chart { gap: 8px; padding: 14px 10px 10px; }
+      .chart-col { flex: 1 0 48px; }
+      .chart-track { height: 112px; }
+    }
   </style>
 </head>
 <body>
@@ -450,7 +583,10 @@
           <span style="color:var(--text-muted); font-size:11px;">(날짜 자동 갱신)</span>
         </div>
       </div>
-      <button class="header-btn" onclick="openTargetModal()">🎯 목표 설정</button>
+      <div class="header-actions">
+        <button class="header-btn" onclick="location.href='./weekly/'">📅 주마감표</button>
+        <button class="header-btn" onclick="openTargetModal()">🎯 목표 설정</button>
+      </div>
     </header>
 
     <!-- KPI Summary -->
@@ -494,8 +630,9 @@
 
     <!-- Tabs -->
     <div class="tab-nav">
-      <button class="tab-btn active" onclick="switchTab('tableTab')">📊 대시보드 표 (오늘 입력)</button>
+      <button class="tab-btn active" onclick="switchTab('tableTab')">📊 대시보드 표</button>
       <button class="tab-btn" onclick="switchTab('reportTab')">📋 단톡방 보고서</button>
+      <button class="tab-btn" onclick="switchTab('compareTab')">📈 월별 비교</button>
     </div>
 
     <!-- 1. Interactive Table Panel -->
@@ -692,6 +829,47 @@
         <button class="btn btn-gold" onclick="selectReportText()">📋 전체 텍스트 선택하기 (길게 눌러 복사)</button>
       </div>
     </div>
+
+    <!-- 3. Monthly Compare Panel -->
+    <div id="compareTab" class="panel">
+      <div class="table-card">
+        <div class="table-title">
+          <span>📈 월별 총매출 비교</span>
+          <span class="sub-hint">누적 기준 · 최고 달 대비</span>
+        </div>
+        <div class="chart-scroll">
+          <div class="month-chart" id="monthChart"></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-title">
+          <span>📊 월별 성과 비교표</span>
+          <span class="sub-hint">전월 대비 증감</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>월</th>
+                <th>총매출</th>
+                <th>전월비</th>
+                <th>미용</th>
+                <th>점판</th>
+                <th>객수</th>
+                <th>달성률</th>
+              </tr>
+            </thead>
+            <tbody id="monthTableBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">기록이 없어요</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" onclick="openMonthModal()">+ 월 기록 추가 / 수정</button>
+      <div class="month-modal-note" style="text-align:center; margin-top:8px;">이번 달은 대시보드 표에 입력하면 자동 저장돼요.</div>
+    </div>
   </div>
 
   <!-- Target Settings Modal -->
@@ -723,6 +901,44 @@
 
   <div id="toast">알림</div>
 
+  <!-- Month Record Modal -->
+  <div class="modal-overlay" id="monthModal">
+    <div class="modal">
+      <h2>📈 월 기록 추가 · 수정</h2>
+      <div class="field-group">
+        <label class="field-label">월</label>
+        <input type="month" id="monthKeyInput" min="2024-01" max="2099-12" onchange="syncMonthModalFields()">
+      </div>
+      <div class="month-hint" id="monthCurrentHint" hidden>이번 달은 대시보드 표에서 입력하면 자동으로 저장돼요. 여기서는 지난 달이나 놓친 달을 채워 주세요.</div>
+      <div class="month-modal-note" id="monthEditNote" hidden>이 달의 기록을 불러왔어요. 고쳐서 저장하면 비교표에 바로 반영됩니다.</div>
+      <div class="modal-label-split">
+        <div class="field-group">
+          <label class="field-label">미용매출 (원)</label>
+          <input type="text" id="monthHairInput" inputmode="numeric" placeholder="0" oninput="formatInputOnly(this)">
+        </div>
+        <div class="field-group">
+          <label class="field-label">점판매출 (원)</label>
+          <input type="text" id="monthRetailInput" inputmode="numeric" placeholder="0" oninput="formatInputOnly(this)">
+        </div>
+      </div>
+      <div class="modal-label-split">
+        <div class="field-group">
+          <label class="field-label">총 객수 (명)</label>
+          <input type="number" id="monthGuestInput" min="0" placeholder="0">
+        </div>
+        <div class="field-group">
+          <label class="field-label">월 목표매출 (원)</label>
+          <input type="text" id="monthTargetInput" inputmode="numeric" placeholder="0" oninput="formatInputOnly(this)">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="closeMonthModal()">취소</button>
+        <button class="btn btn-gold" onclick="saveMonthRecord()">저장</button>
+      </div>
+      <button class="btn btn-danger" id="monthDeleteBtn" style="display:none; margin-top:10px;" onclick="deleteMonthRecord()">이 달 기록 삭제</button>
+    </div>
+  </div>
+
   <script>
     function getTodayInfo() {
       const now = new Date();
@@ -732,18 +948,21 @@
       const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
       const dayName = dayNames[now.getDay()];
       const dateString = `${year}-${String(month).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+      const monthString = `${year}-${String(month).padStart(2, '0')}`;
       const lastDayOfMonth = new Date(year, month, 0).getDate();
       const daysLeft = Math.max(1, lastDayOfMonth - date);
-      return { year, month, date, dayName, dateString, lastDayOfMonth, daysLeft };
+      return { year, month, date, dayName, dateString, monthString, lastDayOfMonth, daysLeft };
     }
 
     const todayInfo = getTodayInfo();
 
     // 12월 14일까지 마감 누적 기준 (오늘 12월 15일 입력은 0부터 새로 시작)
     // 누적 미용 8,740,500 / 점판 464,000 / 총 9,204,500원 · 객수 59명
+    // version 4: 달마다 자동 저장(months) + 월별 비교
     const DEFAULT_DATA = {
-      version: 3,
+      version: 4,
       lastDate: '2026-12-15',
+      currentMonth: '2026-12',
       targets: { total: 30000000, hair: 27000000, retail: 3000000, guest: 150 },
       baseCum: {
         hair: 8740500, retail: 464000,
@@ -754,10 +973,67 @@
         hair: 0, retail: 0,
         grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
         membGen: 0, membUse: 0, countGen: 0, countUse: 0
-      }
+      },
+      months: {}
     };
 
     let appData = loadAndRollData();
+
+    const GRADE_KEYS = ['a', 'c', 's', 'g', 'bp', 'b'];
+
+    function zeroDaily() {
+      return {
+        hair: 0, retail: 0,
+        grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
+        membGen: 0, membUse: 0, countGen: 0, countUse: 0
+      };
+    }
+
+    function zeroCum() {
+      return {
+        hair: 0, retail: 0,
+        grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
+        membGen: 0, membUse: 0, countGen: 0, countUse: 0
+      };
+    }
+
+    // 그 달의 최종 누적 스냅샷 (월별 비교용)
+    function buildMonthSnapshot(data, dateStr) {
+      const b = data.baseCum || zeroCum();
+      const d = data.daily || zeroDaily();
+      const grades = {};
+      let guests = 0;
+      for (const k of GRADE_KEYS) {
+        grades[k] = (b.grades[k] || 0) + (d.grades[k] || 0);
+        guests += grades[k];
+      }
+      const hair = (b.hair || 0) + (d.hair || 0);
+      const retail = (b.retail || 0) + (d.retail || 0);
+      return {
+        hair, retail, total: hair + retail,
+        guests, grades,
+        membGen: (b.membGen || 0) + (d.membGen || 0),
+        membUse: (b.membUse || 0) + (d.membUse || 0),
+        countGen: (b.countGen || 0) + (d.countGen || 0),
+        countUse: (b.countUse || 0) + (d.countUse || 0),
+        targets: JSON.parse(JSON.stringify(data.targets || {})),
+        updatedAt: dateStr || todayInfo.dateString
+      };
+    }
+
+    // 어제 daily를 누적에 합산하고 오늘 칸을 비움
+    function foldDailyIntoBase(data) {
+      data.baseCum.hair += (data.daily.hair || 0);
+      data.baseCum.retail += (data.daily.retail || 0);
+      for (const k of GRADE_KEYS) {
+        data.baseCum.grades[k] = (data.baseCum.grades[k] || 0) + (data.daily.grades[k] || 0);
+      }
+      data.baseCum.membGen += (data.daily.membGen || 0);
+      data.baseCum.membUse += (data.daily.membUse || 0);
+      data.baseCum.countGen += (data.daily.countGen || 0);
+      data.baseCum.countUse += (data.daily.countUse || 0);
+      data.daily = zeroDaily();
+    }
 
     function loadAndRollData() {
       let data = null;
@@ -766,39 +1042,51 @@
         if (saved) data = JSON.parse(saved);
       } catch (e) {}
 
-      if (!data || data.version !== 3) {
+      if (!data || data.version !== 4) {
         data = JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
 
-      // 날짜가 바뀌었으면 어제 daily를 baseCum에 자동 합산하고 오늘 daily는 0으로 비움!
-      if (data.lastDate && data.lastDate !== todayInfo.dateString) {
-        data.baseCum.hair += (data.daily.hair || 0);
-        data.baseCum.retail += (data.daily.retail || 0);
-        for (const k of ['a','c','s','g','bp','b']) {
-          data.baseCum.grades[k] = (data.baseCum.grades[k] || 0) + (data.daily.grades[k] || 0);
-        }
-        data.baseCum.membGen += (data.daily.membGen || 0);
-        data.baseCum.membUse += (data.daily.membUse || 0);
-        data.baseCum.countGen += (data.daily.countGen || 0);
-        data.baseCum.countUse += (data.daily.countUse || 0);
+      applyDateRollover(data, todayInfo.dateString, todayInfo.monthString);
 
-        data.daily = {
-          hair: 0, retail: 0,
-          grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
-          membGen: 0, membUse: 0, countGen: 0, countUse: 0
-        };
-        data.lastDate = todayInfo.dateString;
-        try {
-          localStorage.setItem('salon_sales_data_v2', JSON.stringify(data));
-        } catch (e) {}
+      try {
+        localStorage.setItem('salon_sales_data_v2', JSON.stringify(data));
+      } catch (e) {}
+
+      return data;
+    }
+
+    // 날짜·월 이동 처리 (오늘 날짜를 인자로 받아 테스트 가능하게)
+    function applyDateRollover(data, todayStr, todayMonth) {
+      if (!data.months || typeof data.months !== 'object') data.months = {};
+      if (!data.baseCum) data.baseCum = zeroCum();
+      if (!data.daily) data.daily = zeroDaily();
+      if (!data.currentMonth) data.currentMonth = todayMonth;
+
+      if (data.currentMonth !== todayMonth) {
+        // ① 달이 바뀜: 남은 daily까지 합산해 전달 최종 스냅샷을 확정하고 새 달로 초기화
+        foldDailyIntoBase(data);
+        data.months[data.currentMonth] = buildMonthSnapshot(data, todayStr);
+        data.currentMonth = todayMonth;
+        data.baseCum = zeroCum();
+        data.daily = zeroDaily();
+        data.lastDate = todayStr; // 목표(targets)는 지난 달 목표를 그대로 승계
+      } else if (data.lastDate && data.lastDate !== todayStr) {
+        // ② 같은 달 안에서 날짜만 바뀜: 어제 daily를 누적에 합산하고 오늘 칸은 0으로
+        foldDailyIntoBase(data);
+        data.lastDate = todayStr;
       }
 
+      // 이번 달 스냅샷은 항상 현재 값으로 최신화
+      data.months[todayMonth] = buildMonthSnapshot(data, todayStr);
       return data;
     }
 
     function persistData() {
       try {
         appData.lastDate = todayInfo.dateString;
+        appData.currentMonth = todayInfo.monthString;
+        if (!appData.months || typeof appData.months !== 'object') appData.months = {};
+        appData.months[appData.currentMonth] = buildMonthSnapshot(appData);
         localStorage.setItem('salon_sales_data_v2', JSON.stringify(appData));
       } catch (e) {}
     }
@@ -1014,6 +1302,7 @@
       document.getElementById('tblCountNet').innerText = (countNet >= 0 ? '+' : '') + formatNumber(countNet);
 
       updateReportPreview();
+      renderMonthly();
     }
 
     function buildReportString() {
@@ -1055,6 +1344,194 @@
       if (box) box.innerText = buildReportString();
     }
 
+    /* ---------------- 월별 비교 ---------------- */
+    function formatCompact(num) {
+      const n = Number(num) || 0;
+      if (n >= 100000000) return (n / 100000000).toFixed(n >= 1000000000 ? 0 : 1) + '억';
+      if (n >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만';
+      return formatNumber(n);
+    }
+
+    function monthShortLabel(key) {
+      const parts = String(key).split('-');
+      if (parts.length < 2) return key;
+      return parts[0].slice(2) + '.' + parts[1];
+    }
+
+    function shiftMonthKey(key, delta) {
+      const parts = String(key).split('-');
+      let y = Number(parts[0]);
+      let m = Number(parts[1]);
+      const d = new Date(y, m - 1 + delta, 1);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+
+    function getMonthRows() {
+      const months = appData.months || {};
+      return Object.keys(months).sort().map(key => {
+        const m = months[key] || {};
+        const hair = m.hair || 0;
+        const retail = m.retail || 0;
+        const total = (typeof m.total === 'number') ? m.total : hair + retail;
+        const tTarget = (m.targets && m.targets.total) || 0;
+        let guests = (typeof m.guests === 'number') ? m.guests : null;
+        if (guests === null) {
+          guests = 0;
+          for (const k of GRADE_KEYS) guests += (m.grades && m.grades[k]) || 0;
+        }
+        const rate = tTarget > 0 ? (total / tTarget) * 100 : 0;
+        return { key, hair, retail, total, tTarget, guests, rate };
+      });
+    }
+
+    function renderMonthly() {
+      const chart = document.getElementById('monthChart');
+      const tbody = document.getElementById('monthTableBody');
+      if (!chart || !tbody) return;
+
+      const rows = getMonthRows();
+
+      if (!rows.length) {
+        chart.innerHTML = '<div class="chart-empty">아직 기록된 달이 없어요</div>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">기록이 없어요</td></tr>';
+        return;
+      }
+
+      const maxTotal = Math.max.apply(null, rows.map(r => r.total).concat([1]));
+
+      chart.innerHTML = rows.map(r => {
+        const pct = r.total > 0 ? Math.max(3, Math.round((r.total / maxTotal) * 100)) : 0;
+        const isCurrent = r.key === appData.currentMonth;
+        return '<div class="chart-col' + (isCurrent ? ' is-current' : '') + '">'
+          + '<div class="chart-amount">' + formatCompact(r.total) + '</div>'
+          + '<div class="chart-track"><div class="chart-bar" style="height:' + pct + '%"></div></div>'
+          + '<div class="chart-month">' + monthShortLabel(r.key) + (isCurrent ? '<span class="chart-now">이번 달</span>' : '') + '</div>'
+          + '<div class="chart-rate">' + r.rate.toFixed(1) + '%</div>'
+          + '</div>';
+      }).join('');
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const prev = i > 0 ? rows[i - 1] : null;
+        let delta = '<span class="delta-flat">-</span>';
+        if (prev && prev.total > 0) {
+          const diff = ((r.total - prev.total) / prev.total) * 100;
+          const cls = diff > 0 ? 'delta-up' : (diff < 0 ? 'delta-down' : 'delta-flat');
+          const sign = diff > 0 ? '▲' : (diff < 0 ? '▼' : '-');
+          delta = '<span class="' + cls + '">' + sign + ' ' + Math.abs(diff).toFixed(1) + '%</span>';
+        }
+        const isCurrent = r.key === appData.currentMonth;
+        return '<tr' + (isCurrent ? ' class="total-row"' : '') + ' onclick="openMonthModal(\'' + r.key + '\')" style="cursor:pointer;">'
+          + '<td>' + r.key + (isCurrent ? '<span class="month-current-tag">이번 달</span>' : '') + '</td>'
+          + '<td style="font-weight:700; color:#fff;">' + formatNumber(r.total) + '</td>'
+          + '<td>' + delta + '</td>'
+          + '<td>' + formatNumber(r.hair) + '</td>'
+          + '<td>' + formatNumber(r.retail) + '</td>'
+          + '<td>' + r.guests + '명</td>'
+          + '<td>' + (r.tTarget > 0 ? r.rate.toFixed(1) + '%' : '-') + '</td>'
+          + '</tr>';
+      }).join('');
+    }
+
+    function openMonthModal(key) {
+      const monthKey = key || shiftMonthKey(appData.currentMonth || todayInfo.monthString, -1);
+      document.getElementById('monthKeyInput').value = monthKey;
+      document.getElementById('monthModal').classList.add('open');
+      syncMonthModalFields();
+    }
+
+    function closeMonthModal() {
+      document.getElementById('monthModal').classList.remove('open');
+    }
+
+    function syncMonthModalFields() {
+      const input = document.getElementById('monthKeyInput');
+      const key = input.value;
+      const hint = document.getElementById('monthCurrentHint');
+      const note = document.getElementById('monthEditNote');
+      const delBtn = document.getElementById('monthDeleteBtn');
+      const fields = ['monthHairInput', 'monthRetailInput', 'monthGuestInput', 'monthTargetInput'];
+
+      if (!key) {
+        hint.hidden = true; note.hidden = true; delBtn.style.display = 'none';
+        return;
+      }
+
+      const isCurrent = key === appData.currentMonth;
+      const record = (appData.months || {})[key];
+
+      hint.hidden = !isCurrent;
+      note.hidden = isCurrent || !record;
+      delBtn.style.display = (!isCurrent && record) ? 'block' : 'none';
+
+      fields.forEach(id => { document.getElementById(id).disabled = isCurrent; });
+
+      if (isCurrent) {
+        const cum = getCumTotals();
+        let guests = 0;
+        for (const k of GRADE_KEYS) guests += (cum.grades[k] || 0);
+        document.getElementById('monthHairInput').value = formatNumber(cum.hair);
+        document.getElementById('monthRetailInput').value = formatNumber(cum.retail);
+        document.getElementById('monthGuestInput').value = guests;
+        document.getElementById('monthTargetInput').value = formatNumber(appData.targets.total);
+        return;
+      }
+
+      document.getElementById('monthHairInput').value = record ? formatNumber(record.hair || 0) : '';
+      document.getElementById('monthRetailInput').value = record ? formatNumber(record.retail || 0) : '';
+      document.getElementById('monthGuestInput').value = record ? (record.guests || '') : '';
+      document.getElementById('monthTargetInput').value = record && record.targets && record.targets.total ? formatNumber(record.targets.total) : '';
+    }
+
+    function saveMonthRecord() {
+      const key = document.getElementById('monthKeyInput').value;
+      if (!/^\d{4}-\d{2}$/.test(key)) { showToast('월을 선택해 주세요.'); return; }
+      if (key === appData.currentMonth) { showToast('이번 달은 대시보드 표에서 입력해 주세요.'); return; }
+
+      const hair = parseNumber(document.getElementById('monthHairInput').value);
+      const retail = parseNumber(document.getElementById('monthRetailInput').value);
+      const guests = parseNumber(document.getElementById('monthGuestInput').value);
+      const target = parseNumber(document.getElementById('monthTargetInput').value);
+
+      const existing = (appData.months || {})[key] || {};
+      appData.months[key] = {
+        hair: hair,
+        retail: retail,
+        total: hair + retail,
+        guests: guests,
+        grades: { a: 0, c: 0, s: 0, g: guests, bp: 0, b: 0 },
+        membGen: existing.membGen || 0,
+        membUse: existing.membUse || 0,
+        countGen: existing.countGen || 0,
+        countUse: existing.countUse || 0,
+        targets: {
+          total: target,
+          hair: (existing.targets && existing.targets.hair) || 0,
+          retail: (existing.targets && existing.targets.retail) || 0,
+          guest: (existing.targets && existing.targets.guest) || 0
+        },
+        updatedAt: todayInfo.dateString,
+        manual: true
+      };
+
+      persistData();
+      renderCalculatedValues();
+      closeMonthModal();
+      showToast(key + ' 기록을 저장했어요.');
+    }
+
+    function deleteMonthRecord() {
+      const key = document.getElementById('monthKeyInput').value;
+      if (!key || key === appData.currentMonth) return;
+      if (!confirm(key + ' 기록을 지울까요?')) return;
+      if (appData.months && appData.months[key]) {
+        delete appData.months[key];
+        persistData();
+        renderCalculatedValues();
+        closeMonthModal();
+        showToast(key + ' 기록을 지웠어요.');
+      }
+    }
+
     function selectReportText() {
       const box = document.getElementById('reportPreviewText');
       if (window.getSelection && document.createRange) {
@@ -1074,6 +1551,7 @@
       if (targetBtn) targetBtn.classList.add('active');
       document.getElementById(tabId).classList.add('active');
       if (tabId === 'reportTab') updateReportPreview();
+      if (tabId === 'compareTab') renderMonthly();
     }
 
     function openTargetModal() { document.getElementById('targetModal').classList.add('open'); }
