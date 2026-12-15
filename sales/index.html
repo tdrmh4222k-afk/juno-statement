@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>살롱 매출 대시보드</title>
+
+  <!-- iPad / iPhone Safari: 홈 화면에 추가 → 앱처럼 전체화면 실행 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="살롱 매출">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="준오헤어 명동예술극장점 살롱 매출·객수 대시보드">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card-bg: #161a22;
+      --card-border: #232936;
+      --text-main: #f1f3f7;
+      --text-muted: #8b949e;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-bg: rgba(212, 175, 55, 0.12);
+      --green: #2ea043;
+      --green-bg: rgba(46, 160, 67, 0.15);
+      --blue: #58a6ff;
+      --blue-bg: rgba(88, 166, 255, 0.12);
+      --radius: 14px;
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* standalone(홈 화면 앱)에서 노치·상태바와 겹치지 않도록 안전영역만큼 아래로 내림 */
+      padding: calc(16px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(44px + var(--safe-bottom)) calc(14px + env(safe-area-inset-left, 0px));
+      line-height: 1.45;
+      font-size: 14px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: contain;
+      -webkit-touch-callout: none;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .brand-title {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .date-tag {
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--gold);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* KPI Highlights */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 13px;
+    }
+    .kpi-card.full {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #181d26 0%, #11141b 100%);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.gold { color: var(--gold-light); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub strong { color: var(--gold); }
+
+    .progress-bar {
+      height: 7px;
+      background: #252b36;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 5px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #ffe082);
+      border-radius: 4px;
+      transition: width 0.25s ease;
+    }
+    .progress-fill.blue {
+      background: linear-gradient(90deg, #388bfd, #58a6ff);
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      background: #14171e;
+      border: 1px solid var(--card-border);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--gold);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Tables */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .table-title {
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--card-border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-title span.sub-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: right;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    th {
+      background: rgba(0,0,0,0.25);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: #fff;
+    }
+    tr.total-row {
+      background: rgba(212, 175, 55, 0.08);
+      font-weight: 700;
+    }
+    tr.total-row td {
+      color: var(--gold-light);
+      border-bottom: none;
+    }
+
+    /* Inline editable inputs inside table cells */
+    .cell-input {
+      background: #0d1016;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      width: 100%;
+      min-width: 84px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cell-input:focus {
+      border-color: var(--gold);
+      background: #141923;
+    }
+    .cell-input.grade-cell {
+      min-width: 40px;
+      width: 44px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--green-bg); color: #3fb950; }
+    .badge-gold { background: var(--gold-bg); color: var(--gold); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+
+    /* Base Cum Editor */
+    details.base-editor {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    details.base-editor summary {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .base-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .base-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Report Box */
+    .form-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--card-border);
+    }
+    .form-sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .copy-box {
+      background: #0f1218;
+      border: 1px solid #2d3545;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: JetBrains Mono, -apple-system, monospace;
+      font-size: 13px;
+      color: #e6edf3;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      user-select: all;
+      -webkit-user-select: all;
+      cursor: text;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #aa820a);
+      color: #111;
+    }
+    .btn-secondary {
+      background: #252b37;
+      color: #e6edf3;
+      border: 1px solid #373e4d;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .modal h2 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .field-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .modal input, details.base-editor input {
+      background: #0f1218;
+      border: 1px solid #2d3545;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gold);
+      color: #111;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.25s ease;
+      z-index: 200;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-title">JUNO HAIR · MYEONGDONG</div>
+        <h1 id="pageTitleText">12월 매출 & 객수 대시보드</h1>
+        <div class="date-tag">
+          <span id="currentDateDisplay">오늘 날짜 확인 중...</span>
+          <span style="color:var(--text-muted); font-size:11px;">(날짜 자동 갱신)</span>
+        </div>
+      </div>
+      <button class="header-btn" onclick="openTargetModal()">🎯 목표 설정</button>
+    </header>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card full">
+        <div class="kpi-label">
+          <span>당월 총 매출 달성률</span>
+          <span class="badge badge-gold" id="kpiTargetRateBadge">0% 달성</span>
+        </div>
+        <div class="kpi-val gold" id="kpiTotalSales">0원</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="kpiProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="kpi-sub" id="kpiRemainingSub">계산 중...</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">미용매출 달성률</div>
+        <div class="kpi-val" id="kpiHairRate">0%</div>
+        <div class="kpi-sub" id="kpiHairSub">0 / 0만</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">점판매출 달성률</div>
+        <div class="kpi-val" id="kpiRetailRate">0%</div>
+        <div class="kpi-sub" id="kpiRetailSub">0 / 0만</div>
+      </div>
+
+      <div class="kpi-card full">
+        <div class="kpi-label">
+          <span>누적 고객 객수 (B목표)</span>
+          <span class="badge badge-blue" id="kpiGuestRateBadge">0명 / 0명 (0%)</span>
+        </div>
+        <div class="kpi-val" id="kpiGuestCount">0명 <span style="font-size:13px; font-weight:normal; color:var(--text-muted);">(오늘 +0명)</span></div>
+        <div class="progress-bar">
+          <div class="progress-fill blue" id="kpiGuestProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="kpi-sub" id="kpiGuestRemainingSub">계산 중...</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('tableTab')">📊 대시보드 표 (오늘 입력)</button>
+      <button class="tab-btn" onclick="switchTab('reportTab')">📋 단톡방 보고서</button>
+    </div>
+
+    <!-- 1. Interactive Table Panel -->
+    <div id="tableTab" class="panel active">
+      <!-- 1) 매출 테이블 -->
+      <div class="table-card">
+        <div class="table-title">
+          <span>💰 매출 실적 및 달성률</span>
+          <span class="sub-hint">오늘 칸 입력 → 누적·달성률 자동 합산</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>목표</th>
+                <th style="color:var(--gold-light);">오늘(일) ✏️</th>
+                <th>누적(자동)</th>
+                <th>남은 목표</th>
+                <th>달성률</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>미용매출</td>
+                <td id="tblHairTarget">0</td>
+                <td><input type="text" class="cell-input" id="inDailyHair" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td id="tblHairCum" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblHairRem" style="color:var(--text-muted);">0</td>
+                <td><span class="badge badge-gold" id="tblHairRate">0%</span></td>
+              </tr>
+              <tr>
+                <td>점판매출</td>
+                <td id="tblRetailTarget">0</td>
+                <td><input type="text" class="cell-input" id="inDailyRetail" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td id="tblRetailCum" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblRetailRem" style="color:var(--text-muted);">0</td>
+                <td><span class="badge badge-gold" id="tblRetailRate">0%</span></td>
+              </tr>
+              <tr class="total-row">
+                <td>합계</td>
+                <td id="tblTotalTarget">0</td>
+                <td id="tblTotalDaily">0</td>
+                <td id="tblTotalCum">0</td>
+                <td id="tblTotalRem">0</td>
+                <td><span class="badge badge-green" id="tblTotalRate">0%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2) 객수 테이블 -->
+      <div class="table-card">
+        <div class="table-title">
+          <span>👥 등급별 고객 객수 현황</span>
+          <span class="sub-hint" id="guestTargetLabel">목표: 150명</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>A</th>
+                <th>C</th>
+                <th>S</th>
+                <th>G</th>
+                <th>B+</th>
+                <th>B</th>
+                <th style="color:var(--gold-light);">합계</th>
+                <th>달성률</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>오늘 ✏️</td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyA" min="0" oninput="onNumberCellInput()"></td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyC" min="0" oninput="onNumberCellInput()"></td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyS" min="0" oninput="onNumberCellInput()"></td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyG" min="0" oninput="onNumberCellInput()"></td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyBp" min="0" oninput="onNumberCellInput()"></td>
+                <td><input type="number" class="cell-input grade-cell" id="inDailyB" min="0" oninput="onNumberCellInput()"></td>
+                <td id="tblDailyTotal" style="font-weight:700; color:var(--gold-light);">0명</td>
+                <td>-</td>
+              </tr>
+              <tr class="total-row">
+                <td>누적(자동)</td>
+                <td id="tblCumA">0</td>
+                <td id="tblCumC">0</td>
+                <td id="tblCumS">0</td>
+                <td id="tblCumG">0</td>
+                <td id="tblCumBp">0</td>
+                <td id="tblCumB">0</td>
+                <td id="tblCumTotal">0명</td>
+                <td><span class="badge badge-blue" id="tblGuestRate">0%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3) 회원권/횟수권 테이블 -->
+      <div class="table-card">
+        <div class="table-title">
+          <span>🎟️ 프리미엄 회원권 · 횟수권</span>
+          <span class="sub-hint">오늘 입력 → 누적 자동 합산</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th style="color:var(--gold-light);">일 발생 ✏️</th>
+                <th style="color:var(--gold-light);">일 소진 ✏️</th>
+                <th>누적 발생</th>
+                <th>누적 소진</th>
+                <th>순잔여</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>회원권</td>
+                <td><input type="text" class="cell-input" id="inDailyMembGen" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td><input type="text" class="cell-input" id="inDailyMembUse" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td id="tblMembCumGen" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblMembCumUse" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblMembNet" style="color:#3fb950; font-weight:700;">0</td>
+              </tr>
+              <tr>
+                <td>횟수권</td>
+                <td><input type="text" class="cell-input" id="inDailyCountGen" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td><input type="text" class="cell-input" id="inDailyCountUse" inputmode="numeric" placeholder="0" oninput="onMoneyCellInput(this)"></td>
+                <td id="tblCountCumGen" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblCountCumUse" style="font-weight:700; color:#fff;">0</td>
+                <td id="tblCountNet">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 전날까지 누적 수정 (필요 시) -->
+      <details class="base-editor">
+        <summary>⚙️ 전날까지 누적 기준값 수정 (날짜 바뀌면 어제치가 자동 합산돼요)</summary>
+        <div class="base-grid">
+          <div class="field-group">
+            <label class="field-label">전날까지 미용매출</label>
+            <input type="text" id="inBaseHair" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+          <div class="field-group">
+            <label class="field-label">전날까지 점판매출</label>
+            <input type="text" id="inBaseRetail" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:8px;">
+          <label class="field-label">전날까지 등급별 객수 (A / C / S / G / B+ / B)</label>
+          <div class="base-grid-6">
+            <input type="number" id="inBaseA" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+            <input type="number" id="inBaseC" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+            <input type="number" id="inBaseS" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+            <input type="number" id="inBaseG" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+            <input type="number" id="inBaseBp" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+            <input type="number" id="inBaseB" min="0" style="text-align:center;" oninput="onBaseNumberInput()">
+          </div>
+        </div>
+        <div class="base-grid">
+          <div class="field-group">
+            <label class="field-label">전날까지 회원권 발생</label>
+            <input type="text" id="inBaseMembGen" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+          <div class="field-group">
+            <label class="field-label">전날까지 회원권 소진</label>
+            <input type="text" id="inBaseMembUse" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+        </div>
+        <div class="base-grid">
+          <div class="field-group">
+            <label class="field-label">전날까지 횟수권 발생</label>
+            <input type="text" id="inBaseCountGen" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+          <div class="field-group">
+            <label class="field-label">전날까지 횟수권 소진</label>
+            <input type="text" id="inBaseCountUse" inputmode="numeric" oninput="onBaseMoneyInput(this)">
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- 2. Report Panel -->
+    <div id="reportTab" class="panel">
+      <div class="form-section">
+        <div class="form-sec-title">📢 단톡방 일일 마감 보고 양식</div>
+        <div class="copy-box" id="reportPreviewText" onclick="selectReportText()"></div>
+        <button class="btn btn-gold" onclick="selectReportText()">📋 전체 텍스트 선택하기 (길게 눌러 복사)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Target Settings Modal -->
+  <div class="modal-overlay" id="targetModal">
+    <div class="modal">
+      <h2>🎯 월 목표 설정</h2>
+      <div class="field-group">
+        <label class="field-label">전체 목표 매출 (원)</label>
+        <input type="text" id="settingTargetTotal" inputmode="numeric" oninput="formatInputOnly(this)">
+      </div>
+      <div class="field-group">
+        <label class="field-label">미용매출 목표 (원)</label>
+        <input type="text" id="settingTargetHair" inputmode="numeric" oninput="formatInputOnly(this)">
+      </div>
+      <div class="field-group">
+        <label class="field-label">점판매출 목표 (원)</label>
+        <input type="text" id="settingTargetRetail" inputmode="numeric" oninput="formatInputOnly(this)">
+      </div>
+      <div class="field-group">
+        <label class="field-label">고객 객수 목표 (B목표, 명)</label>
+        <input type="number" id="settingTargetGuest" min="0">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="closeTargetModal()">취소</button>
+        <button class="btn btn-gold" onclick="saveTargetSettings()">적용하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">알림</div>
+
+  <script>
+    function getTodayInfo() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const date = now.getDate();
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayName = dayNames[now.getDay()];
+      const dateString = `${year}-${String(month).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+      const lastDayOfMonth = new Date(year, month, 0).getDate();
+      const daysLeft = Math.max(1, lastDayOfMonth - date);
+      return { year, month, date, dayName, dateString, lastDayOfMonth, daysLeft };
+    }
+
+    const todayInfo = getTodayInfo();
+
+    // 12월 14일까지 기본 누적 + 12월 15일 오늘 입력값 = 총 누적 8,740,500 / 464,000 / 59명
+    const DEFAULT_DATA = {
+      version: 2,
+      lastDate: '2026-12-15',
+      targets: { total: 30000000, hair: 27000000, retail: 3000000, guest: 150 },
+      baseCum: {
+        hair: 8241000, retail: 464000,
+        grades: { a: 0, c: 2, s: 8, g: 42, bp: 0, b: 2 },
+        membGen: 0, membUse: 0, countGen: 0, countUse: 0
+      },
+      daily: {
+        hair: 499500, retail: 0,
+        grades: { a: 0, c: 0, s: 1, g: 4, bp: 0, b: 0 },
+        membGen: 500000, membUse: 45000, countGen: 0, countUse: 0
+      }
+    };
+
+    let appData = loadAndRollData();
+
+    function loadAndRollData() {
+      let data = null;
+      try {
+        const saved = localStorage.getItem('salon_sales_data_v2');
+        if (saved) data = JSON.parse(saved);
+      } catch (e) {}
+
+      if (!data || data.version !== 2) {
+        data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      // 날짜가 바뀌었으면 어제 daily를 baseCum에 자동 합산하고 오늘 daily는 0으로 비움!
+      if (data.lastDate && data.lastDate !== todayInfo.dateString) {
+        data.baseCum.hair += (data.daily.hair || 0);
+        data.baseCum.retail += (data.daily.retail || 0);
+        for (const k of ['a','c','s','g','bp','b']) {
+          data.baseCum.grades[k] = (data.baseCum.grades[k] || 0) + (data.daily.grades[k] || 0);
+        }
+        data.baseCum.membGen += (data.daily.membGen || 0);
+        data.baseCum.membUse += (data.daily.membUse || 0);
+        data.baseCum.countGen += (data.daily.countGen || 0);
+        data.baseCum.countUse += (data.daily.countUse || 0);
+
+        data.daily = {
+          hair: 0, retail: 0,
+          grades: { a: 0, c: 0, s: 0, g: 0, bp: 0, b: 0 },
+          membGen: 0, membUse: 0, countGen: 0, countUse: 0
+        };
+        data.lastDate = todayInfo.dateString;
+        try {
+          localStorage.setItem('salon_sales_data_v2', JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      return data;
+    }
+
+    function persistData() {
+      try {
+        appData.lastDate = todayInfo.dateString;
+        localStorage.setItem('salon_sales_data_v2', JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function formatNumber(num) {
+      return (Number(num) || 0).toLocaleString('ko-KR');
+    }
+
+    function parseNumber(str) {
+      if (typeof str === 'number') return str;
+      return Number(String(str).replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function formatInputOnly(el) {
+      const val = parseNumber(el.value);
+      el.value = val ? val.toLocaleString('ko-KR') : '';
+    }
+
+    function onMoneyCellInput(el) {
+      formatInputOnly(el);
+      readCellsAndCalculate();
+    }
+
+    function onNumberCellInput() {
+      readCellsAndCalculate();
+    }
+
+    function onBaseMoneyInput(el) {
+      formatInputOnly(el);
+      readBaseCellsAndCalculate();
+    }
+
+    function onBaseNumberInput() {
+      readBaseCellsAndCalculate();
+    }
+
+    function populateCells() {
+      document.getElementById('settingTargetTotal').value = formatNumber(appData.targets.total);
+      document.getElementById('settingTargetHair').value = formatNumber(appData.targets.hair);
+      document.getElementById('settingTargetRetail').value = formatNumber(appData.targets.retail);
+      document.getElementById('settingTargetGuest').value = appData.targets.guest;
+
+      // Daily
+      document.getElementById('inDailyHair').value = appData.daily.hair ? formatNumber(appData.daily.hair) : '';
+      document.getElementById('inDailyRetail').value = appData.daily.retail ? formatNumber(appData.daily.retail) : '';
+      document.getElementById('inDailyA').value = appData.daily.grades.a;
+      document.getElementById('inDailyC').value = appData.daily.grades.c;
+      document.getElementById('inDailyS').value = appData.daily.grades.s;
+      document.getElementById('inDailyG').value = appData.daily.grades.g;
+      document.getElementById('inDailyBp').value = appData.daily.grades.bp;
+      document.getElementById('inDailyB').value = appData.daily.grades.b;
+      document.getElementById('inDailyMembGen').value = appData.daily.membGen ? formatNumber(appData.daily.membGen) : '';
+      document.getElementById('inDailyMembUse').value = appData.daily.membUse ? formatNumber(appData.daily.membUse) : '';
+      document.getElementById('inDailyCountGen').value = appData.daily.countGen ? formatNumber(appData.daily.countGen) : '';
+      document.getElementById('inDailyCountUse').value = appData.daily.countUse ? formatNumber(appData.daily.countUse) : '';
+
+      // BaseCum
+      document.getElementById('inBaseHair').value = formatNumber(appData.baseCum.hair);
+      document.getElementById('inBaseRetail').value = formatNumber(appData.baseCum.retail);
+      document.getElementById('inBaseA').value = appData.baseCum.grades.a;
+      document.getElementById('inBaseC').value = appData.baseCum.grades.c;
+      document.getElementById('inBaseS').value = appData.baseCum.grades.s;
+      document.getElementById('inBaseG').value = appData.baseCum.grades.g;
+      document.getElementById('inBaseBp').value = appData.baseCum.grades.bp;
+      document.getElementById('inBaseB').value = appData.baseCum.grades.b;
+      document.getElementById('inBaseMembGen').value = formatNumber(appData.baseCum.membGen);
+      document.getElementById('inBaseMembUse').value = formatNumber(appData.baseCum.membUse);
+      document.getElementById('inBaseCountGen').value = formatNumber(appData.baseCum.countGen);
+      document.getElementById('inBaseCountUse').value = formatNumber(appData.baseCum.countUse);
+    }
+
+    function readCellsAndCalculate() {
+      appData.daily.hair = parseNumber(document.getElementById('inDailyHair').value);
+      appData.daily.retail = parseNumber(document.getElementById('inDailyRetail').value);
+      appData.daily.grades = {
+        a: parseNumber(document.getElementById('inDailyA').value),
+        c: parseNumber(document.getElementById('inDailyC').value),
+        s: parseNumber(document.getElementById('inDailyS').value),
+        g: parseNumber(document.getElementById('inDailyG').value),
+        bp: parseNumber(document.getElementById('inDailyBp').value),
+        b: parseNumber(document.getElementById('inDailyB').value)
+      };
+      appData.daily.membGen = parseNumber(document.getElementById('inDailyMembGen').value);
+      appData.daily.membUse = parseNumber(document.getElementById('inDailyMembUse').value);
+      appData.daily.countGen = parseNumber(document.getElementById('inDailyCountGen').value);
+      appData.daily.countUse = parseNumber(document.getElementById('inDailyCountUse').value);
+
+      persistData();
+      renderCalculatedValues();
+    }
+
+    function readBaseCellsAndCalculate() {
+      appData.baseCum.hair = parseNumber(document.getElementById('inBaseHair').value);
+      appData.baseCum.retail = parseNumber(document.getElementById('inBaseRetail').value);
+      appData.baseCum.grades = {
+        a: parseNumber(document.getElementById('inBaseA').value),
+        c: parseNumber(document.getElementById('inBaseC').value),
+        s: parseNumber(document.getElementById('inBaseS').value),
+        g: parseNumber(document.getElementById('inBaseG').value),
+        bp: parseNumber(document.getElementById('inBaseBp').value),
+        b: parseNumber(document.getElementById('inBaseB').value)
+      };
+      appData.baseCum.membGen = parseNumber(document.getElementById('inBaseMembGen').value);
+      appData.baseCum.membUse = parseNumber(document.getElementById('inBaseMembUse').value);
+      appData.baseCum.countGen = parseNumber(document.getElementById('inBaseCountGen').value);
+      appData.baseCum.countUse = parseNumber(document.getElementById('inBaseCountUse').value);
+
+      persistData();
+      renderCalculatedValues();
+    }
+
+    function getCumTotals() {
+      return {
+        hair: (appData.baseCum.hair || 0) + (appData.daily.hair || 0),
+        retail: (appData.baseCum.retail || 0) + (appData.daily.retail || 0),
+        grades: {
+          a: (appData.baseCum.grades.a || 0) + (appData.daily.grades.a || 0),
+          c: (appData.baseCum.grades.c || 0) + (appData.daily.grades.c || 0),
+          s: (appData.baseCum.grades.s || 0) + (appData.daily.grades.s || 0),
+          g: (appData.baseCum.grades.g || 0) + (appData.daily.grades.g || 0),
+          bp: (appData.baseCum.grades.bp || 0) + (appData.daily.grades.bp || 0),
+          b: (appData.baseCum.grades.b || 0) + (appData.daily.grades.b || 0)
+        },
+        membGen: (appData.baseCum.membGen || 0) + (appData.daily.membGen || 0),
+        membUse: (appData.baseCum.membUse || 0) + (appData.daily.membUse || 0),
+        countGen: (appData.baseCum.countGen || 0) + (appData.daily.countGen || 0),
+        countUse: (appData.baseCum.countUse || 0) + (appData.daily.countUse || 0)
+      };
+    }
+
+    function renderCalculatedValues() {
+      const cum = getCumTotals();
+      const totalDaily = appData.daily.hair + appData.daily.retail;
+      const totalCum = cum.hair + cum.retail;
+      const totalTarget = appData.targets.total;
+      const hairTarget = appData.targets.hair;
+      const retailTarget = appData.targets.retail;
+
+      const remHair = Math.max(0, hairTarget - cum.hair);
+      const remRetail = Math.max(0, retailTarget - cum.retail);
+      const remTotal = Math.max(0, totalTarget - totalCum);
+
+      const hairRate = hairTarget > 0 ? ((cum.hair / hairTarget) * 100).toFixed(1) : '0.0';
+      const retailRate = retailTarget > 0 ? ((cum.retail / retailTarget) * 100).toFixed(1) : '0.0';
+      const totalRate = totalTarget > 0 ? ((totalCum / totalTarget) * 100).toFixed(1) : '0.0';
+
+      const dailyGuestSum = Object.values(appData.daily.grades).reduce((a, b) => a + b, 0);
+      const cumGuestSum = Object.values(cum.grades).reduce((a, b) => a + b, 0);
+      const guestTarget = appData.targets.guest;
+      const remGuest = Math.max(0, guestTarget - cumGuestSum);
+      const guestRate = guestTarget > 0 ? ((cumGuestSum / guestTarget) * 100).toFixed(1) : '0.0';
+
+      const daysLeft = todayInfo.daysLeft;
+      const dailyReqSales = Math.round(remTotal / daysLeft);
+
+      document.getElementById('pageTitleText').innerText = `${todayInfo.month}월 매출 & 객수 대시보드`;
+      document.getElementById('currentDateDisplay').innerText = `${todayInfo.year}년 ${todayInfo.month}월 ${todayInfo.date}일 (${todayInfo.dayName}) 기준`;
+
+      document.getElementById('kpiTotalSales').innerText = formatNumber(totalCum) + '원';
+      document.getElementById('kpiTargetRateBadge').innerText = totalRate + '% 달성';
+      document.getElementById('kpiProgressBar').style.width = Math.min(100, parseFloat(totalRate)) + '%';
+      document.getElementById('kpiRemainingSub').innerHTML = `목표 ${formatNumber(totalTarget)}원 중 <strong>남은 금액 ${formatNumber(remTotal)}원</strong> (잔여 ${daysLeft}일 · 일평균 ${formatNumber(dailyReqSales)}원)`;
+
+      document.getElementById('kpiHairRate').innerText = hairRate + '%';
+      document.getElementById('kpiHairSub').innerText = `${formatNumber(cum.hair)} / ${(hairTarget/10000).toFixed(0)}만`;
+
+      document.getElementById('kpiRetailRate').innerText = retailRate + '%';
+      document.getElementById('kpiRetailSub').innerText = `${formatNumber(cum.retail)} / ${(retailTarget/10000).toFixed(0)}만`;
+
+      document.getElementById('kpiGuestRateBadge').innerText = `${cumGuestSum}명 / ${guestTarget}명 (${guestRate}%)`;
+      document.getElementById('kpiGuestCount').innerHTML = `${cumGuestSum}명 <span style="font-size:13px; font-weight:normal; color:var(--text-muted);">(오늘 +${dailyGuestSum}명)</span>`;
+      document.getElementById('kpiGuestProgressBar').style.width = Math.min(100, parseFloat(guestRate)) + '%';
+      document.getElementById('kpiGuestRemainingSub').innerHTML = `목표 ${guestTarget}명 달성까지 <strong>남은 고객 ${remGuest}명</strong>`;
+
+      // Sales Table
+      document.getElementById('tblHairTarget').innerText = formatNumber(hairTarget);
+      document.getElementById('tblHairCum').innerText = formatNumber(cum.hair);
+      document.getElementById('tblHairRem').innerText = formatNumber(remHair);
+      document.getElementById('tblHairRate').innerText = hairRate + '%';
+
+      document.getElementById('tblRetailTarget').innerText = formatNumber(retailTarget);
+      document.getElementById('tblRetailCum').innerText = formatNumber(cum.retail);
+      document.getElementById('tblRetailRem').innerText = formatNumber(remRetail);
+      document.getElementById('tblRetailRate').innerText = retailRate + '%';
+
+      document.getElementById('tblTotalTarget').innerText = formatNumber(totalTarget);
+      document.getElementById('tblTotalDaily').innerText = formatNumber(totalDaily);
+      document.getElementById('tblTotalCum').innerText = formatNumber(totalCum);
+      document.getElementById('tblTotalRem').innerText = formatNumber(remTotal);
+      document.getElementById('tblTotalRate').innerText = totalRate + '%';
+
+      // Guest Table
+      document.getElementById('guestTargetLabel').innerText = `목표: ${guestTarget}명`;
+      document.getElementById('tblDailyTotal').innerText = dailyGuestSum + '명';
+      document.getElementById('tblCumA').innerText = cum.grades.a;
+      document.getElementById('tblCumC').innerText = cum.grades.c;
+      document.getElementById('tblCumS').innerText = cum.grades.s;
+      document.getElementById('tblCumG').innerText = cum.grades.g;
+      document.getElementById('tblCumBp').innerText = cum.grades.bp;
+      document.getElementById('tblCumB').innerText = cum.grades.b;
+      document.getElementById('tblCumTotal').innerText = cumGuestSum + '명';
+      document.getElementById('tblGuestRate').innerText = guestRate + '%';
+
+      // Membership Table
+      document.getElementById('tblMembCumGen').innerText = formatNumber(cum.membGen);
+      document.getElementById('tblMembCumUse').innerText = formatNumber(cum.membUse);
+      const membNet = cum.membGen - cum.membUse;
+      document.getElementById('tblMembNet').innerText = (membNet >= 0 ? '+' : '') + formatNumber(membNet);
+
+      document.getElementById('tblCountCumGen').innerText = formatNumber(cum.countGen);
+      document.getElementById('tblCountCumUse').innerText = formatNumber(cum.countUse);
+      const countNet = cum.countGen - cum.countUse;
+      document.getElementById('tblCountNet').innerText = (countNet >= 0 ? '+' : '') + formatNumber(countNet);
+
+      updateReportPreview();
+    }
+
+    function buildReportString() {
+      const cum = getCumTotals();
+      const gD = appData.daily.grades;
+      const gC = cum.grades;
+      const cumGuestSum = Object.values(gC).reduce((a, b) => a + b, 0);
+      const totalCum = cum.hair + cum.retail;
+      const remHair = Math.max(0, appData.targets.hair - cum.hair);
+      const remRetail = Math.max(0, appData.targets.retail - cum.retail);
+      const totalRate = appData.targets.total > 0 ? ((totalCum / appData.targets.total) * 100).toFixed(1) : '0';
+
+      return `${todayInfo.month}월 목표 : ${(appData.targets.total/10000).toLocaleString('ko-KR')}만원
+미용매출 - ${(appData.targets.hair/10000).toLocaleString('ko-KR')}만원
+점판목표 - ${(appData.targets.retail/10000).toLocaleString('ko-KR')}만원
+
+일 A ${gD.a} / C ${gD.c}/ S ${gD.s}/ G ${gD.g} / B+ ${gD.bp} / B ${gD.b} / B목표:${appData.targets.guest} 명
+누 A ${gC.a} / C ${gC.c}/ S ${gC.s} / G ${gC.g}/ B+ ${gC.bp} / B ${gC.b} / 총 ${cumGuestSum}명
+
+일 (미용매출 / 점판매출)
+ - ${formatNumber(appData.daily.hair)}원 / ${formatNumber(appData.daily.retail)}원
+누 (미용매출 / 점판매출)
+ - ${formatNumber(cum.hair)}원 / ${formatNumber(cum.retail)}원
+남은 목표매출
+ - ${formatNumber(remHair)}원 / ${formatNumber(remRetail)}원
+
+달성률 - ${totalRate}%
+
+프리미엄회원권 발생/소진
+일 - ${formatNumber(appData.daily.membGen)}원 / ${formatNumber(appData.daily.membUse)}원
+누 - ${formatNumber(cum.membGen)}원 / ${formatNumber(cum.membUse)}원
+프리미엄횟수권 발생/소진
+일 - ${formatNumber(appData.daily.countGen)} / ${formatNumber(appData.daily.countUse)}
+누 - ${formatNumber(cum.countGen)} / ${formatNumber(cum.countUse)}원`;
+    }
+
+    function updateReportPreview() {
+      const box = document.getElementById('reportPreviewText');
+      if (box) box.innerText = buildReportString();
+    }
+
+    function selectReportText() {
+      const box = document.getElementById('reportPreviewText');
+      if (window.getSelection && document.createRange) {
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      showToast('텍스트가 전체 선택되었어요! 길게 눌러 복사하세요.');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (targetBtn) targetBtn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'reportTab') updateReportPreview();
+    }
+
+    function openTargetModal() { document.getElementById('targetModal').classList.add('open'); }
+    function closeTargetModal() { document.getElementById('targetModal').classList.remove('open'); }
+    function saveTargetSettings() {
+      appData.targets.total = parseNumber(document.getElementById('settingTargetTotal').value);
+      appData.targets.hair = parseNumber(document.getElementById('settingTargetHair').value);
+      appData.targets.retail = parseNumber(document.getElementById('settingTargetRetail').value);
+      appData.targets.guest = parseNumber(document.getElementById('settingTargetGuest').value);
+      persistData();
+      renderCalculatedValues();
+      closeTargetModal();
+      showToast('목표가 변경되었어요.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    populateCells();
+    renderCalculatedValues();
+  </script>
+</body>
+</html>
