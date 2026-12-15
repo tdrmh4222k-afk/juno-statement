@@ -526,6 +526,7 @@
     .delta-up { color: #3fb950; font-weight: 700; }
     .delta-down { color: #f85149; font-weight: 700; }
     .delta-flat { color: var(--text-muted); }
+    .month-short { display: none; }
     .month-current-tag {
       display: inline-block;
       margin-left: 5px;
@@ -577,6 +578,8 @@
       #monthTableBody tr.total-row td:first-child { background: #1e2127; }
       .month-table th, .month-table td { padding: 8px 6px; font-size: 11.5px; }
       .month-table .month-current-tag { display: none; }
+      .month-full { display: none; }
+      .month-short { display: inline; }
     }
 
     @media (max-width: 430px) {
@@ -1437,7 +1440,7 @@
         }
         const isCurrent = r.key === appData.currentMonth;
         return '<tr' + (isCurrent ? ' class="total-row"' : '') + ' onclick="openMonthModal(\'' + r.key + '\')" style="cursor:pointer;">'
-          + '<td>' + r.key + (isCurrent ? '<span class="month-current-tag">이번 달</span>' : '') + '</td>'
+          + '<td><span class="month-full">' + r.key + '</span><span class="month-short">' + monthShortLabel(r.key) + '</span>' + (isCurrent ? '<span class="month-current-tag">이번 달</span>' : '') + '</td>'
           + '<td style="font-weight:700; color:#fff;">' + formatNumber(r.total) + '</td>'
           + '<td>' + delta + '</td>'
           + '<td>' + formatNumber(r.hair) + '</td>'
