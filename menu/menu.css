@@ -1574,10 +1574,12 @@ main { display: block; }
   color: rgba(214, 188, 144, 0.7);
   white-space: nowrap;
 }
-/* Four cards across makes the plate narrow: the foot line steps out there and
-   keeps the mark and its rules centred. */
+/* Four cards across makes the plate narrow: it keeps the mark alone, so the
+   number badge above it has room and the type stays clear of the frame. */
 @media (min-width: 1001px) {
-  .mp-f { display: none; }
+  .mp-k,
+  .mp-f,
+  .mp-rule--low { display: none; }
 }
 .care-hint::after {
   content: "\2192";

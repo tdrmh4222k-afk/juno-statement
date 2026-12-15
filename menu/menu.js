@@ -679,8 +679,8 @@
     var ui = UI[lang] || UI.ko;
     var priceRow = el('div', 'care-price-row');
     priceRow.appendChild(el('span', 'care-price', c.price));
-    var note = isType ? ui.priceFrom : c.priceNote;
-    if (note) priceRow.appendChild(el('span', 'care-price-note', note));
+    /* The card states the from-price only; lengths and durations are in the sheet. */
+    if (c.priceNote && !isType) priceRow.appendChild(el('span', 'care-price-note', c.priceNote));
     body.appendChild(priceRow);
 
     body.appendChild(el('span', 'care-hint', ui.detail));
