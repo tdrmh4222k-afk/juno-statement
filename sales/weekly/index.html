@@ -717,6 +717,7 @@
     'use strict';
 
     var STORAGE_KEY = 'salon_weekly_data_v1';
+    var DATA_VERSION = 2;              // 2부터 주는 월~일
     var SALON_NAME = '박사무엘';
     var GRADE_ORDER = ['a', 'g', 's', 'c', 'b', 'bp'];
     var GRADE_LABEL = { a: 'A', g: 'G', s: 'S', c: 'C', b: 'B', bp: 'B+' };
@@ -729,24 +730,32 @@
     }
     function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
 
-    // 주는 화요일 ~ 월요일 (예: 2026-12-15 ~ 2026-12-21)
+    // 주는 월요일 ~ 일요일 (예: 2026-12-14 ~ 2026-12-20)
     function weekStartOf(date) {
       var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      var dow = d.getDay();              // 0=일 … 2=화
-      var back = (dow - 2 + 7) % 7;
+      var dow = d.getDay();              // 0=일 … 6=토
+      var back = (dow + 6) % 7;          // 그 주 월요일까지 되돌아갈 일수
       return addDays(d, -back);
     }
 
     function weekInfo(startStr) {
       var start = parseYmd(startStr);
       var end = addDays(start, 6);
-      var n = Math.floor((start.getDate() - 1) / 7) + 1;
+      // 그 달 1일이 들어 있는 주(월~일)를 1주차로 센다. 주가 달을 넘어가면 새 달 1주차.
+      var labelYear = start.getFullYear(), labelMonth = start.getMonth(), n;
+      if (end.getMonth() !== labelMonth || end.getFullYear() !== labelYear) {
+        labelYear = end.getFullYear(); labelMonth = end.getMonth(); n = 1;
+      } else {
+        var firstOfMonth = new Date(labelYear, labelMonth, 1);
+        var firstWeekMonday = addDays(firstOfMonth, -((firstOfMonth.getDay() + 6) % 7));
+        n = Math.round((start - firstWeekMonday) / 604800000) + 1;
+      }
       return {
         key: startStr,
         start: start,
         end: end,
         endStr: ymd(end),
-        label: start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월 ' + n + '주차',
+        label: labelYear + '년 ' + (labelMonth + 1) + '월 ' + n + '주차',
         shortLabel: (start.getMonth() + 1) + '/' + start.getDate(),
         range: (start.getMonth() + 1) + '/' + start.getDate() + '~' + (end.getMonth() + 1) + '/' + end.getDate(),
         rangeLong: start.getFullYear() + '.' + pad2(start.getMonth() + 1) + '.' + pad2(start.getDate())
@@ -807,23 +816,47 @@
       return out;
     }
 
+    // 예전(화~월) 주차 키를 그 주가 시작하는 월요일 키로 옮긴다. 기록이 있는 쪽을 남긴다.
+    function migrateWeeksToMonday(weeks) {
+      var out = {};
+      Object.keys(weeks).sort().forEach(function (k) {
+        var rec = weeks[k];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) { out[k] = rec; return; }
+        var nk = ymd(weekStartOf(parseYmd(k)));
+        if (!out[nk] || !hasContent(out[nk])) out[nk] = rec;
+      });
+      return out;
+    }
+
     function loadData() {
-      var data = null;
+      var data = null, raw = null;
       try {
-        var raw = localStorage.getItem(STORAGE_KEY);
+        raw = localStorage.getItem(STORAGE_KEY);
         if (raw) data = JSON.parse(raw);
       } catch (e) { data = null; }
-      if (!data || typeof data !== 'object' || data.version !== 1) {
-        data = { version: 1, seeded: false, weeks: {} };
+      if (!data || typeof data !== 'object') {
+        data = { version: DATA_VERSION, weekStart: 1, seeded: false, weeks: {} };
       }
       if (!data.weeks || typeof data.weeks !== 'object') data.weeks = {};
+
+      if (data.weekStart !== 1) {
+        // 지우지 않고 원본은 따로 백업해 두고, 주차 키만 월~일 기준으로 옮긴다.
+        try {
+          if (raw && !localStorage.getItem(STORAGE_KEY + '_before_monday')) {
+            localStorage.setItem(STORAGE_KEY + '_before_monday', raw);
+          }
+        } catch (e) {}
+        data.weeks = migrateWeeksToMonday(data.weeks);
+        data.weekStart = 1;
+      }
+      data.version = DATA_VERSION;
 
       if (!data.seeded) {
         var lastKey = ymd(addDays(weekStartOf(TODAY), -7));
         if (!data.weeks[lastKey]) data.weeks[lastKey] = normalizeRecord(SEED_LAST_WEEK);
         data.seeded = true;
-        saveData(data);
       }
+      saveData(data);
       return data;
     }
 
