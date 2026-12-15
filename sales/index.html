@@ -447,6 +447,62 @@
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* 📸 마감표 이미지 공유 / 저장 */
+    .btn-stamp {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18);
+    }
+    .btn-stamp:active { transform: scale(0.99); }
+    .btn-stamp[disabled] { opacity: 0.65; }
+    .modal.modal-image {
+      max-width: 560px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .modal.modal-image h2 { margin-bottom: 12px; }
+    .img-preview-wrap {
+      background: #0a0c10;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    #closingImagePreview {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      /* 길게 눌러 '사진에 저장'이 되도록 body의 touch-callout 해제를 되돌림 */
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    .img-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 10px 0 0;
+      line-height: 1.45;
+    }
+    .img-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      flex: 0 0 auto;
+    }
+
     /* 월별 비교 */
     .chart-scroll {
       overflow-x: auto;
@@ -645,6 +701,9 @@
         <div class="kpi-sub" id="kpiGuestRemainingSub">계산 중...</div>
       </div>
     </div>
+
+    <!-- 📸 마감표 이미지 공유 / 저장 -->
+    <button class="btn btn-gold btn-stamp" id="stampBtn" onclick="openClosingImage()">📸 마감표 이미지 공유 / 저장</button>
 
     <!-- Tabs -->
     <div class="tab-nav">
@@ -918,6 +977,22 @@
   </div>
 
   <div id="toast">알림</div>
+
+  <!-- 📸 마감표 이미지 미리보기 모달 -->
+  <div class="modal-overlay" id="closingImageModal" onclick="if (event.target === this) closeClosingImage()">
+    <div class="modal modal-image">
+      <h2>📸 마감표 이미지</h2>
+      <div class="img-preview-wrap">
+        <img id="closingImagePreview" alt="일매출 마감표 이미지">
+      </div>
+      <div class="img-hint">이미지를 길게 눌러 <strong style="color:var(--gold-light);">‘사진에 저장’</strong>할 수도 있어요.</div>
+      <div class="img-actions">
+        <button class="btn btn-gold" id="closingShareBtn" onclick="shareClosingImage()">📤 바로 공유하기 (카톡/전송)</button>
+        <button class="btn btn-secondary" id="closingSaveBtn" onclick="saveClosingImage()">💾 이미지 저장</button>
+        <button class="btn btn-secondary" onclick="closeClosingImage()">닫기</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Month Record Modal -->
   <div class="modal-overlay" id="monthModal">
@@ -1591,6 +1666,443 @@
       toast.innerText = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* ---------------- 📸 마감표 이미지 (Canvas 2D · 2배 해상도, CDN 의존 없음) ---------------- */
+    const CLOSING_IMG = { W: 720, SCALE: 2, PAD: 24 };
+    const CLOSING_FONT_STACK = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif';
+    const closingImageState = { url: '', file: null, blob: null };
+    let closingImageBusy = false;
+
+    function cFont(weight, size) { return weight + ' ' + size + 'px ' + CLOSING_FONT_STACK; }
+
+    function cRoundRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function cSpaced(ctx, text, x, y, spacing) {
+      let cx = x;
+      Array.from(text).forEach(ch => {
+        ctx.fillText(ch, cx, y);
+        cx += ctx.measureText(ch).width + spacing;
+      });
+    }
+
+    function cFit(ctx, text, maxW, weight, baseSize, minSize) {
+      let size = baseSize;
+      const floor = minSize || 9;
+      ctx.font = cFont(weight, size);
+      while (size > floor && ctx.measureText(text).width > maxW) {
+        size -= 0.5;
+        ctx.font = cFont(weight, size);
+      }
+      return size;
+    }
+
+    // 표 한 장(카드 + 제목 + 헤더 + 본문) 그리기
+    function cDrawTable(ctx, x, y, w, spec) {
+      const PADX = 14;
+      const titleH = 42, headH = 32, rowH = 32;
+      const h = titleH + headH + rowH * spec.rows.length;
+      const widths = spec.widths;
+      const goldCols = spec.goldCols || [];
+
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = '#161a22';
+      ctx.fill();
+
+      ctx.save();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.clip();
+
+      // 제목
+      ctx.fillStyle = '#d4af37';
+      cRoundRect(ctx, x + PADX, y + 15, 3, 13, 1.5);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = cFont(700, 13);
+      ctx.fillStyle = '#d4af37';
+      ctx.fillText(spec.title, x + PADX + 11, y + 26);
+
+      if (spec.hint) {
+        const hintW = w - (PADX * 2 + 11) - ctx.measureText(spec.title).width - 12;
+        cFit(ctx, spec.hint, Math.max(40, hintW), 400, 10.5, 8);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(spec.hint, x + w - PADX, y + 26);
+      }
+
+      ctx.fillStyle = '#232936';
+      ctx.fillRect(x, y + titleH - 1, w, 1);
+
+      // 헤더 줄
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.fillRect(x, y + titleH, w, headH);
+
+      const colX = [];
+      let acc = x;
+      for (let i = 0; i < widths.length; i++) { colX.push(acc); acc += widths[i]; }
+      const rightEdge = i => (i === widths.length - 1 ? x + w - PADX : colX[i] + widths[i] - 8);
+
+      spec.columns.forEach((label, i) => {
+        const isLabel = i === 0;
+        const maxW = widths[i] - (isLabel ? PADX + 4 : 12);
+        cFit(ctx, label, maxW, 600, 10.5, 8);
+        ctx.fillStyle = goldCols.indexOf(i) >= 0 ? '#d4af37' : '#8b949e';
+        if (isLabel) {
+          ctx.textAlign = 'left';
+          ctx.fillText(label, x + PADX, y + titleH + 21);
+        } else {
+          ctx.textAlign = 'right';
+          ctx.fillText(label, rightEdge(i), y + titleH + 21);
+        }
+      });
+
+      // 본문
+      spec.rows.forEach((row, ri) => {
+        const rowY = y + titleH + headH + ri * rowH;
+        if (row.total) {
+          ctx.fillStyle = 'rgba(212,175,55,0.09)';
+          ctx.fillRect(x, rowY, w, rowH);
+        } else if (ri < spec.rows.length - 1) {
+          ctx.fillStyle = 'rgba(255,255,255,0.04)';
+          ctx.fillRect(x, rowY + rowH - 1, w, 1);
+        }
+        const baseY = rowY + 21;
+        row.cells.forEach((cell, ci) => {
+          const text = String(cell);
+          const isLabel = ci === 0;
+          const weight = row.total ? 700 : (isLabel ? 600 : 500);
+          const maxW = widths[ci] - (isLabel ? PADX + 4 : 12);
+          cFit(ctx, text, maxW, weight, 12.5, 9);
+          if (isLabel) {
+            ctx.textAlign = 'left';
+            ctx.fillStyle = row.total ? '#f3e5ab' : '#ffffff';
+            ctx.fillText(text, x + PADX, baseY);
+          } else {
+            ctx.textAlign = 'right';
+            let color = row.total ? '#f3e5ab' : '#e6edf3';
+            if (spec.netCol === ci) color = '#3fb950';
+            else if (spec.rateCol === ci) color = '#f3e5ab';
+            else if (text === '-') color = '#6e7681';
+            ctx.fillStyle = color;
+            ctx.fillText(text, rightEdge(ci), baseY);
+          }
+        });
+      });
+
+      ctx.restore();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.strokeStyle = '#232936';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      return h;
+    }
+
+    // 지금 계산값 그대로를 다크 골드 이미지로 그린다
+    function renderClosingCanvas() {
+      const cum = getCumTotals();
+      const d = appData.daily;
+      const t = appData.targets;
+      const W = CLOSING_IMG.W, S = CLOSING_IMG.SCALE, PAD = CLOSING_IMG.PAD;
+      const CW = W - PAD * 2;
+      const pad2 = n => String(n).padStart(2, '0');
+
+      const totalCum = cum.hair + cum.retail;
+      const totalDaily = (d.hair || 0) + (d.retail || 0);
+      const remTotal = Math.max(0, t.total - totalCum);
+      const remHair = Math.max(0, t.hair - cum.hair);
+      const remRetail = Math.max(0, t.retail - cum.retail);
+      const rate = t.total > 0 ? (totalCum / t.total) * 100 : 0;
+      const hairRate = t.hair > 0 ? (cum.hair / t.hair) * 100 : 0;
+      const retailRate = t.retail > 0 ? (cum.retail / t.retail) * 100 : 0;
+      const cumGuests = GRADE_KEYS.reduce((s, k) => s + (cum.grades[k] || 0), 0);
+      const dailyGuests = GRADE_KEYS.reduce((s, k) => s + (d.grades[k] || 0), 0);
+      const guestRate = t.guest > 0 ? (cumGuests / t.guest) * 100 : 0;
+      const daysLeft = Math.max(1, todayInfo.daysLeft);
+      const dailyReq = Math.round(remTotal / daysLeft);
+      const membNet = cum.membGen - cum.membUse;
+      const countNet = cum.countGen - cum.countUse;
+      const sign = v => (v >= 0 ? '+' : '');
+
+      const dateStr = todayInfo.year + '.' + pad2(todayInfo.month) + '.' + pad2(todayInfo.date) + ' (' + todayInfo.dayName + ') 기준';
+      const now = new Date();
+      const stampText = todayInfo.year + '.' + pad2(todayInfo.month) + '.' + pad2(todayInfo.date) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      const KPI_GAP = 12, KPI_H = 96, SEC_GAP = 14;
+      const kpiBlockH = KPI_H * 2 + KPI_GAP;
+      const t1H = 42 + 32 + 32 * 3;
+      const t2H = 42 + 32 + 32 * 2;
+      const t3H = 42 + 32 + 32 * 2;
+      const totalH = 26 + 100 + SEC_GAP + kpiBlockH + SEC_GAP + t1H + SEC_GAP + t2H + SEC_GAP + t3H + SEC_GAP + 34 + 20;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(W * S);
+      canvas.height = Math.round(totalH * S);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(S, S);
+      ctx.textBaseline = 'alphabetic';
+
+      // 배경 + 은은한 골드 글로우
+      ctx.fillStyle = '#0d0f12';
+      ctx.fillRect(0, 0, W, totalH);
+      const glow = ctx.createRadialGradient(W / 2, 30, 0, W / 2, 30, W * 0.9);
+      glow.addColorStop(0, 'rgba(212,175,55,0.10)');
+      glow.addColorStop(1, 'rgba(212,175,55,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // 헤더
+      let y = 26;
+      ctx.textAlign = 'left';
+      ctx.font = cFont(700, 11);
+      ctx.fillStyle = '#d4af37';
+      cSpaced(ctx, 'JUNO HAIR · MYEONGDONG', PAD, y + 10, 2.2);
+
+      ctx.textAlign = 'right';
+      ctx.font = cFont(600, 12);
+      ctx.fillStyle = '#f3e5ab';
+      ctx.fillText(dateStr, PAD + CW, y + 10);
+
+      ctx.textAlign = 'left';
+      ctx.font = cFont(800, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(todayInfo.month + '월 매출 마감표', PAD, y + 48);
+
+      ctx.font = cFont(400, 11.5);
+      ctx.fillStyle = '#8b949e';
+      ctx.fillText('준오헤어 명동예술극장점 · 박사무엘', PAD, y + 70);
+
+      const hairLine = ctx.createLinearGradient(PAD, 0, PAD + CW, 0);
+      hairLine.addColorStop(0, 'rgba(212,175,55,0.62)');
+      hairLine.addColorStop(1, 'rgba(212,175,55,0.04)');
+      ctx.fillStyle = hairLine;
+      ctx.fillRect(PAD, y + 86, CW, 1);
+
+      // 요약 4카드
+      y += 100 + SEC_GAP;
+      const cardW = (CW - KPI_GAP) / 2;
+      const cards = [
+        { label: '당월 총 매출', value: formatNumber(totalCum) + '원', sub: '미용 ' + formatNumber(cum.hair) + ' · 점판 ' + formatNumber(cum.retail), hero: true },
+        { label: '목표 달성률', value: rate.toFixed(1) + '%', sub: '목표 ' + formatNumber(t.total) + '원', pct: rate },
+        { label: '남은 목표', value: formatNumber(remTotal) + '원', sub: '잔여 ' + daysLeft + '일 · 일평균 ' + formatNumber(dailyReq) + '원' },
+        { label: '누적 고객 객수', value: cumGuests + '명', sub: '목표 ' + t.guest + '명 · 오늘 +' + dailyGuests + '명', pct: guestRate, blue: true }
+      ];
+
+      cards.forEach((card, i) => {
+        const cx = PAD + (i % 2) * (cardW + KPI_GAP);
+        const cy = y + Math.floor(i / 2) * (KPI_H + KPI_GAP);
+
+        cRoundRect(ctx, cx, cy, cardW, KPI_H, 14);
+        if (card.hero) {
+          const g = ctx.createLinearGradient(cx, cy, cx + cardW, cy + KPI_H);
+          g.addColorStop(0, '#181d26');
+          g.addColorStop(1, '#11141b');
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = '#161a22';
+        }
+        ctx.fill();
+        ctx.strokeStyle = card.hero ? 'rgba(212,175,55,0.38)' : '#232936';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = cFont(500, 11.5);
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(card.label, cx + 14, cy + 21);
+
+        cFit(ctx, card.value, cardW - 28, 800, 21, 13);
+        ctx.fillStyle = card.hero ? '#f3e5ab' : '#ffffff';
+        ctx.fillText(card.value, cx + 14, cy + 50);
+
+        cFit(ctx, card.sub, cardW - 28, 400, 10.5, 8.5);
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(card.sub, cx + 14, cy + 70);
+
+        if (typeof card.pct === 'number') {
+          const bx = cx + 14, bw = cardW - 28, by = cy + 80, bh = 4;
+          cRoundRect(ctx, bx, by, bw, bh, 2);
+          ctx.fillStyle = '#252b36';
+          ctx.fill();
+          const pw = Math.max(0, Math.min(1, card.pct / 100)) * bw;
+          if (pw > 1) {
+            const pg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+            if (card.blue) { pg.addColorStop(0, '#388bfd'); pg.addColorStop(1, '#58a6ff'); }
+            else { pg.addColorStop(0, '#d4af37'); pg.addColorStop(1, '#ffe082'); }
+            cRoundRect(ctx, bx, by, Math.max(bh, pw), bh, 2);
+            ctx.fillStyle = pg;
+            ctx.fill();
+          }
+        }
+      });
+
+      // ① 매출
+      y += kpiBlockH + SEC_GAP;
+      const won = v => formatNumber(v);
+      cDrawTable(ctx, PAD, y, CW, {
+        title: '① 매출 실적 및 달성률',
+        hint: '누적 · 오늘 자동 합산',
+        columns: ['구분', '목표', '오늘', '누적', '남은 목표', '달성률'],
+        widths: [96, 128, 116, 128, 128, 76],
+        goldCols: [2],
+        rateCol: 5,
+        rows: [
+          { cells: ['미용매출', won(t.hair), won(d.hair), won(cum.hair), won(remHair), hairRate.toFixed(1) + '%'] },
+          { cells: ['점판매출', won(t.retail), won(d.retail), won(cum.retail), won(remRetail), retailRate.toFixed(1) + '%'] },
+          { cells: ['합계', won(t.total), won(totalDaily), won(totalCum), won(remTotal), rate.toFixed(1) + '%'], total: true }
+        ]
+      });
+
+      // ② 객수
+      y += t1H + SEC_GAP;
+      cDrawTable(ctx, PAD, y, CW, {
+        title: '② 등급별 고객 객수',
+        hint: '목표 ' + t.guest + '명 · 달성 ' + guestRate.toFixed(1) + '%',
+        columns: ['구분', 'A', 'C', 'S', 'G', 'B+', 'B', '합계', '달성률'],
+        widths: [86, 60, 60, 60, 60, 60, 60, 106, 120],
+        rateCol: 8,
+        rows: [
+          { cells: ['오늘', d.grades.a, d.grades.c, d.grades.s, d.grades.g, d.grades.bp, d.grades.b, dailyGuests + '명', '-'] },
+          { cells: ['누적', cum.grades.a, cum.grades.c, cum.grades.s, cum.grades.g, cum.grades.bp, cum.grades.b, cumGuests + '명', guestRate.toFixed(1) + '%'], total: true }
+        ]
+      });
+
+      // ③ 회원권 · 횟수권
+      y += t2H + SEC_GAP;
+      cDrawTable(ctx, PAD, y, CW, {
+        title: '③ 프리미엄 회원권 · 횟수권',
+        hint: '발생 / 소진 · 순잔여',
+        columns: ['구분', '일 발생', '일 소진', '누적 발생', '누적 소진', '순잔여'],
+        widths: [104, 116, 116, 116, 116, 104],
+        goldCols: [1, 2],
+        netCol: 5,
+        rows: [
+          { cells: ['회원권', won(d.membGen), won(d.membUse), won(cum.membGen), won(cum.membUse), sign(membNet) + won(membNet)] },
+          { cells: ['횟수권', won(d.countGen), won(d.countUse), won(cum.countGen), won(cum.countUse), sign(countNet) + won(countNet)] }
+        ]
+      });
+
+      // 푸터
+      y += t3H + SEC_GAP;
+      ctx.font = cFont(400, 10.5);
+      ctx.fillStyle = '#6e7681';
+      ctx.textAlign = 'left';
+      ctx.fillText('JUNO HAIR 명동예술극장점 · 박사무엘', PAD, y + 18);
+      ctx.textAlign = 'right';
+      ctx.fillText('일매출 마감표 · ' + stampText, PAD + CW, y + 18);
+
+      return canvas;
+    }
+
+    function canvasToBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        if (!canvas.toBlob) {
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const bin = atob(dataUrl.split(',')[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve(new Blob([arr], { type: 'image/png' }));
+          } catch (err) { reject(err); }
+          return;
+        }
+        canvas.toBlob(blob => { blob ? resolve(blob) : reject(new Error('empty blob')); }, 'image/png');
+      });
+    }
+
+    async function openClosingImage() {
+      if (closingImageBusy) return;
+      closingImageBusy = true;
+      const btn = document.getElementById('stampBtn');
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = '이미지 만드는 중...'; }
+
+      try {
+        if (document.fonts) {
+          try {
+            await Promise.all([
+              document.fonts.load('700 13px Pretendard'),
+              document.fonts.load('400 13px Pretendard'),
+              document.fonts.load('800 26px Pretendard')
+            ]);
+          } catch (e) {}
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const blob = await canvasToBlob(renderClosingCanvas());
+        closingImageState.blob = blob;
+
+        const fileName = '일매출마감표_' + todayInfo.dateString + '.png';
+        try {
+          closingImageState.file = new File([blob], fileName, { type: 'image/png' });
+        } catch (e) {
+          closingImageState.file = blob;
+          closingImageState.file.name = fileName;
+        }
+
+        if (closingImageState.url) URL.revokeObjectURL(closingImageState.url);
+        closingImageState.url = URL.createObjectURL(blob);
+        document.getElementById('closingImagePreview').src = closingImageState.url;
+
+        let canShareFiles = false;
+        try {
+          canShareFiles = !!(navigator.canShare && closingImageState.file && navigator.canShare({ files: [closingImageState.file] }));
+        } catch (e) { canShareFiles = false; }
+
+        const shareBtn = document.getElementById('closingShareBtn');
+        const saveBtn = document.getElementById('closingSaveBtn');
+        shareBtn.style.display = canShareFiles ? '' : 'none';
+        saveBtn.className = canShareFiles ? 'btn btn-secondary' : 'btn btn-gold';
+
+        document.getElementById('closingImageModal').classList.add('open');
+      } catch (err) {
+        showToast('이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.');
+      } finally {
+        closingImageBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || '📸 마감표 이미지 공유 / 저장'; }
+      }
+    }
+
+    async function shareClosingImage() {
+      const file = closingImageState.file;
+      if (!file) return;
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: todayInfo.month + '월 일매출 마감표' });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;   // 사용자가 취소
+      }
+      showToast('공유가 열리지 않으면 아래 ‘이미지 저장’을 눌러 주세요.');
+    }
+
+    function saveClosingImage() {
+      if (!closingImageState.url) return;
+      const a = document.createElement('a');
+      a.href = closingImageState.url;
+      a.download = '일매출마감표_' + todayInfo.dateString + '.png';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 0);
+      showToast('저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.');
+    }
+
+    function closeClosingImage() {
+      document.getElementById('closingImageModal').classList.remove('open');
+      const preview = document.getElementById('closingImagePreview');
+      const url = closingImageState.url;
+      if (preview) preview.removeAttribute('src');
+      closingImageState.url = '';
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     appData = loadAndRollData();
