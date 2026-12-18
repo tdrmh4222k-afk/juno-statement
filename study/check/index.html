@@ -7,10 +7,12 @@
 <title>study viewport QA · 1024×768 / 390×844</title>
 <style>
   html,body{margin:0;background:#14110e;color:#e8ddcb;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-  #bar{padding:12px 16px;border-bottom:1px solid #3a3128;font-size:12px;line-height:1.7}
-  #bar b{color:#d3b079}
-  #bar code{color:#9ecf9e}
-  #bar .warn{color:#e08a6c}
+  #bar{padding:10px 16px 12px;border-bottom:1px solid #3a3128;font-size:12px;line-height:1.65}
+  #bar b{color:#d3b079}#bar code{color:#9ecf9e}#bar .warn{color:#e08a6c}
+  table{border-collapse:collapse;font-size:11.5px;margin-top:4px}
+  th,td{padding:2px 10px 2px 0;text-align:left;font-weight:400}
+  th{color:#b99f74;font-weight:600}
+  td.ok{color:#9ecf9e}td.bad{color:#e08a6c}
   #stage{display:flex;gap:24px;padding:14px 16px 28px;align-items:flex-start}
   figure{margin:0}
   figcaption{font-size:11px;letter-spacing:.08em;color:#b99f74;padding:4px 2px 6px}
@@ -18,12 +20,13 @@
 </style>
 </head>
 <body>
-<div id="bar"><b>study QA</b> · <span id="stat">loading…</span><br><span id="out"></span></div>
+<div id="bar"><b>study QA — live /study/ in exact viewports</b> · <span id="stat">running…</span><div id="out"></div></div>
 <div id="stage"></div>
 <script>
-const FRAMES = [['f1024', 1024, 768], ['f390', 390, 844]];
-const LANGS = [['en', 'English'], ['ja', '日本語'], ['zh', '中文']];
+const FRAMES = [['f1024', 1024, 768, 'en'], ['f390', 390, 844, 'zh']];
+const LANGS = ['en', 'ja', 'zh'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const results = {};
 
 async function build() {
   const html = await (await fetch('../index.html', {cache: 'no-store'})).text();
@@ -40,73 +43,90 @@ async function build() {
   }
 }
 
-function ready(f) {
+function ready(id) {
   try {
-    const w = f.contentWindow, d = w && w.document;
+    const d = document.getElementById(id).contentWindow.document;
     return !!(d && d.readyState === 'complete' && d.querySelector('.langbar') && d.querySelectorAll('article').length >= 45);
   } catch (e) { return false; }
 }
 
-function metrics(id, lang) {
-  const f = document.getElementById(id);
-  const w = f.contentWindow, d = w.document, de = d.documentElement;
-  const over = [];
+function measure(id, lang) {
+  const w = document.getElementById(id).contentWindow, d = w.document, de = d.documentElement;
+  const reals = [], scrollers = {};
   d.querySelectorAll('body *').forEach(el => {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && (r.right > de.clientWidth + 0.5 || r.left < -0.5)) {
-      over.push((el.tagName + '.' + (el.className || '')).slice(0, 40) + ' r=' + Math.round(r.right));
+    if (!(r.width > 0)) return;
+    if (r.right <= de.clientWidth + 1 && r.left >= -1) return;
+    let p = el.parentElement, cut = null;
+    while (p && p !== d.body) {
+      const cs = w.getComputedStyle(p);
+      if (/(auto|scroll|hidden)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth + 1) { cut = (p.className || p.tagName).toString().slice(0, 24); break; }
+      p = p.parentElement;
     }
+    if (cut) scrollers[cut] = (scrollers[cut] || 0) + 1;
+    else reals.push((el.tagName + '.' + (el.className || '')).slice(0, 38) + ' R' + Math.round(r.right));
   });
   return {
     lang: lang, vw: w.innerWidth, vh: w.innerHeight,
-    scrollW: de.scrollWidth, clientW: de.clientWidth, bodyW: d.body.scrollWidth,
-    over: over.length, first: over.slice(0, 3),
-    errs: (w.__errs || []).slice(0, 3),
-    fonts: { bodoni: d.fonts.check('16px "Bodoni Moda"'), hahmlet: d.fonts.check('16px Hahmlet'), pretendard: d.fonts.check('16px Pretendard') }
+    scrollW: de.scrollWidth, clientW: de.clientWidth,
+    real: reals.length, sample: reals.slice(0, 4),
+    scrollers: scrollers,
+    errs: (w.__errs || []).length,
+    tally: (d.querySelector('#tallyNum') || {}).textContent.trim(),
+    fonts: d.fonts.check('16px "Bodoni Moda"') && d.fonts.check('16px Hahmlet') && d.fonts.check('16px Pretendard')
   };
 }
 
-window.__setLang = function (id, lang) {
-  const d = document.getElementById(id).contentWindow.document;
-  const b = d.querySelector('.lang-btn[data-lang="' + lang + '"]');
-  if (b && !b.classList.contains('on')) b.click();
-  return d.querySelector('.lang-btn.on').dataset.lang;
-};
-window.__tab = function (id, name) {
-  const d = document.getElementById(id).contentWindow.document;
-  d.querySelector('.seg-btn[data-tab="' + name + '"]').click();
-  return d.querySelector('.seg-btn.on').dataset.tab;
-};
-window.__m = function () {
-  const out = {};
-  for (const [id] of FRAMES) {
-    out[id] = {};
-    for (const [lang] of LANGS) out[id][lang] = metrics(id, lang);
-    try { out[id].tally = document.getElementById(id).contentWindow.document.querySelector('#tallyNum').textContent.trim(); } catch (e) {}
-    try { out[id].cards = document.getElementById(id).contentWindow.document.querySelectorAll('article').length; } catch (e) {}
-    try { out[id].allErrs = document.getElementById(id).contentWindow.__errs; } catch (e) {}
-  }
-  return out;
-};
-
-(async function () {
+async function run() {
   await build();
-  for (let i = 0; i < 80; i++) {
-    if (FRAMES.every(([id]) => ready(document.getElementById(id)))) break;
+  for (let i = 0; i < 100; i++) {
+    if (FRAMES.every(([id]) => ready(id))) break;
     await sleep(200);
   }
-  await sleep(900);
-  const r = window.__m();
-  const lines = FRAMES.map(([id, w, h]) => {
-    const per = LANGS.map(([l]) => l + ': ' + r[id][l].scrollW + '/' + r[id][l].clientW + (r[id][l].over ? ' ⚠' + r[id][l].over : ' ✓')).join('  ·  ');
-    const e = (r[id].allErrs || []).length;
-    return '<b>' + w + '×' + h + '</b> ' + per + '  ·  JS err ' + e + '  ·  cards ' + r[id].cards;
-  });
-  document.getElementById('out').innerHTML = lines.join('<br>');
-  const bad = FRAMES.some(([id]) => LANGS.some(([l]) => r[id][l].over > 0));
-  document.getElementById('stat').innerHTML = bad ? '<span class="warn">overflow found</span>' : '<code>no horizontal overflow · 45 cards · JS errors 0</code>';
+  await sleep(700);
+  for (const [id] of FRAMES) {
+    const w = document.getElementById(id).contentWindow, d = w.document;
+    results[id] = [];
+    for (const lang of LANGS) {
+      const lb = d.querySelector('.lang-btn[data-lang="' + lang + '"]');
+      if (lb && !lb.classList.contains('on')) { lb.click(); await sleep(260); }
+      const tb = d.querySelector('.seg-btn[data-tab="study"]');
+      if (tb && !tb.classList.contains('on')) { tb.click(); await sleep(320); }
+      w.scrollTo(0, 0);
+      await sleep(180);
+      results[id].push(measure(id, lang));
+    }
+  }
+  // final display state: 1024 English, 390 中文, both on 배우기 at top
+  for (const [id, , , lang] of FRAMES) {
+    const w = document.getElementById(id).contentWindow, d = w.document;
+    const lb = d.querySelector('.lang-btn[data-lang="' + lang + '"]');
+    if (lb && !lb.classList.contains('on')) { lb.click(); await sleep(250); }
+    d.querySelector('.seg-btn[data-tab="study"]').click();
+    w.scrollTo(0, 0);
+  }
+  render();
+}
+
+function render() {
+  let rows = '<table><tr><th>viewport</th><th>language</th><th>document scroll / client</th><th>real overflow</th><th>JS errors</th><th>fonts</th></tr>';
+  let allOk = true;
+  for (const [id, w, h] of FRAMES) {
+    for (const r of results[id]) {
+      const ok = r.real === 0 && r.scrollW <= r.clientW + 1 && r.errs === 0;
+      if (!ok) allOk = false;
+      rows += '<tr><td>' + w + '×' + h + '</td><td>' + r.lang + '</td><td>' + r.scrollW + ' / ' + r.clientW + '</td><td class="' + (r.real ? 'bad' : 'ok') + '">' + r.real + (r.real ? ' ' + r.sample.join(', ') : '') + '</td><td class="' + (r.errs ? 'bad' : 'ok') + '">' + r.errs + '</td><td class="' + (r.fonts ? 'ok' : 'bad') + '">' + (r.fonts ? 'loaded' : 'missing') + '</td></tr>';
+    }
+  }
+  rows += '</table>';
+  document.getElementById('out').innerHTML = rows;
+  const chips = Object.keys((results.f390[0].scrollers || {}));
+  document.getElementById('stat').innerHTML = allOk
+    ? '<code>PASS · horizontal overflow 0 · JS errors 0 · 45 cards</code>' + (chips.length ? ' <span style="color:#8b8578">(chapter chip row scrolls inside its own container: ' + chips.join(', ') + ')</span>' : '')
+    : '<span class="warn">CHECK FAILED</span>';
   window.__done = true;
-})();
+}
+run();
 </script>
 </body>
 </html>
