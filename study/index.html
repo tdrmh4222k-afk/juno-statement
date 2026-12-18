@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6">
+<title>살롱 3개 국어 회화</title>
+
+<!-- iPad / iPhone Safari: 홈 화면에 추가 → 앱처럼 전체화면 실행 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="살롱 회화">
+<meta name="description" content="준오헤어 명동예술극장점 살롱 3개 국어 회화 — 영어·일본어·중국어 응대 표현과 원어민 발음">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.json">
+
+<!-- 웹 폰트: Pretendard(본문) · Bodoni Moda(제목) · Hahmlet(한글 세리프) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Hahmlet:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F7F1E6;
+  --bg-top:#FBF6EC;
+  --card:#FFFDF8;
+  --tint:#F6EEE0;
+  --ink:#2A2019;
+  --ink2:#473829;
+  --soft:#8B7A66;
+  --line:rgba(42,32,25,.12);
+  --line2:rgba(42,32,25,.07);
+  --gold:#AF8248;
+  --gold2:#CDA972;
+  --goldwash:rgba(175,130,72,.10);
+  --ok:#4C7350;
+  --okwash:rgba(76,115,80,.10);
+  --bad:#A3543E;
+  --badwash:rgba(163,84,62,.10);
+  --shadow:0 1px 2px rgba(74,54,34,.05), 0 10px 26px -16px rgba(74,54,34,.30);
+  --disp:"Bodoni Moda","Playfair Display",Georgia,serif;
+  --read:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:Hahmlet,Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15110E;
+    --bg-top:#1A1511;
+    --card:#211B16;
+    --tint:#1C1712;
+    --ink:#F4EBDB;
+    --ink2:#DED2C0;
+    --soft:#9E8D79;
+    --line:rgba(244,235,219,.13);
+    --line2:rgba(244,235,219,.07);
+    --gold:#D3B079;
+    --gold2:#E9CFA1;
+    --goldwash:rgba(211,176,121,.11);
+    --ok:#94B596;
+    --okwash:rgba(148,181,150,.13);
+    --bad:#DA9984;
+    --badwash:rgba(218,153,132,.13);
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 12px 30px -18px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-width:0}
+body{
+  font-family:var(--read);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  background-image:radial-gradient(120% 60% at 50% -10%, var(--bg-top) 0%, var(--bg) 62%);
+  background-repeat:no-repeat;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font-family:inherit}
+
+/* ── header ── */
+.hd{
+  position:sticky;top:0;z-index:30;
+  padding:calc(13px + env(safe-area-inset-top)) 16px 0;
+  background:color-mix(in srgb, var(--bg-top) 88%, transparent);
+  backdrop-filter:saturate(150%) blur(14px);
+  -webkit-backdrop-filter:saturate(150%) blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.hd-in{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;max-width:960px;margin:0 auto;min-width:0}
+.eyebrow{
+  display:flex;align-items:center;gap:6px;
+  font-size:9px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;white-space:nowrap;
+}
+.eyebrow svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.3;stroke-linecap:round;opacity:.9}
+h1{
+  font-family:var(--disp);
+  font-size:27px;line-height:1.1;letter-spacing:.005em;
+  font-weight:500;color:var(--ink);margin-top:3px;
+}
+h1 em{font-style:italic;color:var(--gold)}
+.tally{text-align:right;flex:0 0 auto;padding-top:2px}
+.tally b{
+  font-family:var(--disp);font-size:21px;font-weight:500;letter-spacing:.02em;
+  color:var(--ink);display:block;line-height:1;
+}
+.tally b i{font-style:normal;font-size:12.5px;color:var(--soft)}
+.tally span{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--soft);margin-top:4px;text-transform:uppercase}
+.pbar{height:2px;background:var(--line2);margin:12px -16px 0;overflow:hidden}
+.pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .5s cubic-bezier(.2,.8,.3,1)}
+
+.seg{
+  position:relative;display:flex;max-width:520px;margin:10px auto 0;
+  border-bottom:1px solid transparent;
+}
+.seg-ind{
+  position:absolute;bottom:0;left:0;height:2px;width:50%;
+  background:var(--gold);transition:transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.seg-ind[data-i="1"]{transform:translateX(100%)}
+.seg-btn{
+  flex:1;padding:9px 4px 11px;font-size:13px;font-weight:600;letter-spacing:.02em;
+  color:var(--soft);transition:color .2s ease;
+}
+.seg-btn.on{color:var(--ink)}
+.seg-btn .k{font-family:var(--disp);font-size:11px;color:var(--gold);margin-right:5px;letter-spacing:.08em}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+@media (min-width:760px){
+  .wrap,.hd{padding-left:24px;padding-right:24px}
+  .pbar{margin-left:-24px;margin-right:-24px}
+  .chips{flex-wrap:wrap;overflow:visible}
+}
+
+/* ── filter block ── */
+.filters{padding:12px 0 4px}
+.chips{
+  display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;
+  scrollbar-width:none;-ms-overflow-style:none;min-width:0;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:99px;border:1px solid var(--line);
+  font-size:12px;font-weight:500;color:var(--ink2);
+  background:color-mix(in srgb, var(--card) 70%, transparent);
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+  white-space:nowrap;
+}
+.chip b{font-family:var(--disp);font-size:10.5px;letter-spacing:.06em;color:var(--gold);font-weight:500}
+.chip i{font-style:normal;font-size:10px;color:var(--soft);letter-spacing:.02em}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.on b,.chip.on i{color:var(--gold2)}
+@media (prefers-color-scheme: dark){ .chip.on{background:var(--gold);border-color:var(--gold);color:#1A1410} .chip.on b,.chip.on i{color:#1A1410;opacity:.65} }
+
+.searchrow{display:flex;gap:8px;align-items:center;margin:2px 0 9px;min-width:0}
+.search{
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;
+  padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--card) 62%, transparent);
+}
+.search svg{width:14px;height:14px;stroke:var(--soft);fill:none;stroke-width:1.7;flex:0 0 auto}
+.search input{
+  flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;
+  font-size:13px;color:var(--ink);
+}
+.search input::placeholder{color:var(--soft);opacity:.75}
+
+.toggles{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+.hintline{font-size:10.5px;color:var(--gold);letter-spacing:.02em;padding:0 2px 4px;opacity:.9}
+.tg{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:99px;border:1px solid var(--line2);
+  font-size:11px;font-weight:500;color:var(--soft);letter-spacing:.01em;
+  transition:all .18s ease;
+}
+.tg .dot{width:5px;height:5px;border-radius:50%;background:transparent;border:1px solid var(--soft);transition:all .18s ease}
+.tg.on{color:var(--ink);border-color:var(--gold);background:var(--goldwash)}
+.tg.on .dot{background:var(--gold);border-color:var(--gold)}
+.tg b{font-family:var(--disp);font-size:11px;letter-spacing:.03em}
+.tg.on b{color:var(--gold)}
+
+/* ── cards ── */
+.cards{padding:4px 0 10px}
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:18px;
+  padding:15px 15px 11px;
+  box-shadow:var(--shadow);
+  margin-bottom:13px;
+  overflow:hidden;
+  min-width:0;
+}
+.card::before{
+  content:"";position:absolute;left:15px;right:15px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.5;
+}
+@media (min-width:760px){
+  .cards{column-count:2;column-gap:14px}
+  .card{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:14px}
+}
+.chead{display:flex;align-items:baseline;gap:7px;padding-right:52px;min-width:0}
+.chead .num{
+  font-family:var(--disp);font-size:12px;font-weight:500;letter-spacing:.12em;
+  color:var(--gold);flex:0 0 auto;
+}
+.chead .chname{
+  font-size:8.5px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.en{
+  margin-top:9px;font-size:16px;line-height:1.45;font-weight:600;
+  letter-spacing:-.005em;color:var(--ink);overflow-wrap:anywhere;
+  transition:filter .25s ease,opacity .25s ease;
+}
+.pron{
+  margin-top:7px;display:flex;gap:7px;align-items:baseline;
+  background:var(--tint);border-radius:9px;padding:6px 9px;
+  font-size:12.5px;line-height:1.5;color:var(--ink2);letter-spacing:.01em;
+  overflow-wrap:anywhere;
+}
+.pron .lab{
+  flex:0 0 auto;font-size:8.5px;letter-spacing:.16em;color:var(--gold);
+  text-transform:uppercase;font-weight:600;padding-top:1px;
+}
+.ko{
+  margin-top:8px;font-family:var(--serif);font-size:14px;line-height:1.62;
+  color:var(--ink2);overflow-wrap:anywhere;
+  transition:filter .25s ease,opacity .25s ease;
+}
+.veiled{filter:blur(5.5px);opacity:.45}
+.veil-hit{cursor:pointer}
+
+.cfoot{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.play{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px 6px 9px;border-radius:99px;
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:11.5px;font-weight:600;letter-spacing:.03em;
+  transition:all .18s ease;
+}
+.play svg{width:10px;height:10px;fill:currentColor;stroke:none}
+.play.on{background:var(--gold);color:var(--card)}
+@media (prefers-color-scheme: dark){ .play.on{color:#1A1410} }
+.play:active{transform:scale(.96)}
+.detail{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;color:var(--soft);letter-spacing:.02em;padding:4px 2px;
+}
+.detail svg{width:9px;height:9px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s ease}
+.detail[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cfoot-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.star{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;color:var(--soft);opacity:.5;border:1px solid transparent;
+  transition:all .2s ease;line-height:1;
+}
+.star[aria-pressed="true"]{color:var(--gold);opacity:1;background:var(--goldwash);border-color:var(--gold)}
+.mark{
+  padding:5px 10px;border-radius:99px;border:1px solid var(--line);
+  font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.02em;
+  transition:all .2s ease;
+}
+.card.is-marked .mark{
+  width:42px;height:42px;padding:0;border-radius:50%;position:relative;
+  border:1.5px solid var(--gold);color:var(--gold);
+  background:color-mix(in srgb, var(--goldwash) 75%, transparent);
+  font-size:7.5px;font-weight:700;line-height:1.2;letter-spacing:0;
+  display:grid;place-items:center;text-align:center;
+  transform:rotate(-12deg);
+  animation:stampIn .45s cubic-bezier(.2,1.5,.4,1);
+}
+.card.is-marked .mark::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;
+  border:1px dashed color-mix(in srgb, var(--gold) 50%, transparent);
+}
+@keyframes stampIn{
+  0%{opacity:0;transform:rotate(-12deg) scale(1.9)}
+  55%{opacity:1}
+  100%{opacity:1;transform:rotate(-12deg) scale(1)}
+}
+
+/* seal is the marked state itself — see .card.is-marked .mark */
+
+/* details */
+.detail-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.3,1)}
+.detail-body.open{grid-template-rows:1fr}
+.detail-in{overflow:hidden;min-height:0}
+.detail-in > *:first-child{margin-top:12px}
+.scene{
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:7px;font-weight:600;
+}
+.tip{
+  font-size:12.5px;line-height:1.65;color:var(--ink2);
+  padding-left:9px;border-left:2px solid var(--goldwash);
+}
+.alt{
+  margin-top:8px;font-size:12px;line-height:1.55;color:var(--soft);
+}
+.alt b{color:var(--gold);font-weight:600;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.replies{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rlab{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:7px}
+.reply{
+  display:flex;gap:8px;width:100%;text-align:left;padding:7px 0;min-width:0;
+  border-top:1px solid var(--line2);
+}
+.reply:first-of-type{border-top:0}
+.reply .ic{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;margin-top:2px;transition:all .18s ease;
+}
+.reply .ic svg{width:7px;height:7px;fill:var(--soft)}
+.reply.on .ic{background:var(--gold);border-color:var(--gold)}
+.reply.on .ic svg{fill:var(--card)}
+.reply .rt{min-width:0}
+.reply em{
+  display:block;font-style:normal;font-size:12.5px;line-height:1.45;
+  color:var(--ink);overflow-wrap:anywhere;
+}
+.reply .rt span{
+  display:block;font-size:11.5px;line-height:1.45;color:var(--soft);margin-top:2px;
+  overflow-wrap:anywhere;
+}
+
+/* footer note */
+.note{
+  margin:18px 0 6px;padding:16px 2px 0;border-top:1px solid var(--line2);
+  font-size:11px;color:var(--soft);line-height:1.7;text-align:center;
+}
+.note .sig{font-family:var(--disp);font-size:11px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:5px;text-transform:uppercase}
+.note a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--goldwash);padding-bottom:1px}
+.empty{
+  text-align:center;color:var(--soft);font-size:12.5px;padding:44px 0;
+  line-height:1.7;
+}
+
+/* ── quiz ── */
+.screen[hidden]{display:none}
+.setup-h{padding:18px 0 14px}
+.setup-h h2{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.01em}
+.setup-h p{font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.bestline{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:12px 14px;border-radius:13px;background:var(--goldwash);
+  border:1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+  margin:6px 0 14px;
+}
+.bestline span{font-size:11.5px;letter-spacing:.04em;color:var(--ink2)}
+.bestline b{font-family:var(--disp);font-size:19px;font-weight:500;color:var(--gold);letter-spacing:.03em}
+.bestline b i{font-style:normal;font-size:11px;opacity:.8}
+.start{
+  display:block;width:100%;padding:15px;border-radius:14px;
+  background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;
+  letter-spacing:.02em;transition:transform .15s ease,opacity .2s ease;
+}
+@media (prefers-color-scheme: dark){ .start{background:var(--gold);color:#17130F} }
+.start:active{transform:scale(.985)}
+
+.qmeta{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:16px 2px 8px;font-size:11px;letter-spacing:.1em;color:var(--soft);
+  text-transform:uppercase;
+}
+.qmeta b{font-family:var(--disp);font-size:14px;color:var(--gold);letter-spacing:.06em;font-weight:500;text-transform:none}
+.qbar{height:2px;background:var(--line2);border-radius:2px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.qcard{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:17px 15px;margin-top:14px;box-shadow:var(--shadow)}
+.qlab{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.qscene{font-size:11.5px;color:var(--soft);margin-top:7px;letter-spacing:.01em}
+.qtext{
+  font-size:16.5px;line-height:1.5;font-weight:600;color:var(--ink);margin-top:9px;
+  overflow-wrap:anywhere;letter-spacing:-.005em;
+}
+.qtext .blk{color:var(--gold);letter-spacing:.06em}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--card) 60%, transparent);
+  font-size:13.5px;line-height:1.45;color:var(--ink);min-width:0;
+  transition:all .18s ease;
+}
+.opt .lt{
+  flex:0 0 auto;font-family:var(--disp);font-size:11px;color:var(--gold);
+  width:14px;text-align:center;padding-top:2px;
+}
+.opt .tx{min-width:0;overflow-wrap:anywhere}
+.opt:active{transform:scale(.995)}
+.opt.ok{border-color:var(--ok);background:var(--okwash);color:var(--ok)}
+.opt.ok .lt{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--badwash);color:var(--bad)}
+.opt.no .lt{color:var(--bad)}
+.opt.dim{opacity:.55}
+.expl{margin-top:12px;background:var(--tint);border-radius:14px;padding:13px 13px 12px;border:1px solid var(--line2)}
+.expl .res{font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:8px}
+.expl .res.ok{color:var(--ok)}
+.expl .res.no{color:var(--bad)}
+.expl .ans{font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.expl .ans-pron{font-size:12px;color:var(--gold);margin-top:5px;overflow-wrap:anywhere}
+.expl .ans-ko{font-family:var(--serif);font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.6}
+.expl .ans-tip{font-size:12px;color:var(--soft);margin-top:8px;line-height:1.6;padding-left:8px;border-left:2px solid var(--goldwash)}
+.expl .play{margin-top:11px}
+.next{
+  display:block;width:100%;margin-top:12px;padding:14px;border-radius:13px;
+  background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:600;
+}
+@media (prefers-color-scheme: dark){ .next{background:var(--gold);color:#17130F} }
+.next[hidden]{display:none}
+
+.done{padding:40px 0 10px;text-align:center}
+.done .score{
+  font-family:var(--disp);font-size:64px;line-height:1;font-weight:500;
+  color:var(--gold);letter-spacing:-.01em;
+}
+.done .score i{font-style:normal;font-size:22px;color:var(--soft);letter-spacing:.02em}
+.done .doneMsg{font-family:var(--serif);font-size:14.5px;line-height:1.6;margin-top:12px;color:var(--ink)}
+.done .best{font-size:12px;color:var(--soft);margin-top:6px;letter-spacing:.02em}
+.missed{margin-top:24px;text-align:left}
+.missed h3{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.missed .mi{
+  display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;
+  padding:9px 0;border-top:1px solid var(--line2);min-width:0;
+}
+.missed .mi .ic{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-top:2px}
+.missed .mi .ic svg{width:6px;height:6px;fill:var(--soft)}
+.missed .mi em{display:block;font-style:normal;font-size:12.5px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.missed .mi span{display:block;font-size:11.5px;color:var(--soft);margin-top:2px;overflow-wrap:anywhere}
+.doneBtns{display:flex;gap:8px;margin-top:20px}
+.doneBtns button{
+  flex:1;padding:13px;border-radius:13px;font-size:13px;font-weight:600;
+  border:1px solid var(--line);color:var(--ink);
+}
+.doneBtns .primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme: dark){ .doneBtns .primary{background:var(--gold);border-color:var(--gold);color:#17130F} }
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+/* ═══════════ 3-language salon app — additions ═══════════ */
+h1{font-size:clamp(21px,6.2vw,27px)}
+.tally span{white-space:nowrap;letter-spacing:.08em}
+.tally b i{font-size:12px}
+
+/* language switch bar */
+.langbar{
+  display:flex;gap:4px;max-width:520px;margin:9px auto 0;padding:3px;
+  background:var(--tint);border:1px solid var(--line2);border-radius:14px;min-width:0;
+}
+.lang-btn{
+  flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border-radius:11px;
+  font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--soft);
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.lang-btn .fl{font-size:15px;line-height:1}
+.lang-btn.on{
+  background:var(--card);color:var(--ink);
+  box-shadow:0 1px 2px rgba(74,54,34,.08), 0 4px 12px -6px rgba(74,54,34,.35);
+}
+.lang-btn.on .fl{filter:saturate(1.1)}
+.lang-btn:active{transform:scale(.985)}
+@media (prefers-color-scheme: dark){
+  .lang-btn.on{background:var(--gold);color:#1A1410}
+}
+
+/* 3-tab nav indicator */
+.seg-ind{width:33.3333%}
+.seg-ind[data-i="1"]{transform:translateX(100%)}
+.seg-ind[data-i="2"]{transform:translateX(200%)}
+.seg-btn{min-height:44px;display:inline-flex;align-items:flex-end;justify-content:center}
+.seg{margin-top:6px}
+
+/* comfortable touch targets */
+.chip{min-height:44px;padding:8px 14px}
+.tg{min-height:44px;padding:8px 13px}
+.search{padding:0 12px;min-height:44px}
+.search input{font-size:16px}
+.cfoot{gap:5px;row-gap:6px}
+.play{min-height:44px;padding:8px 11px;gap:5px}
+.detail{min-height:44px;padding:8px 2px;font-size:10.5px;letter-spacing:0}
+.star{width:44px;height:44px;font-size:16px}
+.mark{min-height:44px;padding:8px 10px;font-size:10.5px}
+.card.is-marked .mark{width:48px;height:48px}
+.reply{min-height:44px;padding:9px 0}
+.opt{min-height:44px}
+.missed .mi{min-height:44px}
+.bestline{min-height:44px}
+.start,.next{min-height:48px}
+.doneBtns button{min-height:48px}
+
+/* reading row + korean pronunciation row */
+.pron.kr{background:var(--goldwash);color:var(--ink);font-weight:500}
+.pron .lab.kr{color:var(--gold)}
+.pron.reading{background:var(--tint)}
+.alt-ko{color:var(--soft);font-size:11.5px}
+.reply .rt i.rd{
+  display:block;font-style:normal;font-size:11.5px;line-height:1.45;
+  color:var(--gold);margin-top:2px;overflow-wrap:anywhere;
+}
+.reply .rt span.pn{display:block;font-size:11.5px;line-height:1.45;color:var(--ink2);margin-top:1px;overflow-wrap:anywhere}
+.reply .rt span.kk{display:block;font-size:11.5px;line-height:1.45;color:var(--soft);margin-top:1px;overflow-wrap:anywhere}
+.reply .ic{margin-top:3px}
+.sh-cut{
+  display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:8px 4px;
+  font-size:10.5px;color:var(--gold);letter-spacing:0;font-weight:600;
+}
+.sh-cut svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.sh-cut:active{opacity:.6}
+
+/* ── shadowing screen ── */
+.sh-card{
+  position:relative;background:var(--card);border:1px solid var(--line2);border-radius:20px;
+  padding:16px 15px 14px;box-shadow:var(--shadow);margin:2px 0 12px;overflow:hidden;min-width:0;
+}
+.sh-card::before{
+  content:"";position:absolute;left:15px;right:15px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.5;
+}
+.sh-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.sh-pos{font-family:var(--disp);font-size:13px;letter-spacing:.1em;color:var(--gold);white-space:nowrap}
+.sh-ch{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-scene{margin-top:9px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sh-native{
+  margin-top:8px;font-size:18px;line-height:1.42;font-weight:600;letter-spacing:-.005em;
+  color:var(--ink);overflow-wrap:anywhere;transition:opacity .25s ease,filter .25s ease;
+}
+.sh-reading{
+  margin-top:8px;font-size:13px;line-height:1.55;color:var(--ink2);letter-spacing:.01em;
+  overflow-wrap:anywhere;padding:7px 10px;border-radius:10px;background:var(--tint);
+}
+.sh-reading:empty{display:none}
+.sh-pronwrap{
+  margin-top:9px;padding:10px 12px;border-radius:12px;border:1px solid transparent;
+  background:var(--goldwash);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s ease,border-color .25s ease;
+}
+.sh-card[data-phase="speak"] .sh-pronwrap{
+  transform:scale(1.045);border-color:var(--gold);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.sh-lab{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;font-weight:700}
+.sh-pron{margin-top:3px;font-size:16.5px;line-height:1.5;font-weight:600;color:var(--ink);overflow-wrap:anywhere;letter-spacing:-.005em}
+.sh-card[data-phase="speak"] .sh-pron{font-size:19px}
+.sh-ko{margin-top:8px;font-family:var(--serif);font-size:13.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.sh-card[data-phase="speak"] .sh-native,.sh-card[data-phase="speak"] .sh-reading{opacity:.4}
+
+.sh-steps{display:flex;gap:6px;margin-top:14px}
+.sh-step{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 8px;
+  border-radius:11px;border:1px solid var(--line2);background:color-mix(in srgb, var(--card) 60%, transparent);
+  transition:all .22s ease;
+}
+.sh-step b{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--disp);font-size:10.5px;font-weight:600;color:var(--soft);
+  border:1px solid var(--line);line-height:1;
+}
+.sh-step span{font-size:10.5px;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-step.on{border-color:var(--gold);background:var(--goldwash)}
+.sh-step.on b{background:var(--gold);border-color:var(--gold);color:var(--card)}
+.sh-step.on span{color:var(--ink)}
+.sh-step.done{border-color:color-mix(in srgb, var(--ok) 55%, transparent);background:var(--okwash)}
+.sh-step.done b{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.sh-step.done span{color:var(--ok)}
+@media (prefers-color-scheme: dark){
+  .sh-step.on b{color:#1A1410}
+  .sh-step.done b{color:#10140F}
+}
+
+.sh-stage{margin-top:12px;padding:12px 12px 11px;border-radius:14px;background:var(--tint);border:1px solid var(--line2)}
+.sh-stage-lab{font-size:12px;color:var(--ink2);line-height:1.5;letter-spacing:.01em;min-height:18px}
+.sh-bar{height:5px;border-radius:99px;background:var(--line2);margin-top:9px;overflow:hidden}
+.sh-bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .08s linear}
+.sh-card[data-phase="listen"] .sh-bar i,.sh-card[data-phase="slow"] .sh-bar i{opacity:.35}
+.sh-count{
+  margin-top:8px;font-family:var(--disp);font-size:30px;line-height:1;font-weight:500;
+  color:var(--gold);letter-spacing:.01em;min-height:30px;transition:opacity .2s ease;
+}
+.sh-card[data-phase="speak"] .sh-count{font-size:40px;color:var(--ink)}
+
+.sh-rate{display:flex;gap:8px;margin-top:11px}
+.sh-rate[hidden]{display:none}
+.sh-rate-btn{
+  flex:1 1 0;min-height:48px;padding:10px 8px;border-radius:13px;border:1px solid var(--line);
+  font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink2);
+  transition:all .18s ease;background:color-mix(in srgb, var(--card) 60%, transparent);
+}
+.sh-rate-btn:active{transform:scale(.985)}
+.sh-rate-btn.ok[aria-pressed="true"]{border-color:var(--ok);background:var(--okwash);color:var(--ok)}
+.sh-rate-btn.more[aria-pressed="true"]{border-color:var(--bad);background:var(--badwash);color:var(--bad)}
+.sh-card[data-phase="check"] .sh-rate-btn{box-shadow:0 0 0 2px color-mix(in srgb, var(--gold) 26%, transparent)}
+.sh-rate-btn.ok::before{content:"✓ ";font-weight:700}
+.sh-rate-btn.more::before{content:"↻ ";font-weight:700}
+
+.sh-ctrls{display:flex;align-items:center;gap:8px;margin-top:12px}
+.sh-nav{
+  flex:0 0 auto;width:50px;height:50px;border-radius:14px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:17px;color:var(--ink2);
+  background:color-mix(in srgb, var(--card) 60%, transparent);transition:all .15s ease;
+}
+.sh-nav:active{transform:scale(.95)}
+.sh-play{
+  flex:1 1 auto;min-height:52px;border-radius:14px;background:var(--ink);color:var(--bg);
+  font-size:14.5px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .15s ease,background .2s ease;
+}
+.sh-play:active{transform:scale(.985)}
+.sh-play.on{background:var(--gold);color:var(--card)}
+@media (prefers-color-scheme: dark){
+  .sh-play{background:var(--gold);color:#17130F}
+  .sh-play.on{background:var(--bad);color:#17130F}
+}
+.sh-empty{padding:26px 4px 14px;text-align:center;color:var(--soft);font-size:13px;line-height:1.7}
+
+/* quiz tweaks for 3 scripts */
+.qtext{overflow-wrap:anywhere}
+.qtext.cjk{letter-spacing:.01em;line-height:1.55}
+.expl .ans-rd{font-size:12.5px;color:var(--ink2);margin-top:5px;overflow-wrap:anywhere;line-height:1.5}
+.expl .ans-pron{font-size:12.5px;color:var(--gold);margin-top:4px;overflow-wrap:anywhere;font-weight:600}
+.missed .mi i.rd{display:block;font-style:normal;font-size:11px;color:var(--gold);margin-top:2px;overflow-wrap:anywhere}
+
+/* header tweaks for taller sticky block */
+.hd-in{padding-bottom:0}
+.pbar{margin-top:8px}
+
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <div>
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="3.6" rx="1.8"/><path d="M6.2 10.4v7.4M9.9 10.4v7.4M13.6 10.4v7.4M17.3 10.4v7.4M21 10.4v5.6M3 10.4v5.6"/></svg>
+        JUNO HAIR · MYEONGDONG
+      </div>
+      <h1>Salon <em>3 Languages</em></h1>
+    </div>
+    <div class="tally">
+      <b id="tallyNum">0<i> / 45</i></b>
+      <span id="tallyLab">ENGLISH · 외웠어요</span>
+    </div>
+  </div>
+  <div class="pbar"><i id="pbarFill"></i></div>
+  <div class="langbar" role="tablist" aria-label="언어 선택">
+    <button class="lang-btn on" role="tab" data-lang="en" aria-selected="true"><span class="fl">🇺🇸</span>English</button>
+    <button class="lang-btn" role="tab" data-lang="ja" aria-selected="false"><span class="fl">🇯🇵</span>日本語</button>
+    <button class="lang-btn" role="tab" data-lang="zh" aria-selected="false"><span class="fl">🇨🇳</span>中文</button>
+  </div>
+  <nav class="seg" role="tablist">
+    <span class="seg-ind" id="segInd" data-i="0"></span>
+    <button class="seg-btn on" role="tab" data-tab="study"><span class="k">01</span>배우기</button>
+    <button class="seg-btn" role="tab" data-tab="shadow"><span class="k">02</span>쉐도잉</button>
+    <button class="seg-btn" role="tab" data-tab="quiz"><span class="k">03</span>퀴즈</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="screen" id="studyScreen">
+    <div class="filters">
+      <div class="chips" id="chips"></div>
+      <div class="searchrow">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="q" type="search" placeholder="표현·상황 검색 (예: 다운펌, 予約, 预约)" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="tg" id="speedBtn" aria-pressed="false"><b>1.0x</b></button>
+      </div>
+      <div class="toggles">
+        <button class="tg" id="tgFav"><span class="dot"></span>★ 즐겨찾기</button>
+        <button class="tg" id="tgEn"><span class="dot"></span>원문 가리기</button>
+        <button class="tg" id="tgKo"><span class="dot"></span>뜻 가리기</button>
+      </div>
+      <p class="hintline" id="hintLine" hidden>가린 곳을 탭하면 바로 볼 수 있어요</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="note">
+      <span class="sig">Juno Hair Myeongdong</span>
+      명동 살롱에서 바로 쓰는 표현 45개 × English · 日本語 · 中文<br>
+      가격 예시는 매장 기준으로 바꿔 쓰세요<br>
+      <a href="prompt:살롱 3개 국어 회화 앱에 자주 쓰는 표현 더 추가해줘">표현 더 추가하기</a>
+    </div>
+  </section>
+
+  <section class="screen" id="shadowScreen" hidden>
+    <div class="filters">
+      <div class="chips" id="shChips"></div>
+      <div class="toggles">
+        <button class="tg" id="shAuto"><span class="dot"></span>자동 진행</button>
+        <button class="tg" id="shLoopOne"><span class="dot"></span>🔁 이 문장만 반복</button>
+        <button class="tg" id="shRepeat"><span class="dot"></span>🔊 계속 듣기</button>
+      </div>
+      <p class="hintline" id="shHint">1.0x로 듣고 → 0.7x 천천히 → 4초 동안 따라 말하기 순서로 진행됩니다</p>
+    </div>
+    <div class="sh-card" id="shCard" data-phase="idle">
+      <div class="sh-top"><span class="sh-pos" id="shPos">01 / 45</span><span class="sh-ch" id="shCh"></span></div>
+      <div class="sh-scene" id="shScene"></div>
+      <p class="sh-native" id="shNative"></p>
+      <p class="sh-reading" id="shReading"></p>
+      <div class="sh-pronwrap">
+        <span class="sh-lab">한글 발음</span>
+        <p class="sh-pron" id="shPron"></p>
+      </div>
+      <p class="sh-ko" id="shKo"></p>
+      <div class="sh-steps" id="shSteps">
+        <div class="sh-step" data-step="listen"><b>1</b><span>듣기 1.0x</span></div>
+        <div class="sh-step" data-step="slow"><b>2</b><span>천천히 0.7x</span></div>
+        <div class="sh-step" data-step="speak"><b>3</b><span>따라 말하기</span></div>
+      </div>
+      <div class="sh-stage">
+        <div class="sh-stage-lab" id="shStageLab">연습 시작을 누르면 원어민 음성으로 시작합니다</div>
+        <div class="sh-bar"><i id="shBarFill"></i></div>
+        <div class="sh-count" id="shCount"></div>
+      </div>
+      <div class="sh-rate" id="shRate">
+        <button class="sh-rate-btn ok" data-rate="ok" aria-pressed="false">매끄럽게 됨</button>
+        <button class="sh-rate-btn more" data-rate="more" aria-pressed="false">더 연습</button>
+      </div>
+      <div class="sh-ctrls">
+        <button class="sh-nav" id="shPrev" aria-label="이전 문장">⏮</button>
+        <button class="sh-play" id="shPlay"><span id="shPlayLab">▶ 연습 시작</span></button>
+        <button class="sh-nav" id="shNext" aria-label="다음 문장">⏭</button>
+      </div>
+    </div>
+    <div class="note">
+      <span class="sig">Shadowing Loop</span>
+      듣기 → 천천히 → 따라 말하기 · ‘더 연습’으로 표시한 문장만 모아 반복할 수 있어요
+    </div>
+  </section>
+
+  <section class="screen" id="quizScreen" hidden>
+    <div id="quizSetup">
+      <div class="setup-h">
+        <h2>실전 퀴즈</h2>
+        <p>상황을 고르면 10문제가 나옵니다. 지금 고른 언어(English · 日本語 · 中文) 기준으로 출제되고, 답을 고르면 바로 채점·해설이 붙습니다.</p>
+      </div>
+      <div class="chips" id="qChips"></div>
+      <div class="bestline"><span>최고 점수</span><b id="bestVal">—</b></div>
+      <button class="start" id="startBtn">10문제 시작하기</button>
+    </div>
+
+    <div id="quizRun" hidden>
+      <div class="qmeta"><b id="qPos">1 / 10</b><span id="qScore">0점</span></div>
+      <div class="qbar"><i id="qFill"></i></div>
+      <div class="qcard">
+        <div class="qlab" id="qLab">이 상황, 영어로</div>
+        <div class="qscene" id="qScene"></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="expl" id="expl" hidden></div>
+      <button class="next" id="nextBtn" hidden>다음 문제</button>
+    </div>
+
+    <div id="quizDone" hidden>
+      <div class="done">
+        <div class="score" id="doneScore">0<i>/10</i></div>
+        <p class="doneMsg" id="doneMsg"></p>
+        <p class="best" id="doneBest"></p>
+        <div class="doneBtns">
+          <button id="againBtn" class="primary">다시 풀기</button>
+          <button id="toStudyBtn">배우기로</button>
+        </div>
+        <div class="missed" id="missed"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+const DATA = {"chapters":[{"n":1,"ko":"인사 & 예약 확인","en":"Welcome & Check-in","ja":"ご挨拶・予約確認","zh":"问候与预约确认"},{"n":2,"ko":"스타일 & 기장 상담","en":"Consultation","ja":"カウンセリング","zh":"发型与长度咨询"},{"n":3,"ko":"가격 & 시술내역서·서명","en":"Pricing & Statement","ja":"料金・施術明細・署名","zh":"价格·服务明细·签字"},{"n":4,"ko":"샴푸 & 두피·헤드스파","en":"Shampoo & Spa Care","ja":"シャンプー・頭皮ケア・ヘッドスパ","zh":"洗发·头皮·头部SPA"},{"n":5,"ko":"시술 중 스몰톡 & 체크","en":"Chairside & Small Talk","ja":"施術中のトーク・確認","zh":"施术中的闲聊与确认"},{"n":6,"ko":"결제 & 마무리 배웅","en":"Checkout & Farewell","ja":"お会計・お見送り","zh":"结账与送别"}],"items":[{"id":"s01","ch":1,"scene":"예약 고객 맞이","key":{"en":"reservation","ja":"予約","zh":"预约"},"en":{"text":"Hi, welcome to Juno Hair Myeongdong. Do you have a reservation with us today?","stress":"HI, WEL-come to JU-no HAIR MYEONG-dong. / Do you have a res-er-VA-tion with us to-DAY?","pron":"하이, 웰컴 투 주노 헤어 명동. 두 유 해브 어 레저베이션 위드 어스 투데이?","ko":"안녕하세요, 준오헤어 명동점입니다. 오늘 예약하셨나요?","alt":"Do you have a booking with us today?","altKo":"","tip":"문을 열고 들어온 고객에게는 눈을 맞추고 바로 인사하세요. 매장 이름까지 붙이면 안내가 한 번에 끝납니다."},"ja":{"text":"いらっしゃいませ、ジュノヘア明洞店でございます。本日はご予約はございますか？","kana":"いらっしゃいませ、ジュノヘアみょんどんてんでございます。ほんじつはごよやくはございますか？","pron":"이랏샤이마세, 주노헤아 묘온동텐데 고자이마스. 혼지쓰와 고요야쿠와 고자이마스카?","ko":"안녕하세요, 준오헤어 명동점입니다. 오늘 예약하셨나요?","alt":"本日はご予約をいただいておりますでしょうか？","altKo":"오늘 예약하고 오셨을까요?","tip":"문을 열고 들어온 고객에게는 눈을 맞추고 바로 인사하세요. 매장 이름까지 붙이면 안내가 한 번에 끝납니다."},"zh":{"text":"您好，欢迎光临 Juno Hair 明洞店。请问您今天有预约吗？","pinyin":"Nín hǎo, huānyíng guānglín Juno Hair Míngdòng diàn. Qǐngwèn nín jīntiān yǒu yùyuē ma?","pron":"닌 하오, 환잉 광린 쥬노 헤어 밍동 뎬. 칭원 닌 진톈 요우 위위에 마?","ko":"안녕하세요, 준오헤어 명동점입니다. 오늘 예약하셨나요?","alt":"请问您今天预约了吗？","altKo":"오늘 예약하셨나요?","tip":"문을 열고 들어온 고객에게는 눈을 맞추고 바로 인사하세요. 매장 이름까지 붙이면 안내가 한 번에 끝납니다."},"replies":{"en":[{"text":"Yes, under the name Daniel Kim, at three.","ko":"네, 다니엘 김으로 3시에 예약했어요."},{"text":"No, I don't. Do you have any openings?","ko":"아니요, 혹시 지금 자리 있나요?"}],"ja":[{"text":"はい、ダニエル・キムの名前で3時から予約しています。","kana":"はい、だにえる・きむのなまえでさんじからよやくしています。","pron":"하이, 다니에루 키무노 나마에데 산지카라 요야쿠시테이마스.","ko":"네, 다니엘 김으로 3시에 예약했어요."},{"text":"いいえ、していません。今空いている席はありますか？","kana":"いいえ、していません。いまあいているせきはありますか？","pron":"이이에, 시테이마센. 이마 아이테이루 세키와 아리마스카?","ko":"아니요, 혹시 지금 자리 있나요?"}],"zh":[{"text":"有的，我用 Daniel Kim 的名字预约了3点。","pinyin":"Yǒu de, wǒ yòng Daniel Kim de míngzi yùyuē le sān diǎn.","pron":"요우 더, 워 용 다니엘 킴 더 밍즈 위위에 러 싼 뎬.","ko":"네, 다니엘 김으로 3시에 예약했어요."},{"text":"没有。现在有空位吗？","pinyin":"Méiyǒu. Xiànzài yǒu kòngwèi ma?","pron":"메이요우. 시엔자이 요우 콩웨이 마?","ko":"아니요, 혹시 지금 자리 있나요?"}]}},{"id":"s02","ch":1,"scene":"예약자 이름 확인","key":{"en":"name","ja":"お名前","zh":"贵姓"},"en":{"text":"May I have your name, please?","stress":"May I HAVE your NAME, please?","pron":"메이 아이 해브 유어 네임, 플리즈?","ko":"성함이 어떻게 되세요?","alt":"Could I get the name on the reservation?","altKo":"","tip":"이름을 못 알아들으면 \"Could you spell that for me?\"로 한 번 더 확인하세요. 철자를 받아 적으면 실수가 없습니다."},"ja":{"text":"お名前をお伺いできますか？","kana":"おなまえをおうかがいできますか？","pron":"오나마에오 오우카가이 데키마스카?","ko":"성함이 어떻게 되세요?","alt":"ご予約のお名前を教えていただけますか？","altKo":"예약하신 성함을 알려주시겠어요?","tip":"이름을 못 알아들으면 「もう一度お名前をお願いします」로 한 번 더 확인하세요. 천천히 듣고 적어 두면 실수가 없습니다."},"zh":{"text":"请问您贵姓？","pinyin":"Qǐngwèn nín guìxìng?","pron":"칭원 닌 궤싱?","ko":"성함이 어떻게 되세요?","alt":"请问预约的名字是哪位？","altKo":"예약 이름이 어떻게 되세요?","tip":"이름을 못 알아들으면 「请再说一遍名字」로 다시 확인하세요. 메모해 두면 실수가 없습니다."},"replies":{"en":[{"text":"It's Sophia.","ko":"소피아예요."},{"text":"It's under my friend's name, Minji.","ko":"친구 민지 이름으로 했어요."}],"ja":[{"text":"ソフィアです。","kana":"そふぃあです。","pron":"소피아데스.","ko":"소피아예요."},{"text":"友達のミンジの名前で予約しています。","kana":"ともだちの みんじの なまえで よやくしています。","pron":"토모다치노 민지노 나마에데 요야쿠시테이마스.","ko":"친구 민지 이름으로 했어요."}],"zh":[{"text":"我叫 Sophia。","pinyin":"Wǒ jiào Sophia.","pron":"워 쟈오 소피아.","ko":"소피아예요."},{"text":"是用我朋友敏智的名字预约的。","pinyin":"Shì yòng wǒ péngyou Mǐnzhì de míngzi yùyuē de.","pron":"스 용 워 펑요우 민즈 더 밍즈 위위에 더.","ko":"친구 민지 이름으로 했어요."}]}},{"id":"s03","ch":1,"scene":"예약 확인 마무리","key":{"en":"stylist","ja":"担当","zh":"服务"},"en":{"text":"Perfect, you're all set. I'll be your stylist today.","stress":"PER-fect, you're ALL SET. / I'll be your STY-list to-DAY.","pron":"퍼펙트, 유어 올 셋. 아일 비 유어 스타일리스트 투데이.","ko":"좋습니다, 준비 다 됐습니다. 오늘 제가 담당하겠습니다.","alt":"Great, I'll be taking care of you today.","altKo":"","tip":"all set은 '준비 완료'. 예약 확인, 결제 마무리 어디에나 붙일 수 있는 만능 표현입니다."},"ja":{"text":"かしこまりました。準備が整いましたので、本日は私が担当させていただきます。","kana":"かしこまりました。じゅんびがととのいましたので、ほんじつはわたしがたんとうさせていただきます。","pron":"가시코마리마시타. 준비가 토토노이마시타노데, 혼지쓰와 와타시가 탄토오 사세테 이타다키마스.","ko":"좋습니다, 준비 다 됐습니다. 오늘 제가 담당하겠습니다.","alt":"では、本日は私が担当いたします。","altKo":"오늘 제가 담당하겠습니다.","tip":"all set은 '준비 완료'. 예약 확인, 결제 마무리 어디에나 붙일 수 있는 만능 표현입니다."},"zh":{"text":"好的，都安排好了。今天由我来为您服务。","pinyin":"Hǎo de, dōu ānpái hǎo le. Jīntiān yóu wǒ lái wèi nín fúwù.","pron":"하오 더, 도우 안파이 하오 러. 진톈 요우 워 라이 웨이 닌 푸우.","ko":"좋습니다, 준비 다 됐습니다. 오늘 제가 담당하겠습니다.","alt":"今天由我为您做头发。","altKo":"오늘 제가 시술해 드리겠습니다.","tip":"all set은 '준비 완료'. 예약 확인, 결제 마무리 어디에나 붙일 수 있는 만능 표현입니다."},"replies":{"en":[{"text":"Oh, great. Thank you.","ko":"아, 좋네요. 감사합니다."}],"ja":[{"text":"あ、よかったです。ありがとうございます。","kana":"あ、よかったです。ありがとうございます。","pron":"아, 요캇타데스. 아리가토오 고자이마스.","ko":"아, 좋네요. 감사합니다."}],"zh":[{"text":"哦，太好了。谢谢。","pinyin":"Ó, tài hǎo le. Xièxie.","pron":"오, 타이 하오 러. 시에시에.","ko":"아, 좋네요. 감사합니다."}]}},{"id":"s04","ch":1,"scene":"짐·외투 보관 안내","key":{"en":"coat","ja":"お荷物","zh":"外套"},"en":{"text":"May I take your coat and bag? I'll keep them at the counter.","stress":"May I take your COAT and BAG? / I'll keep them at the COUN-ter.","pron":"메이 아이 테익 유어 코트 앤 백? 아일 킵 뎀 앳 더 카운터.","ko":"코트와 가방 맡아드릴까요? 카운터에 보관해 드리겠습니다.","alt":"Let me hang your coat for you.","altKo":"","tip":"가방은 직접 들고 있고 싶어 하는 고객이 많습니다. \"No problem, just let me know.\"로 가볍게 넘기세요."},"ja":{"text":"コートとお荷物をお預かりしましょうか？カウンターでお預かりいたします。","kana":"こーとと おにもつを おあずかりしましょうか？かうんたーで おあずかりいたします。","pron":"코오토토 오니모쓰오 오아즈카리시마쇼카? 카운타아데 오아즈카리 이타시마스.","ko":"코트와 가방 맡아드릴까요? 카운터에 보관해 드리겠습니다.","alt":"コートをお預かりいたしますね。","altKo":"코트 맡아드릴게요.","tip":"가방은 직접 들고 있고 싶어 하는 고객이 많습니다. 「かしこまりました」라고 가볍게 받아주세요."},"zh":{"text":"我帮您放一下外套和包，好吗？我会放在柜台保管。","pinyin":"Wǒ bāng nín fàng yíxià wàitào hé bāo, hǎo ma? Wǒ huì fàng zài guìtái bǎoguǎn.","pron":"워 방 닌 팡 이샤 와이타오 허 바오, 하오 마? 워 후이 팡 자이 궤타이 바오관.","ko":"코트와 가방 맡아드릴까요? 카운터에 보관해 드리겠습니다.","alt":"我帮您挂一下外套吧。","altKo":"외투 걸어드릴게요.","tip":"가방은 직접 들고 있고 싶어 하는 고객이 많습니다. 「好的，没问题」라고 가볍게 받아주세요."},"replies":{"en":[{"text":"Yes, please. Thank you.","ko":"네, 부탁드려요. 감사합니다."},{"text":"No, thanks. I'll keep my bag with me.","ko":"아니요, 가방은 제가 들고 있을게요."}],"ja":[{"text":"はい、お願いします。ありがとうございます。","kana":"はい、おねがいします。ありがとうございます。","pron":"하이, 오네가이시마스. 아리가토오 고자이마스.","ko":"네, 부탁드려요. 감사합니다."},{"text":"いいえ、結構です。荷物は自分で持ちます。","kana":"いいえ、けっこうです。にもつは じぶんで もちます。","pron":"이이에, 켁코오데스. 니모쓰와 지분데 모치마스.","ko":"아니요, 가방은 제가 들고 있을게요."}],"zh":[{"text":"好的，麻烦您了。谢谢。","pinyin":"Hǎo de, máfan nín le. Xièxie.","pron":"하오 더, 마판 닌 러. 시에시에.","ko":"네, 부탁드려요. 감사합니다."},{"text":"不用了，谢谢。包我自己拿着就好。","pinyin":"Búyòng le, xièxie. Bāo wǒ zìjǐ názhe jiù hǎo.","pron":"부용 러, 시에시에. 바오 워 즈지 나저 지우 하오.","ko":"아니요, 가방은 제가 들고 있을게요."}]}},{"id":"s05","ch":1,"scene":"음료 안내","key":{"en":"drink","ja":"お飲み物","zh":"咖啡"},"en":{"text":"Would you like something to drink? We have coffee, tea, and water.","stress":"Would you like SOME-thing to DRINK? / We have COF-fee, TEA, and WA-ter.","pron":"우쥬 라이크 썸씽 투 드링크? 위 해브 커피, 티, 앤 워터.","ko":"뭐 좀 드시겠어요? 커피, 차, 물이 있습니다.","alt":"Can I get you a coffee or tea while you wait?","altKo":"","tip":"샴푸 전에 한 번 더 물어보면 세심한 디자이너로 기억됩니다."},"ja":{"text":"お飲み物はいかがですか？コーヒー、お茶、お水がございます。","kana":"おのみものは いかがですか？こーひー、おちゃ、おみずが ございます。","pron":"오노미모노와 이카가데스카? 코오히이, 오차, 오미즈가 고자이마스.","ko":"뭐 좀 드시겠어요? 커피, 차, 물이 있습니다.","alt":"お待ちの間に、コーヒーかお茶はいかがですか？","altKo":"기다리시는 동안 커피나 차 드릴까요?","tip":"샴푸 전에 한 번 더 물어보면 세심한 디자이너로 기억됩니다."},"zh":{"text":"您想喝点什么吗？我们有咖啡、茶和水。","pinyin":"Nín xiǎng hē diǎn shénme ma? Wǒmen yǒu kāfēi, chá hé shuǐ.","pron":"닌 샹 허 뎬 션머 마? 워먼 요우 카페이, 차 허 슈이.","ko":"뭐 좀 드시겠어요? 커피, 차, 물이 있습니다.","alt":"等的时候来杯咖啡或茶吗？","altKo":"기다리시는 동안 커피나 차 드릴까요?","tip":"샴푸 전에 한 번 더 물어보면 세심한 디자이너로 기억됩니다."},"replies":{"en":[{"text":"Just water, please.","ko":"물만 주세요."},{"text":"Coffee would be great, thank you.","ko":"커피 주시면 좋겠어요, 감사합니다."}],"ja":[{"text":"お水だけでお願いします。","kana":"おみずだけで おねがいします。","pron":"오미즈다케데 오네가이시마스.","ko":"물만 주세요."},{"text":"コーヒーをいただけると嬉しいです、ありがとうございます。","kana":"こーひーを いただけると うれしいです、ありがとうございます。","pron":"코오히이오 이타다케루토 우레시이데스, 아리가토오 고자이마스.","ko":"커피 주시면 좋겠어요, 감사합니다."}],"zh":[{"text":"水就好，谢谢。","pinyin":"Shuǐ jiù hǎo, xièxie.","pron":"슈이 지우 하오, 시에시에.","ko":"물만 주세요."},{"text":"来杯咖啡就太好了，谢谢。","pinyin":"Lái bēi kāfēi jiù tài hǎo le, xièxie.","pron":"라이 베이 카페이 지우 타이 하오 러, 시에시에.","ko":"커피 주시면 좋겠어요, 감사합니다."}]}},{"id":"s06","ch":1,"scene":"잠시 대기 안내","key":{"en":"minutes","ja":"10分","zh":"十分钟"},"en":{"text":"It'll be about ten minutes. Please make yourself comfortable.","stress":"It'll be a-BOUT TEN MIN-utes. / Please make your-SELF COM-fort-able.","pron":"이를 비 어바웃 텐 미닛. 플리즈 메익 유어셀프 컴퍼터블.","ko":"10분 정도 기다리셔야 합니다. 편하게 앉아 계세요.","alt":"We're running about ten minutes behind — thank you for waiting.","altKo":"","tip":"지연될 때는 예상 시간을 숫자로 딱 말하는 게 가장 프로페셔널합니다. 어림값이라도 말하세요."},"ja":{"text":"10分ほどお待ちいただきます。どうぞ楽にお掛けください。","kana":"じゅっぷんほど おまちいただきます。どうぞ らくに おかけください。","pron":"쥽푼호도 오마치 이타다키마스. 도오조 라쿠니 오카케쿠다사이.","ko":"10분 정도 기다리셔야 합니다. 편하게 앉아 계세요.","alt":"10分ほど遅れております。お待ちいただきありがとうございます。","altKo":"10분 정도 늦어지고 있습니다. 기다려 주셔서 감사합니다.","tip":"지연될 때는 예상 시간을 숫자로 딱 말하는 게 가장 프로페셔널합니다. 어림값이라도 말하세요."},"zh":{"text":"大约需要等十分钟。请随意坐，别客气。","pinyin":"Dàyuē xūyào děng shí fēnzhōng. Qǐng suíyì zuò, bié kèqi.","pron":"다위에 쉬야오 더엉 스 펀중. 칭 수이이 주어, 비에 커치.","ko":"10분 정도 기다리셔야 합니다. 편하게 앉아 계세요.","alt":"我们大概晚十分钟，感谢您的等待。","altKo":"10분 정도 늦어요. 기다려 주셔서 감사합니다.","tip":"지연될 때는 예상 시간을 숫자로 딱 말하는 게 가장 프로페셔널합니다. 어림값이라도 말하세요."},"replies":{"en":[{"text":"That's fine, no rush.","ko":"괜찮아요, 서두르지 않아도 돼요."},{"text":"Okay, I'll be right here.","ko":"네, 여기 있을게요."}],"ja":[{"text":"大丈夫ですよ、急いでいませんので。","kana":"だいじょうぶですよ、いそいでいませんので。","pron":"다이조오부데스요, 이소이데 이마센노데.","ko":"괜찮아요, 서두르지 않아도 돼요."},{"text":"わかりました、ここにいますね。","kana":"わかりました、ここにいますね。","pron":"와카리마시타, 코코니 이마스네.","ko":"네, 여기 있을게요."}],"zh":[{"text":"没关系，不着急。","pinyin":"Méi guānxi, bù zháojí.","pron":"메이 관시, 부 자오지.","ko":"괜찮아요, 서두르지 않아도 돼요."},{"text":"好的，我就在这里等。","pinyin":"Hǎo de, wǒ jiù zài zhèlǐ děng.","pron":"하오 더, 워 지우 자이 저리 더엉.","ko":"네, 여기 있을게요."}]}},{"id":"s07","ch":1,"scene":"좌석 안내","key":{"en":"chair","ja":"お席","zh":"座位"},"en":{"text":"Thank you for waiting. Please come this way — your chair is ready.","stress":"THANK you for WAIT-ing. / Please come THIS WAY — your CHAIR is REA-dy.","pron":"땡큐 포 웨이팅. 플리즈 컴 디스 웨이. 유어 체어 이즈 레디.","ko":"기다려 주셔서 감사합니다. 이쪽으로 오세요. 자리 준비됐습니다.","alt":"I'm ready for you now — right this way.","altKo":"","tip":"손바닥을 펴서 방향을 보여주며 말하면 외국인 고객이 훨씬 편하게 따라옵니다."},"ja":{"text":"お待たせいたしました。こちらへどうぞ、お席のご用意ができました。","kana":"おまたせいたしました。こちらへどうぞ、おせきの ごよういが できました。","pron":"오마타세 이타시마시타. 코치라에 도오조, 오세키노 고요이가 데키마시타.","ko":"기다려 주셔서 감사합니다. 이쪽으로 오세요. 자리 준비됐습니다.","alt":"お待たせしました、どうぞこちらへ。","altKo":"기다리게 해서 죄송합니다, 이쪽으로 오세요.","tip":"손바닥을 펴서 방향을 보여주며 말하면 외국인 고객이 훨씬 편하게 따라옵니다."},"zh":{"text":"让您久等了。这边请，座位准备好了。","pinyin":"Ràng nín jiǔděng le. Zhèbiān qǐng, zuòwèi zhǔnbèi hǎo le.","pron":"랑 닌 지우더엉 러. 저볜 칭, 주어웨이 준베이 하오 러.","ko":"기다려 주셔서 감사합니다. 이쪽으로 오세요. 자리 준비됐습니다.","alt":"我准备好了，您这边请。","altKo":"준비됐습니다, 이쪽으로 오세요.","tip":"손바닥을 펴서 방향을 보여주며 말하면 외국인 고객이 훨씬 편하게 따라옵니다."},"replies":{"en":[{"text":"Great, thanks.","ko":"좋아요, 고마워요."}],"ja":[{"text":"ありがとうございます。","kana":"ありがとうございます。","pron":"아리가토오 고자이마스.","ko":"좋아요, 고마워요."}],"zh":[{"text":"好的，谢谢。","pinyin":"Hǎo de, xièxie.","pron":"하오 더, 시에시에.","ko":"좋아요, 고마워요."}]}},{"id":"s08","ch":2,"scene":"원하는 스타일 물을 때","key":{"en":"thinking","ja":"今日","zh":"发型"},"en":{"text":"Before we start, what are you thinking of doing today?","stress":"Be-FORE we START, / what are you THINK-ing of DO-ing to-DAY?","pron":"비포 위 스타트, 왓 아 유 씽킹 오브 두잉 투데이?","ko":"시작하기 전에 오늘 어떻게 해드릴까요?","alt":"What can I do for you today?","altKo":"","tip":"\"What do you want?\"는 무뚝뚝하게 들립니다. \"What are you thinking of doing?\"가 훨씬 부드러운 상담 오프닝입니다."},"ja":{"text":"始める前に、今日はどのようにしたいですか？","kana":"はじめるまえに、きょうは どのように したいですか？","pron":"하지메루 마에니, 쿄오와 도노요오니 시타이데스카?","ko":"시작하기 전에 오늘 어떻게 해드릴까요?","alt":"今日はどういたしましょうか？","altKo":"오늘 어떻게 해드릴까요?","tip":"「何にしますか」는 무뚝뚝하게 들립니다. 「どのようにしたいですか」가 훨씬 부드러운 상담 오프닝입니다."},"zh":{"text":"开始之前，想问一下今天想做什么样的发型？","pinyin":"Kāishǐ zhīqián, xiǎng wèn yíxià jīntiān xiǎng zuò shénme yàng de fàxíng?","pron":"카이스 즈치엔, 샹 원 이샤 진톈 샹 주어 션머 양 더 파싱?","ko":"시작하기 전에 오늘 어떻게 해드릴까요?","alt":"今天想怎么弄呢？","altKo":"오늘 어떻게 해드릴까요?","tip":"「你想干什么」는 무뚝뚝합니다. 「想做什么样的发型」처럼 물으면 훨씬 부드럽습니다."},"replies":{"en":[{"text":"I want to go shorter for summer.","ko":"여름이라 짧게 하고 싶어요."},{"text":"Just a trim, please.","ko":"그냥 다듬어 주세요."}],"ja":[{"text":"夏なので短めにしたいです。","kana":"なつなので みじかめに したいです。","pron":"나쓰나노데 미지카메니 시타이데스.","ko":"여름이라 짧게 하고 싶어요."},{"text":"とりあえず整えるだけでいいです。","kana":"とりあえず ととのえるだけで いいです。","pron":"토리아에즈 토토노에루 다케데 이이데스.","ko":"그냥 다듬어 주세요."}],"zh":[{"text":"夏天了，想剪短一点。","pinyin":"Xiàtiān le, xiǎng jiǎn duǎn yìdiǎn.","pron":"시아톈 러, 샹 지엔 두안 이뎬.","ko":"여름이라 짧게 하고 싶어요."},{"text":"就修剪一下就好。","pinyin":"Jiù xiūjiǎn yíxià jiù hǎo.","pron":"지우 시우지엔 이샤 지우 하오.","ko":"그냥 다듬어 주세요."}]}},{"id":"s09","ch":2,"scene":"레퍼런스 사진 확인","key":{"en":"photo","ja":"写真","zh":"照片"},"en":{"text":"Do you have a reference photo I can look at?","stress":"Do you have a REF-er-ence PHO-to I can LOOK at?","pron":"두 유 해브 어 레퍼런스 포토 아이 캔 룩 앳?","ko":"참고하실 사진 있으세요?","alt":"Could you show me the picture you saved?","altKo":"","tip":"사진을 받으면 \"This length, right here?\"라며 손가락으로 짚어 확인하세요. 말보다 정확합니다."},"ja":{"text":"参考にしたいお写真はありますか？","kana":"さんこうに したい おしゃしんは ありますか？","pron":"산코오니 시타이 오샤신와 아리마스카?","ko":"참고하실 사진 있으세요?","alt":"保存されている写真を見せていただけますか？","altKo":"저장해 두신 사진 보여주시겠어요?","tip":"사진을 받으면 「この長さで合っていますか」라며 손가락으로 짚어 확인하세요. 말보다 정확합니다."},"zh":{"text":"您有参考照片可以给我看一下吗？","pinyin":"Nín yǒu cānkǎo zhàopiàn kěyǐ gěi wǒ kàn yíxià ma?","pron":"닌 요우 찬카오 자오피엔 커이 게이 워 칸 이샤 마?","ko":"참고하실 사진 있으세요?","alt":"可以把存的照片给我看看吗？","altKo":"저장하신 사진 보여주시겠어요?","tip":"사진을 받으면 「这个长度对吗」라며 손가락으로 짚어 확인하세요. 말보다 정확합니다."},"replies":{"en":[{"text":"Yes, I saved one on my phone.","ko":"네, 핸드폰에 저장해 놨어요."},{"text":"No, I just want something clean and natural.","ko":"없어요, 그냥 깔끔하고 자연스럽게 하고 싶어요."}],"ja":[{"text":"はい、スマホに保存してあります。","kana":"はい、すまほに ほぞんして あります。","pron":"하이, 스마호니 호존시테 아리마스.","ko":"네, 핸드폰에 저장해 놨어요."},{"text":"ないです。ただ、清潔感のある自然な感じにしたいです。","kana":"ないです。ただ、せいけつかんの ある しぜんな かんじに したいです。","pron":"나이데스. 타다, 세이케쓰칸노 아루 시젠나 칸지니 시타이데스.","ko":"없어요, 그냥 깔끔하고 자연스럽게 하고 싶어요."}],"zh":[{"text":"有的，我存在手机里了。","pinyin":"Yǒu de, wǒ cún zài shǒujī lǐ le.","pron":"요우 더, 워 춘 자이 셔우지 리 러.","ko":"네, 핸드폰에 저장해 놨어요."},{"text":"没有，就想要干净自然的。","pinyin":"Méiyǒu, jiù xiǎng yào gānjìng zìrán de.","pron":"메이요우, 지우 샹 야오 간징 즈란 더.","ko":"없어요, 그냥 깔끔하고 자연스럽게 하고 싶어요."}]}},{"id":"s10","ch":2,"scene":"커트 기장 확인","key":{"en":"length","ja":"長さ","zh":"长度"},"en":{"text":"How much would you like me to take off the length?","stress":"How MUCH would you like me to TAKE OFF the LENGTH?","pron":"하우 머치 우쥬 라이크 미 투 테익 오프 더 렝쓰?","ko":"기장은 얼마나 잘라드릴까요?","alt":"How many centimeters are we cutting off?","altKo":"","tip":"손가락으로 3cm를 보여주며 \"About this much?\"라고 하면 오해가 확 줄어듭니다."},"ja":{"text":"長さはどのくらい切りましょうか？","kana":"ながさは どのくらい きりましょうか？","pron":"나가사와 도노쿠라이 키리마쇼오카?","ko":"기장은 얼마나 잘라드릴까요?","alt":"何センチくらい切りますか？","altKo":"몇 센티 정도 자를까요?","tip":"손가락으로 3cm를 보여주며 「このくらいでよろしいですか」라고 하면 오해가 확 줄어듭니다."},"zh":{"text":"长度想剪掉多少呢？","pinyin":"Chángdù xiǎng jiǎn diào duōshao ne?","pron":"창두 샹 지엔 댸 뚜어샤오 너?","ko":"기장은 얼마나 잘라드릴까요?","alt":"大概要剪几厘米？","altKo":"몇 센티 정도 자를까요?","tip":"손가락으로 3cm를 보여주며 「差不多这么长」이라고 하면 오해가 확 줄어듭니다."},"replies":{"en":[{"text":"About three centimeters, please.","ko":"3센티 정도요."},{"text":"Just the damaged ends — not too much.","ko":"상한 끝부분만요, 너무 많이 말고요."}],"ja":[{"text":"3センチくらいでお願いします。","kana":"さんせんちくらいで おねがいします。","pron":"산센치쿠라이데 오네가이시마스.","ko":"3센티 정도요."},{"text":"傷んだ毛先だけ、切りすぎないでください。","kana":"いたんだ けさきだけ、きりすぎないで ください。","pron":"이탄다 케사키다케, 키리스기나이데 쿠다사이.","ko":"상한 끝부분만요, 너무 많이 말고요."}],"zh":[{"text":"剪三厘米左右吧。","pinyin":"Jiǎn sān límǐ zuǒyòu ba.","pron":"지엔 산 리미 주어요우 바.","ko":"3센티 정도요."},{"text":"只剪掉分叉的发尾，别剪太多。","pinyin":"Zhǐ jiǎn diào fēnchā de fàwěi, bié jiǎn tài duō.","pron":"즈 지엔 댸 펀차 더 파웨이, 비에 지엔 타이 뚜어.","ko":"상한 끝부분만요, 너무 많이 말고요."}]}},{"id":"s11","ch":2,"scene":"레이어드컷 제안","key":{"en":"layered","ja":"レイヤー","zh":"层次"},"en":{"text":"I'd suggest a layered cut — it'll give your hair more movement.","stress":"I'd sug-GEST a LAY-ered CUT — / it'll give your HAIR more MOVE-ment.","pron":"아이드 서제스트 어 레이어드 컷. 이를 기브 유어 헤어 모어 무브먼트.","ko":"레이어드 컷을 추천드립니다. 머리에 결이 살아날 거예요.","alt":"Layers would take some weight off the ends.","altKo":"","tip":"제안에는 이유를 붙이세요. \"it'll give more movement\"처럼 결과를 말하면 신뢰가 생깁니다."},"ja":{"text":"レイヤーカットをおすすめします。動きが出て、髪が軽くなりますよ。","kana":"れいやーかっとを おすすめします。うごきが でて、かみが かるく なりますよ。","pron":"레이야아 캇토오 오스스메시마스. 우고키가 데테, 카미가 카루쿠 나리마스요.","ko":"레이어드 컷을 추천드립니다. 머리에 결이 살아날 거예요.","alt":"レイヤーを入れると、毛先の重さが軽くなります。","altKo":"레이어를 넣으면 끝부분 무게가 가벼워집니다.","tip":"제안에는 이유를 붙이세요. 「動きが出ますよ」처럼 결과를 말하면 신뢰가 생깁니다."},"zh":{"text":"我建议做一个层次剪，头发会更有动感。","pinyin":"Wǒ jiànyì zuò yí ge céngcì jiǎn, tóufa huì gèng yǒu dònggǎn.","pron":"워 지엔이 주어 이 거 츠엉츠 지엔, 토우파 후이 궝 요우 둥간.","ko":"레이어드 컷을 추천드립니다. 머리에 결이 살아날 거예요.","alt":"剪出层次，发尾会没那么厚重。","altKo":"레이어를 넣으면 끝부분이 덜 무거워집니다.","tip":"제안에는 이유를 붙이세요. 「会更有动感」처럼 결과를 말하면 신뢰가 생깁니다."},"replies":{"en":[{"text":"That sounds good — let's do that.","ko":"좋네요, 그렇게 해주세요."},{"text":"Will it be hard to style in the morning?","ko":"아침에 손질하기 어렵지 않을까요?"}],"ja":[{"text":"いいですね、それでお願いします。","kana":"いいですね、それで おねがいします。","pron":"이이데스네, 소레데 오네가이시마스.","ko":"좋네요, 그렇게 해주세요."},{"text":"朝のスタイリングは大変じゃないですか？","kana":"あさの すたいりんぐは たいへんじゃないですか？","pron":"아사노 스타일링구와 다이헨쟈나이데스카?","ko":"아침에 손질하기 어렵지 않을까요?"}],"zh":[{"text":"听起来不错，就这么做吧。","pinyin":"Tīng qǐlái búcuò, jiù zhème zuò ba.","pron":"팅 치라이 부춰, 지우 저머 주어 바.","ko":"좋네요, 그렇게 해주세요."},{"text":"早上会很难打理吗？","pinyin":"Zǎoshang huì hěn nán dǎlǐ ma?","pron":"자오샹 후이 헌 난 다리 마?","ko":"아침에 손질하기 어렵지 않을까요?"}]}},{"id":"s12","ch":2,"scene":"다운펌·맨즈펌 제안","key":{"en":"perm","ja":"ダウンパーマ","zh":"服帖烫"},"en":{"text":"For men, a down perm keeps the sides flat and makes styling easier.","stress":"For MEN, a DOWN PERM keeps the SIDES FLAT / and makes STYL-ing EA-si-er.","pron":"포 멘, 어 다운 펌 킵스 더 사이즈 플랫 앤 메익스 스타일링 이지어.","ko":"남성분은 다운펌을 하면 옆머리가 눌려 스타일링이 편해집니다.","alt":"A volume magic straight perm would smooth out the frizz.","altKo":"","tip":"볼륨매직·복구매직은 volume magic straight perm. 손상이 걱정되면 \"with a softer formula\"를 덧붙이세요."},"ja":{"text":"男性でしたら、ダウンパーマをするとサイドが落ち着いて、セットが楽になります。","kana":"だんせいでしたら、だうんぱーまを すると さいどが おちついて、せっとが らくに なります。","pron":"단세이데시타라, 다운파아마오 스루토 사이도가 오치쓰이테, 셋토가 라쿠니 나리마스.","ko":"남성분은 다운펌을 하면 옆머리가 눌려 스타일링이 편해집니다.","alt":"ボリュームマジックストレートパーマなら、広がりを抑えられます。","altKo":"볼륨매직이라면 부스스함을 잡아줍니다.","tip":"볼륨매직은 「ボリュームマジック」. 손상이 걱정되면 「低刺激の薬剤で」를 덧붙이세요."},"zh":{"text":"男士的话，做个服帖烫，两侧会平顺很多，打理也更容易。","pinyin":"Nánshì de huà, zuò ge fútiē tàng, liǎngcè huì píngshùn hěn duō, dǎlǐ yě gèng róngyì.","pron":"난스 더 화, 주어 거 푸티에 탕, 량처 후이 핑순 헌 뚜어, 다리 예 궝 룽이.","ko":"남성분은 다운펌을 하면 옆머리가 눌려 스타일링이 편해집니다.","alt":"做个魔力拉直烫，可以改善毛躁。","altKo":"볼륨매직을 하면 부스스함이 정돈됩니다.","tip":"볼륨매직은 「魔力拉直烫」. 손상이 걱정되면 「用温和一点的药水」를 덧붙이세요."},"replies":{"en":[{"text":"How long does a down perm usually last?","ko":"다운펌은 보통 얼마나 가요?"},{"text":"I had one before, but it faded fast.","ko":"예전에 했는데 금방 풀렸어요."}],"ja":[{"text":"ダウンパーマは普通どのくらい持ちますか？","kana":"だうんぱーまは ふつう どのくらい もちますか？","pron":"다운파아마와 후쓰우 도노쿠라이 모치마스카?","ko":"다운펌은 보통 얼마나 가요?"},{"text":"前にやったのですが、すぐに取れてしまいました。","kana":"まえに やったのですが、すぐに とれて しまいました。","pron":"마에니 얏타노데스가, 스구니 토레테 시마이마시타.","ko":"예전에 했는데 금방 풀렸어요."}],"zh":[{"text":"服帖烫一般能保持多久？","pinyin":"Fútiē tàng yìbān néng bǎochí duōjiǔ?","pron":"푸티에 탕 이반 능 바오츠 뚜어지우?","ko":"다운펌은 보통 얼마나 가요?"},{"text":"我以前做过，但很快就没了。","pinyin":"Wǒ yǐqián zuò guo, dàn hěn kuài jiù méi le.","pron":"워 이치엔 주어 궈, 단 헌 콰이 지우 메이 러.","ko":"예전에 했는데 금방 풀렸어요."}]}},{"id":"s13","ch":2,"scene":"탈색·손상 이력 확인","key":{"en":"bleached","ja":"ブリーチ","zh":"漂"},"en":{"text":"Have you colored or bleached your hair in the last six months?","stress":"Have you COL-ored or BLEACHED your HAIR / in the LAST SIX MONTHS?","pron":"해브 유 컬러드 오어 블리치드 유어 헤어 인 더 라스트 식스 먼스?","ko":"최근 6개월 안에 염색이나 탈색을 하신 적 있나요?","alt":"When was your last color or bleach?","altKo":"","tip":"시술 전 필수 질문입니다. box dye라고 하면 집에서 직접 한 염색이라는 뜻이에요."},"ja":{"text":"この半年以内にカラーやブリーチをされましたか？","kana":"この はんとし いないに からーや ぶりーちを されましたか？","pron":"코노 한토시 이나이니 카라아야 부리이치오 사레마시타카?","ko":"최근 6개월 안에 염색이나 탈색을 하신 적 있나요?","alt":"最後にカラーやブリーチをしたのはいつですか？","altKo":"마지막으로 염색이나 탈색을 한 게 언제예요?","tip":"시술 전 필수 질문입니다. 「市販のカラー剤」라고 하면 집에서 직접 한 염색이라는 뜻이에요."},"zh":{"text":"最近半年内染过或漂过头发吗？","pinyin":"Zuìjìn bàn nián nèi rǎn guo huò piāo guo tóufa ma?","pron":"쭈이진 반 니엔 네이 란 궈 훠 피아오 궈 토우파 마?","ko":"최근 6개월 안에 염색이나 탈색을 하신 적 있나요?","alt":"上次染发或漂发是什么时候？","altKo":"마지막 염색이나 탈색이 언제였어요?","tip":"시술 전 필수 질문입니다. 「自己在家染的」이라고 하면 집에서 직접 한 염색이라는 뜻이에요."},"replies":{"en":[{"text":"I bleached it about two months ago.","ko":"두 달 전쯤 탈색했어요."},{"text":"No, I haven't touched it in a year.","ko":"아니요, 1년 동안 아무것도 안 했어요."}],"ja":[{"text":"2か月前くらいにブリーチしました。","kana":"にかげつまえくらいに ぶりーちしました。","pron":"니카게쓰 마에쿠라이니 부리이치 시마시타.","ko":"두 달 전쯤 탈색했어요."},{"text":"いいえ、1年間何もしていません。","kana":"いいえ、いちねんかん なにも していません。","pron":"이이에, 이치넨칸 나니모 시테이마센.","ko":"아니요, 1년 동안 아무것도 안 했어요."}],"zh":[{"text":"大概两个月前漂过。","pinyin":"Dàyuē liǎng ge yuè qián piāo guo.","pron":"다위에 량 거 위에 치엔 피아오 궈.","ko":"두 달 전쯤 탈색했어요."},{"text":"没有，我一年都没动过头发。","pinyin":"Méiyǒu, wǒ yì nián dōu méi dòng guo tóufa.","pron":"메이요우, 워 이 니엔 도우 메이 둥 궈 토우파.","ko":"아니요, 1년 동안 아무것도 안 했어요."}]}},{"id":"s14","ch":2,"scene":"손상 모발 안내","key":{"en":"dry","ja":"乾燥","zh":"发尾"},"en":{"text":"Your ends are a little dry from the bleach, so I'll go easy on the heat today.","stress":"Your ENDS are a LIT-tle DRY from the BLEACH, / so I'll go EA-sy on the HEAT to-DAY.","pron":"유어 엔즈 아 어 리틀 드라이 프롬 더 블리치, 쏘 아일 고 이지 온 더 힛 투데이.","ko":"탈색 때문에 끝머리가 조금 건조해서 오늘은 열을 약하게 하겠습니다.","alt":"Let's add a repair treatment to protect the ends.","altKo":"","tip":"go easy on은 '약하게 하다'. 열·약제 강도를 조절한다고 설명할 때 딱 맞는 표현입니다."},"ja":{"text":"ブリーチで毛先が少し乾燥しているので、今日は熱を控えめにします。","kana":"ぶりーちで けさきが すこし かんそうしているので、きょうは ねつを ひかえめに します。","pron":"부리이치데 케사키가 스코시 칸소오시테이루노데, 쿄오와 네쓰오 히카에메니 시마스.","ko":"탈색 때문에 끝머리가 조금 건조해서 오늘은 열을 약하게 하겠습니다.","alt":"毛先を守るために、リペアトリートメントを入れましょう。","altKo":"끝머리를 보호할 수 있는 복구 트리트먼트를 넣죠.","tip":"「熱を控えめにします」는 '열을 약하게 하겠다'. 열·약제 강도를 조절한다고 설명할 때 딱 맞는 표현입니다."},"zh":{"text":"漂过之后发尾有点干，今天我会把温度调低一点。","pinyin":"Piāo guo zhīhòu fàwěi yǒudiǎn gān, jīntiān wǒ huì bǎ wēndù tiáo dī yìdiǎn.","pron":"피아오 궈 즈허우 파웨이 요우뎬 간, 진톈 워 후이 바 원두 탸오 디 이뎬.","ko":"탈색 때문에 끝머리가 조금 건조해서 오늘은 열을 약하게 하겠습니다.","alt":"加一个修护护理来保护发尾吧。","altKo":"끝머리를 보호하는 복구 케어를 추가하죠.","tip":"「把温度调低一点」는 열을 약하게 한다는 뜻. 열·약제 강도를 조절한다고 설명할 때 딱 맞습니다."},"replies":{"en":[{"text":"That's fine — I trust you.","ko":"괜찮아요, 믿을게요."},{"text":"Should I stop bleaching for a while?","ko":"당분간 탈색은 쉬어야 할까요?"}],"ja":[{"text":"大丈夫です、信じています。","kana":"だいじょうぶです、しんじています。","pron":"다이조오부데스, 신지테이마스.","ko":"괜찮아요, 믿을게요."},{"text":"しばらくブリーチは控えたほうがいいですか？","kana":"しばらく ぶりーちは ひかえた ほうが いいですか？","pron":"시바라쿠 부리이치와 히카에타 호오가 이이데스카?","ko":"당분간 탈색은 쉬어야 할까요?"}],"zh":[{"text":"没关系，我相信您。","pinyin":"Méi guānxi, wǒ xiāngxìn nín.","pron":"메이 관시, 워 샹신 닌.","ko":"괜찮아요, 믿을게요."},{"text":"我是不是该停一段时间不漂了？","pinyin":"Wǒ shì bu shì gāi tíng yí duàn shíjiān bù piāo le?","pron":"워 스 부 스 가이 팅 이 돤 스지엔 부 피아오 러?","ko":"당분간 탈색은 쉬어야 할까요?"}]}},{"id":"s15","ch":2,"scene":"시술 전 최종 확인","key":{"en":"confirm","ja":"確認","zh":"确认"},"en":{"text":"Just to confirm — short layers around the face, and keep the back length. Is that right?","stress":"Just to con-FIRM — / SHORT LAY-ers a-ROUND the FACE, / and KEEP the BACK LENGTH. / Is that RIGHT?","pron":"저스트 투 컨펌. 숏 레이어스 어라운드 더 페이스, 앤 킵 더 백 렝쓰. 이즈 댓 라잇?","ko":"정리하면 앞쪽은 짧은 레이어, 뒷머리는 기장 유지. 맞으시죠?","alt":"So, face-framing layers and keep the back — did I get that right?","altKo":"","tip":"가위 들기 전 이 한마디가 컴플레인을 가장 많이 줄여줍니다. 반드시 되짚으세요."},"ja":{"text":"念のため確認させてください。顔まわりは短めのレイヤー、後ろは長さを残す。これで合っていますか？","kana":"ねんのため かくにんさせてください。かおまわりは みじかめの れいやー、うしろは ながさを のこす。これで あっていますか？","pron":"넨노타메 카쿠닌 사세테 쿠다사이. 카오마와리와 미지카메노 레이야아, 우시로와 나가사오 노코스. 코레데 앗테이마스카?","ko":"정리하면 앞쪽은 짧은 레이어, 뒷머리는 기장 유지. 맞으시죠?","alt":"顔まわりのレイヤーと、後ろは長さそのままで合っていますか？","altKo":"얼굴 옆 레이어, 뒤는 기장 유지가 맞으시죠?","tip":"가위 들기 전 이 한마디가 컴플레인을 가장 많이 줄여줍니다. 반드시 되짚으세요."},"zh":{"text":"跟您确认一下：脸周围剪短一点的层次，后面保留长度。对吗？","pinyin":"Gēn nín quèrèn yíxià: liǎn zhōuwéi jiǎn duǎn yìdiǎn de céngcì, hòumiàn bǎoliú chángdù. Duì ma?","pron":"건 닌 췌런 이샤: 리엔 저우웨이 지엔 두안 이뎬 더 츠엉츠, 허우미엔 바오리우 창두. 두이 마?","ko":"정리하면 앞쪽은 짧은 레이어, 뒷머리는 기장 유지. 맞으시죠?","alt":"脸周的层次，后面长度不变，对吗？","altKo":"얼굴 옆 레이어와 뒷기장 유지, 맞으시죠?","tip":"가위 들기 전 이 한마디가 컴플레인을 가장 많이 줄여줍니다. 반드시 되짚으세요."},"replies":{"en":[{"text":"Yes, exactly.","ko":"네, 정확해요."},{"text":"Actually, can we keep the front a little longer?","ko":"아, 앞쪽은 조금 더 길게 해주실 수 있나요?"}],"ja":[{"text":"はい、その通りです。","kana":"はい、そのとおりです。","pron":"하이, 소노토오리데스.","ko":"네, 정확해요."},{"text":"あ、前はもう少し長く残せますか？","kana":"あ、まえは もうすこし ながく のこせますか？","pron":"아, 마에와 모오 스코시 나가쿠 노코세마스카?","ko":"아, 앞쪽은 조금 더 길게 해주실 수 있나요?"}],"zh":[{"text":"对，完全正确。","pinyin":"Duì, wánquán zhèngquè.","pron":"두이, 완취엔 정췌.","ko":"네, 정확해요."},{"text":"其实前面可以留长一点吗？","pinyin":"Qíshí qiánmiàn kěyǐ liú cháng yìdiǎn ma?","pron":"치스 치엔미엔 커이 리우 창 이뎬 마?","ko":"아, 앞쪽은 조금 더 길게 해주실 수 있나요?"}]}},{"id":"s16","ch":3,"scene":"가격 설명 시작","key":{"en":"price","ja":"料金","zh":"价格"},"en":{"text":"Let me go over the price with you before we begin.","stress":"Let me GO O-ver the PRICE with you / be-FORE we be-GIN.","pron":"렛 미 고 오버 더 프라이스 위드 유 비포 위 비긴.","ko":"시작 전에 가격을 먼저 설명드릴게요.","alt":"Here's the breakdown of the service.","altKo":"","tip":"go over는 '하나씩 짚어 설명하다'. 가격 이야기를 자연스럽게 꺼내는 문장입니다."},"ja":{"text":"始める前に、料金をご説明させていただきます。","kana":"はじめるまえに、りょうきんを ごせつめいさせていただきます。","pron":"하지메루 마에니, 료오킨오 고세쓰메이 사세테 이타다키마스.","ko":"시작 전에 가격을 먼저 설명드릴게요.","alt":"こちらが施術内容と料金です。","altKo":"이게 시술 내용과 금액입니다.","tip":"「ご説明させていただきます」는 가격 이야기를 정중하게 꺼내는 문장입니다."},"zh":{"text":"开始之前，我先跟您说一下价格。","pinyin":"Kāishǐ zhīqián, wǒ xiān gēn nín shuō yíxià jiàgé.","pron":"카이스 즈치엔, 워 시엔 건 닌 솨오 이샤 지아거.","ko":"시작 전에 가격을 먼저 설명드릴게요.","alt":"这是服务项目的明细。","altKo":"시술 항목 내역입니다.","tip":"「我先跟您说一下」는 가격 이야기를 부드럽게 꺼내는 표현입니다."},"replies":{"en":[{"text":"Okay, go ahead.","ko":"네, 말씀하세요."},{"text":"Is tax included in that?","ko":"세금 포함인가요?"}],"ja":[{"text":"はい、どうぞ。","kana":"はい、どうぞ。","pron":"하이, 도오조.","ko":"네, 말씀하세요."},{"text":"税金は含まれていますか？","kana":"ぜいきんは ふくまれていますか？","pron":"제이킨와 후쿠마레테 이마스카?","ko":"세금 포함인가요?"}],"zh":[{"text":"好的，请说。","pinyin":"Hǎo de, qǐng shuō.","pron":"하오 더, 칭 솨오.","ko":"네, 말씀하세요."},{"text":"含税吗？","pinyin":"Hán shuì ma?","pron":"한 슈이 마?","ko":"세금 포함인가요?"}]}},{"id":"s17","ch":3,"scene":"항목별 금액 설명","key":{"en":"treatment","ja":"トリートメント","zh":"护理"},"en":{"text":"The cut and the treatment together come to ninety thousand won.","stress":"The CUT and the TREAT-ment to-GE-ther / come to NINE-ty THOU-sand WON.","pron":"더 컷 앤 더 트리트먼트 투게더 컴 투 나인티 싸우전드 원.","ko":"커트와 트리트먼트 합쳐서 9만 원입니다.","alt":"That comes to ninety thousand won in total.","altKo":"","tip":"금액은 예시입니다 — 매장 가격으로 바꿔 쓰세요. come to는 '합계가 ~가 되다'."},"ja":{"text":"カットとトリートメントを合わせて9万ウォンです。","kana":"かっとと とりーとめんとを あわせて きゅうまんうぉんです。","pron":"캇토토 토리이토멘토오 아와세테 큐우만 워온데스.","ko":"커트와 트리트먼트 합쳐서 9만 원입니다.","alt":"合計で9万ウォンになります。","altKo":"합계 9만 원입니다.","tip":"금액은 예시입니다 — 매장 가격으로 바꿔 쓰세요. 「合わせて〜です」는 '합쳐서 ~입니다'."},"zh":{"text":"剪发加护理，一共九万韩元。","pinyin":"Jiǎnfà jiā hùlǐ, yígòng jiǔ wàn Hányuán.","pron":"지엔파 지아 후리, 이궁 지우 완 한위엔.","ko":"커트와 트리트먼트 합쳐서 9만 원입니다.","alt":"总共九万韩元。","altKo":"합계 9만 원입니다.","tip":"금액은 예시입니다 — 매장 가격으로 바꿔 쓰세요. 「一共」은 '합계'라는 뜻입니다."},"replies":{"en":[{"text":"Okay, that's fine.","ko":"네, 알겠습니다."},{"text":"Oh, I didn't know the treatment was extra.","ko":"아, 트리트먼트가 추가인 줄 몰랐어요."}],"ja":[{"text":"はい、わかりました。","kana":"はい、わかりました。","pron":"하이, 와카리마시타.","ko":"네, 알겠습니다."},{"text":"あ、トリートメントは別料金だったんですね。","kana":"あ、とりーとめんとは べつりょうきんだったんですね。","pron":"아, 토리이토멘토와 베쓰료오킨닷탄데스네.","ko":"아, 트리트먼트가 추가인 줄 몰랐어요."}],"zh":[{"text":"好的，没问题。","pinyin":"Hǎo de, méi wèntí.","pron":"하오 더, 메이 원티.","ko":"네, 알겠습니다."},{"text":"啊，我不知道护理是另外收费的。","pinyin":"A, wǒ bù zhīdào hùlǐ shì lìngwài shōufèi de.","pron":"아, 워 부 즈따오 후리 스 링와이 셔우페이 더.","ko":"아, 트리트먼트가 추가인 줄 몰랐어요."}]}},{"id":"s18","ch":3,"scene":"시술내역서 안내","key":{"en":"statement","ja":"明細書","zh":"明细单"},"en":{"text":"This is your service statement — it shows each step and the price.","stress":"This is your SERV-ice STATE-ment — / it SHOWS each STEP and the PRICE.","pron":"디스 이즈 유어 서비스 스테이트먼트. 잇 쇼즈 이치 스텝 앤 더 프라이스.","ko":"시술 내역서입니다. 각 단계와 금액이 적혀 있어요.","alt":"Here's the detailed breakdown of your service.","altKo":"","tip":"statement는 매장에서 쓰는 시술내역서. breakdown도 같은 뜻으로 자주 씁니다."},"ja":{"text":"こちらが施術明細書です。各ステップと料金が書かれています。","kana":"こちらが しじゅつめいさいしょです。かくすてっぷと りょうきんが かかれています。","pron":"코치라가 시쥬쓰 메이사이쇼데스. 카쿠 스텟푸토 료오킨가 카카레테 이마스.","ko":"시술 내역서입니다. 각 단계와 금액이 적혀 있어요.","alt":"施術内容の詳しい内訳です。","altKo":"시술 내용의 자세한 내역입니다.","tip":"시술내역서는 「施術明細書」. 「内訳」도 같은 뜻으로 자주 씁니다."},"zh":{"text":"这是您的服务明细单，上面写着每一步和价格。","pinyin":"Zhè shì nín de fúwù míngxìdān, shàngmiàn xiězhe měi yí bù hé jiàgé.","pron":"저 스 닌 더 푸우 밍시단, 샹미엔 시에저 메이 이 부 허 지아거.","ko":"시술 내역서입니다. 각 단계와 금액이 적혀 있어요.","alt":"这是您服务的详细项目。","altKo":"시술의 자세한 내역입니다.","tip":"시술내역서는 「服务明细单」. 「明细」도 같은 뜻으로 자주 씁니다."},"replies":{"en":[{"text":"Thank you. Can I get a copy?","ko":"감사합니다. 사본 받을 수 있나요?"},{"text":"Oh, the treatment is a separate charge?","ko":"아, 트리트먼트가 따로 결제인가요?"}],"ja":[{"text":"ありがとうございます。コピーをいただけますか？","kana":"ありがとうございます。こぴーを いただけますか？","pron":"아리가토오 고자이마스. 코피이오 이타다케마스카?","ko":"감사합니다. 사본 받을 수 있나요?"},{"text":"あ、トリートメントは別会計ですか？","kana":"あ、とりーとめんとは べつかいけいですか？","pron":"아, 토리이토멘토와 베쓰카이케이데스카?","ko":"아, 트리트먼트가 따로 결제인가요?"}],"zh":[{"text":"谢谢，可以给我一份复印件吗？","pinyin":"Xièxie, kěyǐ gěi wǒ yí fèn fùyìnjiàn ma?","pron":"시에시에, 커이 게이 워 이 펀 푸인지엔 마?","ko":"감사합니다. 사본 받을 수 있나요?"},{"text":"哦，护理是另外收费的吗？","pinyin":"Ó, hùlǐ shì lìngwài shōufèi de ma?","pron":"오, 후리 스 링와이 셔우페이 더 마?","ko":"아, 트리트먼트가 따로 결제인가요?"}]}},{"id":"s19","ch":3,"scene":"멤버십 할인 설명","key":{"en":"discount","ja":"割引","zh":"折扣"},"en":{"text":"You're a member, so the discount is already applied.","stress":"You're a MEM-ber, / so the DIS-count is AL-rea-dy ap-PLIED.","pron":"유어 어 멤버, 쏘 더 디스카운트 이즈 얼레디 어플라이드.","ko":"회원이시라 할인이 이미 적용되어 있습니다.","alt":"I've applied your membership discount.","altKo":"","tip":"applied는 '적용됐다'. 포인트 사용은 \"Can I use my points on this?\"로 물어옵니다."},"ja":{"text":"会員様なので、割引はすでに適用されています。","kana":"かいいんさまなので、わりびきは すでに てきようされています。","pron":"카이인사마나노데, 와리비키와 스데니 테키요오 사레테 이마스.","ko":"회원이시라 할인이 이미 적용되어 있습니다.","alt":"会員割引を適用させていただきました。","altKo":"회원 할인을 적용해 드렸습니다.","tip":"「割引はすでに適用されています」는 '할인이 이미 적용됐다'. 포인트 사용은 「ポイントは使えますか」로 물어옵니다."},"zh":{"text":"您是会员，折扣已经自动打好了。","pinyin":"Nín shì huìyuán, zhékòu yǐjīng zìdòng dǎ hǎo le.","pron":"닌 스 후이위엔, 저커우 이징 즈둥 다 하오 러.","ko":"회원이시라 할인이 이미 적용되어 있습니다.","alt":"已经帮您用了会员折扣。","altKo":"회원 할인을 적용해 드렸습니다.","tip":"「折扣已经打好了」는 '할인이 이미 적용됐다'. 포인트 사용은 「可以用积分吗」로 물어옵니다."},"replies":{"en":[{"text":"Great, thank you.","ko":"좋네요, 감사합니다."},{"text":"Can I use my points on this?","ko":"포인트 사용할 수 있나요?"}],"ja":[{"text":"よかったです、ありがとうございます。","kana":"よかったです、ありがとうございます。","pron":"요캇타데스, 아리가토오 고자이마스.","ko":"좋네요, 감사합니다."},{"text":"ポイントは使えますか？","kana":"ぽいんとは つかえますか？","pron":"포인토와 쓰카에마스카?","ko":"포인트 사용할 수 있나요?"}],"zh":[{"text":"太好了，谢谢。","pinyin":"Tài hǎo le, xièxie.","pron":"타이 하오 러, 시에시에.","ko":"좋네요, 감사합니다."},{"text":"这个可以用积分吗？","pinyin":"Zhège kěyǐ yòng jīfēn ma?","pron":"저거 커이 융 지펀 마?","ko":"포인트 사용할 수 있나요?"}]}},{"id":"s20","ch":3,"scene":"총액 확인","key":{"en":"total","ja":"合計","zh":"一共"},"en":{"text":"The total comes to ninety thousand won, including the treatment.","stress":"The TO-tal comes to NINE-ty THOU-sand WON, / in-CLUD-ing the TREAT-ment.","pron":"더 토탈 컴즈 투 나인티 싸우전드 원, 인클루딩 더 트리트먼트.","ko":"트리트먼트 포함해서 총 9만 원입니다.","alt":"Your total is ninety thousand won.","altKo":"","tip":"총액은 \"Your total comes to ~\"가 가장 명확합니다. 결제 전에 한 번 더 짚어주세요."},"ja":{"text":"トリートメント込みで、合計9万ウォンです。","kana":"とりーとめんとこみで、ごうけい きゅうまんうぉんです。","pron":"토리이토멘토 코미데, 고오케이 큐우만 워온데스.","ko":"트리트먼트 포함해서 총 9만 원입니다.","alt":"合計は9万ウォンになります。","altKo":"총액은 9만 원입니다.","tip":"총액은 「合計〜です」가 가장 명확합니다. 결제 전에 한 번 더 짚어주세요."},"zh":{"text":"包含护理在内，一共九万韩元。","pinyin":"Bāohán hùlǐ zàinèi, yígòng jiǔ wàn Hányuán.","pron":"바오한 후리 자이네이, 이궁 지우 완 한위엔.","ko":"트리트먼트 포함해서 총 9만 원입니다.","alt":"您的总额是九万韩元。","altKo":"총액은 9만 원입니다.","tip":"총액은 「一共〜」가 가장 명확합니다. 결제 전에 한 번 더 짚어주세요."},"replies":{"en":[{"text":"Okay, card is fine.","ko":"네, 카드로 할게요."},{"text":"Could you split it between two cards?","ko":"카드 두 장으로 나눠 결제할 수 있나요?"}],"ja":[{"text":"はい、カードで大丈夫です。","kana":"はい、かーどで だいじょうぶです。","pron":"하이, 카아도데 다이조오부데스.","ko":"네, 카드로 할게요."},{"text":"カード2枚に分けて払えますか？","kana":"かーど にまいに わけて はらえますか？","pron":"카아도 니마이니 와케테 하라에마스카?","ko":"카드 두 장으로 나눠 결제할 수 있나요?"}],"zh":[{"text":"好的，刷卡就行。","pinyin":"Hǎo de, shuākǎ jiù xíng.","pron":"하오 더, 솨카 지우 싱.","ko":"네, 카드로 할게요."},{"text":"可以分两张卡刷吗？","pinyin":"Kěyǐ fēn liǎng zhāng kǎ shuā ma?","pron":"커이 펀 량 장 카 솨 마?","ko":"카드 두 장으로 나눠 결제할 수 있나요?"}]}},{"id":"s21","ch":3,"scene":"패드 서명 안내","key":{"en":"sign","ja":"サイン","zh":"签名"},"en":{"text":"Could you sign here on the pad to confirm the service?","stress":"Could you SIGN here on the PAD / to con-FIRM the SERV-ice?","pron":"쿠쥬 사인 히어 온 더 패드 투 컨펌 더 서비스?","ko":"시술 확인 서명을 여기 패드에 해주시겠어요?","alt":"Just your signature at the bottom, please.","altKo":"","tip":"손가락으로 서명칸을 가리키며 말하면 짧게 말해도 바로 알아듣습니다."},"ja":{"text":"施術確認のため、こちらにサインをお願いできますか？","kana":"しじゅつかくにんの ため、こちらに さいんを おねがいできますか？","pron":"시쥬쓰 카쿠닌노 타메, 코치라니 사인오 오네가이 데키마스카?","ko":"시술 확인 서명을 여기 패드에 해주시겠어요?","alt":"一番下にご署名をお願いします。","altKo":"맨 아래에 서명해 주세요.","tip":"손가락으로 서명칸을 가리키며 말하면 짧게 말해도 바로 알아듣습니다."},"zh":{"text":"麻烦您在这里的平板上签名，确认服务。","pinyin":"Máfan nín zài zhèlǐ de píngbǎn shàng qiānmíng, quèrèn fúwù.","pron":"마판 닌 자이 저리 더 핑반 샹 치엔밍, 췌런 푸우.","ko":"시술 확인 서명을 여기 패드에 해주시겠어요?","alt":"请在下面签个名就好。","altKo":"아래에 서명만 해주세요.","tip":"손가락으로 서명칸을 가리키며 말하면 짧게 말해도 바로 알아듣습니다."},"replies":{"en":[{"text":"Sure. Here?","ko":"네. 여기요?"},{"text":"Do I need to sign for the discount too?","ko":"할인 때문에 서명이 필요한 건가요?"}],"ja":[{"text":"はい、ここですか？","kana":"はい、ここですか？","pron":"하이, 코코데스카?","ko":"네. 여기요?"},{"text":"割引のためにもサインが必要ですか？","kana":"わりびきの ためにも さいんが ひつようですか？","pron":"와리비키노 타메니모 사인가 히쓰요오데스카?","ko":"할인 때문에 서명이 필요한 건가요?"}],"zh":[{"text":"好的，这里吗？","pinyin":"Hǎo de, zhèlǐ ma?","pron":"하오 더, 저리 마?","ko":"네. 여기요?"},{"text":"打折也需要签名吗？","pinyin":"Dǎzhé yě xūyào qiānmíng ma?","pron":"다저 예 쉬야오 치엔밍 마?","ko":"할인 때문에 서명이 필요한 건가요?"}]}},{"id":"s22","ch":3,"scene":"내역서 사본 전달","key":{"en":"copy","ja":"コピー","zh":"记录"},"en":{"text":"This copy is yours — you can keep it for your records.","stress":"This CO-py is YOURS — / you can KEEP it for your RE-cords.","pron":"디스 카피 이즈 유어스. 유 캔 킵 잇 포 유어 레코즈.","ko":"이 사본은 고객님 것이니 보관하세요.","alt":"Would you like me to email you a copy?","altKo":"","tip":"for your records는 '기록용으로'. 사본을 건네며 한마디 붙이면 훨씬 정중합니다."},"ja":{"text":"こちらのコピーはお客様の分です。お控えとしてお持ちください。","kana":"こちらの こぴーは おきゃくさまの ぶんです。おひかえとして おもちください。","pron":"코치라노 코피이는 오캬쿠사마노 분데스. 오히카에토시테 오모치쿠다사이.","ko":"이 사본은 고객님 것이니 보관하세요.","alt":"コピーをメールでお送りしましょうか？","altKo":"사본을 이메일로 보내드릴까요?","tip":"「お控え」는 '보관용 사본'. 사본을 건네며 한마디 붙이면 훨씬 정중합니다."},"zh":{"text":"这份是给您的，可以留着做记录。","pinyin":"Zhè fèn shì gěi nín de, kěyǐ liúzhe zuò jìlù.","pron":"저 펀 스 게이 닌 더, 커이 리우저 주어 지루.","ko":"이 사본은 고객님 것이니 보관하세요.","alt":"需要我把复印件发邮件给您吗？","altKo":"사본을 이메일로 보내드릴까요?","tip":"「留着做记录」는 '기록용으로 보관하세요'. 사본을 건네며 한마디 붙이면 훨씬 정중합니다."},"replies":{"en":[{"text":"Thanks, that's helpful.","ko":"고마워요, 도움이 되네요."}],"ja":[{"text":"ありがとうございます、助かります。","kana":"ありがとうございます、たすかります。","pron":"아리가토오 고자이마스, 타스카리마스.","ko":"고마워요, 도움이 되네요."}],"zh":[{"text":"谢谢，很有帮助。","pinyin":"Xièxie, hěn yǒu bāngzhù.","pron":"시에시에, 헌 요우 방주.","ko":"고마워요, 도움이 되네요."}]}},{"id":"s23","ch":4,"scene":"샴푸대 이동","key":{"en":"shampoo","ja":"シャンプー","zh":"洗头"},"en":{"text":"I'll take you to the shampoo area now. Please watch your step.","stress":"I'll take you to the SHAM-poo ARE-a now. / Please WATCH your STEP.","pron":"아일 테익 유 투 더 샴푸 에어리어 나우. 플리즈 와치 유어 스텝.","ko":"샴푸대로 안내하겠습니다. 발밑 조심하세요.","alt":"Right this way to the shampoo station.","altKo":"","tip":"계단이나 턱이 있으면 watch your step을 꼭 붙이세요. 사고 예방이 먼저입니다."},"ja":{"text":"シャンプー台へご案内します。足元にお気をつけください。","kana":"しゃんぷーだいへ ごあんないします。あしもとに おきをつけください。","pron":"샹푸우다이에 고안나이시마스. 아시모토니 오키오 쓰케쿠다사이.","ko":"샴푸대로 안내하겠습니다. 발밑 조심하세요.","alt":"シャンプー台はこちらです。","altKo":"샴푸대는 이쪽입니다.","tip":"계단이나 턱이 있으면 watch your step을 꼭 붙이세요. 사고 예방이 먼저입니다."},"zh":{"text":"我带您去洗头区，请小心脚下。","pinyin":"Wǒ dài nín qù xǐtóu qū, qǐng xiǎoxīn jiǎoxià.","pron":"워 다이 닌 취 시토우 취, 칭 시아오신 지아오시아.","ko":"샴푸대로 안내하겠습니다. 발밑 조심하세요.","alt":"洗头区这边请。","altKo":"샴푸대는 이쪽입니다.","tip":"계단이나 턱이 있으면 watch your step을 꼭 붙이세요. 사고 예방이 먼저입니다."},"replies":{"en":[{"text":"Okay, thank you.","ko":"네, 감사합니다."}],"ja":[{"text":"はい、ありがとうございます。","kana":"はい、ありがとうございます。","pron":"하이, 아리가토오 고자이마스.","ko":"네, 감사합니다."}],"zh":[{"text":"好的，谢谢。","pinyin":"Hǎo de, xièxie.","pron":"하오 더, 시에시에.","ko":"네, 감사합니다."}]}},{"id":"s24","ch":4,"scene":"물 온도 확인","key":{"en":"temperature","ja":"温度","zh":"水温"},"en":{"text":"Is the water temperature okay for you?","stress":"Is the WA-ter TEM-per-a-ture o-KAY for you?","pron":"이즈 더 워터 템퍼러처 오케이 포 유?","ko":"물 온도 괜찮으세요?","alt":"Too hot, too cold, or just right?","altKo":"","tip":"눈을 감고 누워 있어도 대답하기 쉽게 두 선택지로 물어보세요."},"ja":{"text":"お湯の温度はいかがですか？","kana":"おゆの おんどは いかがですか？","pron":"오유노 온도와 이카가데스카?","ko":"물 온도 괜찮으세요?","alt":"熱すぎますか、それともちょうどいいですか？","altKo":"뜨거운가요, 아니면 딱 좋은가요?","tip":"눈을 감고 누워 있어도 대답하기 쉽게 두 선택지로 물어보세요."},"zh":{"text":"水温可以吗？","pinyin":"Shuǐwēn kěyǐ ma?","pron":"슈이원 커이 마?","ko":"물 온도 괜찮으세요?","alt":"太烫、太凉，还是刚刚好？","altKo":"뜨거운가요, 차가운가요, 딱 좋은가요?","tip":"눈을 감고 누워 있어도 대답하기 쉽게 두 선택지로 물어보세요."},"replies":{"en":[{"text":"It's perfect.","ko":"딱 좋아요."},{"text":"A little warmer, please.","ko":"조금 더 따뜻하게 해주세요."}],"ja":[{"text":"ちょうどいいです。","kana":"ちょうどいいです。","pron":"쵸오도 이이데스.","ko":"딱 좋아요."},{"text":"もう少し温かくしてください。","kana":"もうすこし あたたかく してください。","pron":"모오 스코시 아타타카쿠 시테쿠다사이.","ko":"조금 더 따뜻하게 해주세요."}],"zh":[{"text":"刚刚好。","pinyin":"Gānggāng hǎo.","pron":"강강 하오.","ko":"딱 좋아요."},{"text":"请再热一点。","pinyin":"Qǐng zài rè yìdiǎn.","pron":"칭 자이 러 이뎬.","ko":"조금 더 따뜻하게 해주세요."}]}},{"id":"s25","ch":4,"scene":"수압 확인","key":{"en":"pressure","ja":"水圧","zh":"水压"},"en":{"text":"Let me know if the water pressure is too strong.","stress":"Let me KNOW if the WA-ter PRES-sure is too STRONG.","pron":"렛 미 노우 이프 더 워터 프레셔 이즈 투 스트롱.","ko":"수압이 세면 말씀해 주세요.","alt":"Is the pressure okay, or should I turn it down?","altKo":"","tip":"turn it down은 '약하게 줄이다'. 밸브를 만지며 말하면 말이 없어도 통합니다."},"ja":{"text":"水圧が強かったらお知らせください。","kana":"すいあつが つよかったら おしらせください。","pron":"스이아쓰가 쓰요캇타라 오시라세쿠다사이.","ko":"수압이 세면 말씀해 주세요.","alt":"水圧は大丈夫ですか？弱めますか？","altKo":"수압 괜찮으세요? 약하게 할까요?","tip":"「弱くします」는 '약하게 줄이다'. 밸브를 만지며 말하면 말이 없어도 통합니다."},"zh":{"text":"水压太大了请告诉我。","pinyin":"Shuǐyā tài dà le qǐng gàosu wǒ.","pron":"슈이야 타이 다 러 칭 가오수 워.","ko":"수압이 세면 말씀해 주세요.","alt":"水压可以吗？需要调小一点吗？","altKo":"수압 괜찮으세요? 약하게 할까요?","tip":"「调小一点」는 '약하게 줄이다'. 밸브를 만지며 말하면 말이 없어도 통합니다."},"replies":{"en":[{"text":"It's fine.","ko":"괜찮아요."},{"text":"Could you make it a bit softer?","ko":"조금 약하게 해주실 수 있나요?"}],"ja":[{"text":"大丈夫です。","kana":"だいじょうぶです。","pron":"다이조오부데스.","ko":"괜찮아요."},{"text":"少し弱くしてもらえますか？","kana":"すこし よわくして もらえますか？","pron":"스코시 요와쿠 시테 모라에마스카?","ko":"조금 약하게 해주실 수 있나요?"}],"zh":[{"text":"还好。","pinyin":"Hái hǎo.","pron":"하이 하오.","ko":"괜찮아요."},{"text":"可以调小一点吗？","pinyin":"Kěyǐ tiáo xiǎo yìdiǎn ma?","pron":"커이 탸오 시아오 이뎬 마?","ko":"조금 약하게 해주실 수 있나요?"}]}},{"id":"s26","ch":4,"scene":"아로마 헤드스파 제안","key":{"en":"scalp","ja":"ヘッドスパ","zh":"香薰"},"en":{"text":"We also have an aroma head spa if you'd like to relax your scalp.","stress":"We AL-so have an a-RO-ma HEAD SPA / if you'd like to re-LAX your SCALP.","pron":"위 올쏘 해브 언 아로마 헤드 스파 이프 유드 라이크 투 릴랙스 유어 스칼프.","ko":"두피를 편안하게 해드리는 아로마 헤드스파도 있습니다.","alt":"A twenty-minute head spa would help you relax.","altKo":"","tip":"권유는 \"if you'd like to ~\"로. 시간과 가격을 함께 말하면 결정이 빨라집니다."},"ja":{"text":"頭皮をリラックスさせたい方には、アロマヘッドスパもございます。","kana":"とうひを りらっくすさせたい かたには、あろま へっどすぱも ございます。","pron":"토오히오 리랏쿠스 사세타이 카타니와, 아로마 헷도 스파모 고자이마스.","ko":"두피를 편안하게 해드리는 아로마 헤드스파도 있습니다.","alt":"20分のヘッドスパでリフレッシュできますよ。","altKo":"20분 헤드스파로 리프레시하실 수 있어요.","tip":"권유는 「〜はいかがですか」로. 시간과 가격을 함께 말하면 결정이 빨라집니다."},"zh":{"text":"想让头皮放松的话，我们还有香薰头部SPA。","pinyin":"Xiǎng ràng tóupí fàngsōng de huà, wǒmen hái yǒu xiāngxūn tóubù SPA.","pron":"샹 랑 토우피 팡송 더 화, 워먼 하이 요우 샹쉰 토우부 SPA.","ko":"두피를 편안하게 해드리는 아로마 헤드스파도 있습니다.","alt":"二十分钟的头部SPA很解压哦。","altKo":"20분 헤드스파로 편안해지실 수 있어요.","tip":"권유는 「要不要〜」로. 시간과 가격을 함께 말하면 결정이 빨라집니다."},"replies":{"en":[{"text":"How long does the head spa take?","ko":"헤드스파는 얼마나 걸려요?"},{"text":"Maybe next time — I'm in a hurry today.","ko":"다음에 할게요, 오늘은 시간이 없어서요."}],"ja":[{"text":"ヘッドスパはどのくらいかかりますか？","kana":"へっどすぱは どのくらい かかりますか？","pron":"헷도 스파와 도노쿠라이 카카리마스카?","ko":"헤드스파는 얼마나 걸려요?"},{"text":"また今度にします。今日は急いでいるので。","kana":"また こんどに します。きょうは いそいでいるので。","pron":"마타 콘도니 시마스. 쿄오와 이소이데이루노데.","ko":"다음에 할게요, 오늘은 시간이 없어서요."}],"zh":[{"text":"头部SPA要多久？","pinyin":"Tóubù SPA yào duōjiǔ?","pron":"토우부 SPA 야오 뚜어지우?","ko":"헤드스파는 얼마나 걸려요?"},{"text":"下次再说吧，今天赶时间。","pinyin":"Xiàcì zàishuō ba, jīntiān gǎn shíjiān.","pron":"시아츠 자이솨오 바, 진톈 간 스지엔.","ko":"다음에 할게요, 오늘은 시간이 없어서요."}]}},{"id":"s27","ch":4,"scene":"두피 상태 안내","key":{"en":"sensitive","ja":"敏感","zh":"敏感"},"en":{"text":"Your scalp is a little sensitive today, so I'll use a calming shampoo.","stress":"Your SCALP is a LIT-tle SEN-si-tive to-DAY, / so I'll USE a CALM-ing SHAM-poo.","pron":"유어 스칼프 이즈 어 리틀 센서티브 투데이, 쏘 아일 유즈 어 카밍 샴푸.","ko":"오늘 두피가 조금 예민해서 진정 샴푸를 쓰겠습니다.","alt":"Let's add a scalp care step for the redness.","altKo":"","tip":"두피 상태를 말로 짚어주면 고객은 케어를 받는다는 느낌을 받습니다."},"ja":{"text":"今日は頭皮が少し敏感なので、鎮静作用のあるシャンプーを使います。","kana":"きょうは とうひが すこし びんかんなので、ちんせいさようの ある しゃんぷーを つかいます。","pron":"쿄오와 토오히가 스코시 빈칸나노데, 친세이 사요오노 아루 샹푸우오 쓰카이마스.","ko":"오늘 두피가 조금 예민해서 진정 샴푸를 쓰겠습니다.","alt":"赤みがあるので、頭皮ケアを追加しましょう。","altKo":"붉은기가 있어서 두피 케어를 추가하죠.","tip":"두피 상태를 말로 짚어주면 고객은 케어를 받는다는 느낌을 받습니다."},"zh":{"text":"今天头皮有点敏感，我给您用舒缓型的洗发水。","pinyin":"Jīntiān tóupí yǒudiǎn mǐngǎn, wǒ gěi nín yòng shūhuǎn xíng de xǐfàshuǐ.","pron":"진톈 토우피 요우뎬 민간, 워 게이 닌 융 수환 싱 더 시파수이.","ko":"오늘 두피가 조금 예민해서 진정 샴푸를 쓰겠습니다.","alt":"有点发红，加一步头皮护理吧。","altKo":"붉은기가 있어서 두피 케어를 추가하죠.","tip":"두피 상태를 말로 짚어주면 고객은 케어를 받는다는 느낌을 받습니다."},"replies":{"en":[{"text":"That's good to know.","ko":"그렇군요, 알려줘서 고마워요."},{"text":"Is there something I can use at home?","ko":"집에서 쓸 만한 게 있을까요?"}],"ja":[{"text":"そうなんですね、教えてくれてありがとうございます。","kana":"そうなんですね、おしえてくれて ありがとうございます。","pron":"소오난데스네, 오시에테 쿠레테 아리가토오 고자이마스.","ko":"그렇군요, 알려줘서 고마워요."},{"text":"家で使えるものはありますか？","kana":"いえで つかえる ものは ありますか？","pron":"이에데 쓰카에루 모노와 아리마스카?","ko":"집에서 쓸 만한 게 있을까요?"}],"zh":[{"text":"原来是这样，谢谢您告诉我。","pinyin":"Yuánlái shì zhèyàng, xièxie nín gàosu wǒ.","pron":"위엔라이 스 저양, 시에시에 닌 가오수 워.","ko":"그렇군요, 알려줘서 고마워요."},{"text":"家里有什么可以用的吗？","pinyin":"Jiālǐ yǒu shénme kěyǐ yòng de ma?","pron":"지아리 요우 션머 커이 융 더 마?","ko":"집에서 쓸 만한 게 있을까요?"}]}},{"id":"s28","ch":4,"scene":"홈케어 제품 안내","key":{"en":"home","ja":"シャンプー","zh":"温和"},"en":{"text":"For home care, I'd recommend the Triamilia shampoo — it's gentle on the scalp.","stress":"For HOME CARE, I'd rec-om-MEND the Tri-a-MI-lia SHAM-poo — / it's GEN-tle on the SCALP.","pron":"포 홈 케어, 아이드 레커멘드 더 트리아밀리아 샴푸. 잇츠 젠틀 온 더 스칼프.","ko":"홈케어로는 트리아밀리아 샴푸를 추천드립니다. 두피에 순해요.","alt":"A repair treatment at home would help your damaged ends.","altKo":"","tip":"제품명은 천천히 또박또박. 효능 한 줄(\"it's gentle on the scalp\")을 꼭 붙이세요."},"ja":{"text":"ホームケアには、トリアミリアのシャンプーをおすすめします。頭皮にやさしいですよ。","kana":"ほーむけあには、とりあみりあの しゃんぷーを おすすめします。とうひに やさしいですよ。","pron":"호오무케아니와, 토리아밀리아노 샹푸우오 오스스메시마스. 토오히니 야사시이데스요.","ko":"홈케어로는 트리아밀리아 샴푸를 추천드립니다. 두피에 순해요.","alt":"ダメージ補修のトリートメントなら、毛先がまとまります。","altKo":"손상 케어 트리트먼트라면 끝머리가 정돈됩니다.","tip":"제품명은 천천히 또박또박. 효능 한 줄(「頭皮にやさしいです」)을 꼭 붙이세요."},"zh":{"text":"居家护理的话，我推荐 Triamilia 洗发水，很温和，不刺激头皮。","pinyin":"Jūjiā hùlǐ de huà, wǒ tuījiàn Triamilia xǐfàshuǐ, hěn wēnhé, bù cìjī tóupí.","pron":"쥐지아 후리 더 화, 워 투이지엔 트리아밀리아 시파수이, 헌 원허, 부 츠지 토우피.","ko":"홈케어로는 트리아밀리아 샴푸를 추천드립니다. 두피에 순해요.","alt":"家里的修护护理能让发尾更顺。","altKo":"집에서 쓰는 복구 트리트먼트가 끝머리를 정돈해 줍니다.","tip":"제품명은 천천히 또박또박. 효능 한 줄(「很温和，不刺激头皮」)을 꼭 붙이세요."},"replies":{"en":[{"text":"How much is it?","ko":"얼마예요?"},{"text":"I'll think about it, thank you.","ko":"생각해볼게요, 감사합니다."}],"ja":[{"text":"いくらですか？","kana":"いくらですか？","pron":"이쿠라데스카?","ko":"얼마예요?"},{"text":"考えてみます、ありがとうございます。","kana":"かんがえてみます、ありがとうございます。","pron":"캉가에테 미마스, 아리가토오 고자이마스.","ko":"생각해볼게요, 감사합니다."}],"zh":[{"text":"多少钱？","pinyin":"Duōshao qián?","pron":"뚜어샤오 치엔?","ko":"얼마예요?"},{"text":"我再考虑一下，谢谢。","pinyin":"Wǒ zài kǎolǜ yíxià, xièxie.","pron":"워 자이 카오뤼 이샤, 시에시에.","ko":"생각해볼게요, 감사합니다."}]}},{"id":"s29","ch":4,"scene":"두피 마사지 제안","key":{"en":"massage","ja":"マッサージ","zh":"按摩"},"en":{"text":"Would you like a scalp massage with the treatment? It helps you relax.","stress":"Would you like a SCALP mas-SAGE with the TREAT-ment? / It HELPS you re-LAX.","pron":"우쥬 라이크 어 스칼프 마사지 위드 더 트리트먼트? 잇 헬프스 유 릴랙스.","ko":"트리트먼트와 함께 두피 마사지 받으시겠어요? 긴장이 풀립니다.","alt":"I can add a five-minute massage if you like.","altKo":"","tip":"마사지는 scalp massage. 시간을 붙여 말하면 부담 없이 대답할 수 있습니다."},"ja":{"text":"トリートメントと一緒に、頭皮マッサージはいかがですか？リラックスできますよ。","kana":"とりーとめんとと いっしょに、とうひまっさーじは いかがですか？りらっくす できますよ。","pron":"토리이토멘토토 잇쇼니, 토오히 맛사아지와 이카가데스카? 리랏쿠스 데키마스요.","ko":"트리트먼트와 함께 두피 마사지 받으시겠어요? 긴장이 풀립니다.","alt":"5分のマッサージを追加できますよ。","altKo":"5분 마사지 추가해 드릴 수 있어요.","tip":"마사지는 scalp massage. 시간을 붙여 말하면 부담 없이 대답할 수 있습니다."},"zh":{"text":"护理的时候要不要加一个头皮按摩？会很放松。","pinyin":"Hùlǐ de shíhou yào bu yào jiā yí ge tóupí ànmó? Huì hěn fàngsōng.","pron":"후리 더 스허우 야오 부 야오 지아 이 거 토우피 안모? 후이 헌 팡송.","ko":"트리트먼트와 함께 두피 마사지 받으시겠어요? 긴장이 풀립니다.","alt":"可以加五分钟按摩哦。","altKo":"5분 마사지를 추가할 수 있어요.","tip":"마사지는 scalp massage. 시간을 붙여 말하면 부담 없이 대답할 수 있습니다."},"replies":{"en":[{"text":"Yes, that sounds lovely.","ko":"네, 좋겠어요."},{"text":"Just a short one, please.","ko":"짧게만 해주세요."}],"ja":[{"text":"はい、それはいいですね。","kana":"はい、それは いいですね。","pron":"하이, 소레와 이이데스네.","ko":"네, 좋겠어요."},{"text":"短めでお願いします。","kana":"みじかめで おねがいします。","pron":"미지카메데 오네가이시마스.","ko":"짧게만 해주세요."}],"zh":[{"text":"好啊，听起来很舒服。","pinyin":"Hǎo a, tīng qǐlái hěn shūfu.","pron":"하오 아, 팅 치라이 헌 수푸.","ko":"네, 좋겠어요."},{"text":"短一点就好。","pinyin":"Duǎn yìdiǎn jiù hǎo.","pron":"두안 이뎬 지우 하오.","ko":"짧게만 해주세요."}]}},{"id":"s30","ch":5,"scene":"여행 스몰톡 시작","key":{"en":"trip","ja":"旅行","zh":"旅行"},"en":{"text":"How's your trip to Korea going so far?","stress":"How's your TRIP to Ko-RE-a / GO-ing so FAR?","pron":"하우즈 유어 트립 투 코리아 고잉 쏘 파?","ko":"한국 여행은 지금까지 어떠세요?","alt":"Is this your first time in Korea?","altKo":"","tip":"가위질 중에는 짧은 질문이 좋습니다. 대답이 길어지면 \"That sounds amazing.\"으로 받아주세요."},"ja":{"text":"韓国旅行はここまでいかがですか？","kana":"かんこくりょこうは ここまで いかがですか？","pron":"칸코쿠료코오와 코코마데 이카가데스카?","ko":"한국 여행은 지금까지 어떠세요?","alt":"韓国は初めてですか？","altKo":"한국은 처음이세요?","tip":"가위질 중에는 짧은 질문이 좋습니다. 대답이 길어지면 「いいですね」로 받아주세요."},"zh":{"text":"来韩国旅行到现在感觉怎么样？","pinyin":"Lái Hánguó lǚxíng dào xiànzài gǎnjué zěnmeyàng?","pron":"라이 한궈 뤼싱 따오 시엔자이 간쥐에 전머양?","ko":"한국 여행은 지금까지 어떠세요?","alt":"这是您第一次来韩国吗？","altKo":"한국은 처음이세요?","tip":"가위질 중에는 짧은 질문이 좋습니다. 대답이 길어지면 「太好了」로 받아주세요."},"replies":{"en":[{"text":"It's amazing — the food is incredible.","ko":"정말 좋아요, 음식이 최고예요."},{"text":"This is my first time here.","ko":"여기 처음 왔어요."}],"ja":[{"text":"最高です、料理が本当においしいです。","kana":"さいこうです、りょうりが ほんとうに おいしいです。","pron":"사이코오데스, 료오리가 혼토오니 오이시이데스.","ko":"정말 좋아요, 음식이 최고예요."},{"text":"ここは初めてです。","kana":"ここは はじめてです。","pron":"코코와 하지메테데스.","ko":"여기 처음 왔어요."}],"zh":[{"text":"太棒了，美食特别好吃。","pinyin":"Tài bàng le, měishí tèbié hǎochī.","pron":"타이 방 러, 메이스 터비에 하오츠.","ko":"정말 좋아요, 음식이 최고예요."},{"text":"我是第一次来这里。","pinyin":"Wǒ shì dì yī cì lái zhèlǐ.","pron":"워 스 디 이 츠 라이 저리.","ko":"여기 처음 왔어요."}]}},{"id":"s31","ch":5,"scene":"명동 맛집 스몰톡","key":{"en":"food","ja":"明洞","zh":"明洞"},"en":{"text":"Have you tried any good food in Myeongdong yet?","stress":"Have you TRIED any GOOD FOOD / in MYEONG-dong YET?","pron":"해브 유 트라이드 애니 굿 푸드 인 명동 옛?","ko":"명동에서 맛있는 거 드셔보셨어요?","alt":"Are you a fan of Korean food?","altKo":"","tip":"yet을 붙이면 아직 안 했을 수도 있다는 여지가 생겨 대화가 편해집니다."},"ja":{"text":"明洞でおいしいものを何か食べられましたか？","kana":"みょんどんで おいしいものを なにか たべられましたか？","pron":"묘온동데 오이시이 모노오 나니카 타베라레마시타카?","ko":"명동에서 맛있는 거 드셔보셨어요?","alt":"韓国料理はお好きですか？","altKo":"한국 음식 좋아하세요?","tip":"「何か食べられましたか」라고 물으면 아직 못 먹었을 수도 있다는 여지가 생겨 대화가 편해집니다."},"zh":{"text":"您在明洞吃到什么好吃的了吗？","pinyin":"Nín zài Míngdòng chī dào shénme hǎo chī de le ma?","pron":"닌 자이 밍동 츠 따오 션머 하오 츠 더 러 마?","ko":"명동에서 맛있는 거 드셔보셨어요?","alt":"您喜欢韩国菜吗？","altKo":"한국 음식 좋아하세요?","tip":"「吃到什么好吃的了吗」라고 물으면 부담 없이 대답하게 됩니다."},"replies":{"en":[{"text":"I had the street food last night.","ko":"어젯밤에 길거리 음식 먹었어요."},{"text":"No, where would you recommend?","ko":"아니요, 어디 추천해주실래요?"}],"ja":[{"text":"昨日の夜、屋台の食べ物を食べました。","kana":"きのうの よる、やたいの たべものを たべました。","pron":"키노오노 요루, 야타이노 타베모노오 타베마시타.","ko":"어젯밤에 길거리 음식 먹었어요."},{"text":"いいえ、どこかおすすめはありますか？","kana":"いいえ、どこか おすすめは ありますか？","pron":"이이에, 도코카 오스스메와 아리마스카?","ko":"아니요, 어디 추천해주실래요?"}],"zh":[{"text":"昨晚吃了路边摊。","pinyin":"Zuówǎn chī le lùbiāntān.","pron":"주어완 츠 러 루볜탄.","ko":"어젯밤에 길거리 음식 먹었어요."},{"text":"没有，您有什么推荐吗？","pinyin":"Méiyǒu, nín yǒu shénme tuījiàn ma?","pron":"메이요우, 닌 요우 션머 투이지엔 마?","ko":"아니요, 어디 추천해주실래요?"}]}},{"id":"s32","ch":5,"scene":"맛집 추천","key":{"en":"noodle","ja":"麺","zh":"面馆"},"en":{"text":"There's a great noodle place just around the corner if you get hungry.","stress":"There's a GREAT NOO-dle PLACE / just a-ROUND the COR-ner / if you get HUN-gry.","pron":"데어즈 어 그레잇 누들 플레이스 저스트 어라운드 더 코너 이프 유 겟 헝그리.","ko":"배고프시면 바로 옆에 국수 맛집이 있어요.","alt":"I can write down a few places for you.","altKo":"","tip":"가게 이름을 말할 때는 손으로 방향을 가리키면 훨씬 잘 통합니다. 지도에 찍어 보여주면 금상첨화."},"ja":{"text":"お腹がすいたら、すぐ角のところにおいしい麺のお店がありますよ。","kana":"おなかが すいたら、すぐ かどの ところに おいしい めんの おみせが ありますよ。","pron":"오나카가 스이타라, 스구 카도노 토코로니 오이시이 멘노 오미세가 아리마스요.","ko":"배고프시면 바로 옆에 국수 맛집이 있어요.","alt":"いくつかお店を書いておきますね。","altKo":"가게 몇 곳 적어드릴게요.","tip":"가게 이름을 말할 때는 손으로 방향을 가리키면 훨씬 잘 통합니다. 지도에 찍어 보여주면 금상첨화."},"zh":{"text":"如果饿了，转角就有一家很不错的面馆。","pinyin":"Rúguǒ è le, zhuǎnjiǎo jiù yǒu yì jiā hěn búcuò de miànguǎn.","pron":"루궈 어 러, 좐지아오 지우 요우 이 지아 헌 부춰 더 미엔관.","ko":"배고프시면 바로 옆에 국수 맛집이 있어요.","alt":"我可以给您写几家店。","altKo":"가게 몇 곳 적어드릴게요.","tip":"가게 이름을 말할 때는 손으로 방향을 가리키면 훨씬 잘 통합니다. 지도에 찍어 보여주면 금상첨화."},"replies":{"en":[{"text":"Oh, I'd love the name.","ko":"오, 이름 알려주세요."},{"text":"I'll save it for later, thanks.","ko":"나중에 가볼게요, 고마워요."}],"ja":[{"text":"あ、お店の名前を教えてください。","kana":"あ、おみせの なまえを おしえてください。","pron":"아, 오미세노 나마에오 오시에테쿠다사이.","ko":"오, 이름 알려주세요."},{"text":"後で行ってみます、ありがとう。","kana":"あとで いってみます、ありがとう。","pron":"아토데 잇테미마스, 아리가토오.","ko":"나중에 가볼게요, 고마워요."}],"zh":[{"text":"哦，告诉我名字吧。","pinyin":"Ó, gàosu wǒ míngzi ba.","pron":"오, 가오수 워 밍즈 바.","ko":"오, 이름 알려주세요."},{"text":"我留着以后去，谢谢。","pinyin":"Wǒ liúzhe yǐhòu qù, xièxie.","pron":"워 리우저 이후 취, 시에시에.","ko":"나중에 가볼게요, 고마워요."}]}},{"id":"s33","ch":5,"scene":"의자 높이·자세 체크","key":{"en":"comfortable","ja":"椅子","zh":"椅子"},"en":{"text":"Is the chair comfortable for you? I can raise it a little.","stress":"Is the CHAIR COM-fort-able for you? / I can RAISE it a LIT-tle.","pron":"이즈 더 체어 컴퍼터블 포 유? 아이 캔 레이즈 잇 어 리틀.","ko":"의자 불편하시면 조금 올려드릴게요.","alt":"Would you like me to lower the chair?","altKo":"","tip":"목이 젖혀지면 \"Try to keep your chin down.\"이라고 안내하세요. 목 통증 예방입니다."},"ja":{"text":"椅子の高さは大丈夫ですか？少し上げることもできますよ。","kana":"いすの たかさは だいじょうぶですか？すこし あげることも できますよ。","pron":"이스노 타카사와 다이조오부데스카? 스코시 아게루 코토모 데키마스요.","ko":"의자 불편하시면 조금 올려드릴게요.","alt":"椅子を下げましょうか？","altKo":"의자 내려드릴까요?","tip":"목이 젖혀지면 「少し下を向いてください」라고 안내하세요. 목 통증 예방입니다."},"zh":{"text":"椅子坐着舒服吗？我可以帮您调高一点。","pinyin":"Yǐzi zuòzhe shūfu ma? Wǒ kěyǐ bāng nín tiáo gāo yìdiǎn.","pron":"이즈 주어저 수푸 마? 워 커이 방 닌 탸오 가오 이뎬.","ko":"의자 불편하시면 조금 올려드릴게요.","alt":"要把椅子调低一点吗？","altKo":"의자 내려드릴까요?","tip":"목이 젖혀지면 「请稍微低头」라고 안내하세요. 목 통증 예방입니다."},"replies":{"en":[{"text":"It's fine, thanks.","ko":"괜찮아요, 고마워요."},{"text":"Could you lower it a bit?","ko":"조금 내려주실 수 있나요?"}],"ja":[{"text":"大丈夫です、ありがとうございます。","kana":"だいじょうぶです、ありがとうございます。","pron":"다이조오부데스, 아리가토오 고자이마스.","ko":"괜찮아요, 고마워요."},{"text":"少し下げてもらえますか？","kana":"すこし さげて もらえますか？","pron":"스코시 사게테 모라에마스카?","ko":"조금 내려주실 수 있나요?"}],"zh":[{"text":"挺好的，谢谢。","pinyin":"Tǐng hǎo de, xièxie.","pron":"팅 하오 더, 시에시에.","ko":"괜찮아요, 고마워요."},{"text":"可以调低一点吗？","pinyin":"Kěyǐ tiáo dī yìdiǎn ma?","pron":"커이 탸오 디 이뎬 마?","ko":"조금 내려주실 수 있나요?"}]}},{"id":"s34","ch":5,"scene":"드라이 중 불편 체크","key":{"en":"warm","ja":"熱","zh":"热"},"en":{"text":"Sorry, the dryer is loud. Let me know if it's too warm.","stress":"SOR-ry, the DRY-er is LOUD. / Let me KNOW if it's too WARM.","pron":"쏘리, 더 드라이어 이즈 라우드. 렛 미 노우 이프 잇츠 투 웜.","ko":"드라이어 소리가 커서 죄송합니다. 너무 뜨거우면 말씀해 주세요.","alt":"I'll keep the heat on low around your scalp.","altKo":"","tip":"소음 구간에서는 짧게, 천천히. 길게 말하면 안 들립니다."},"ja":{"text":"ドライヤーの音が大きくてすみません。熱かったらお知らせください。","kana":"どらいやーの おとが おおきくて すみません。あつかったら おしらせください。","pron":"도라이야아노 오토가 오오키쿠테 스미마센. 아쓰캇타라 오시라세쿠다사이.","ko":"드라이어 소리가 커서 죄송합니다. 너무 뜨거우면 말씀해 주세요.","alt":"頭皮に近いところは弱い風にしますね。","altKo":"두피 가까운 곳은 약한 바람으로 할게요.","tip":"소음 구간에서는 짧게, 천천히. 길게 말하면 안 들립니다."},"zh":{"text":"不好意思，吹风机声音有点大。如果太热请告诉我。","pinyin":"Bù hǎoyìsi, chuīfēngjī shēngyīn yǒudiǎn dà. Rúguǒ tài rè qǐng gàosu wǒ.","pron":"부 하오이스, 추이펑지 성인 요우뎬 다. 루궈 타이 러 칭 가오수 워.","ko":"드라이어 소리가 커서 죄송합니다. 너무 뜨거우면 말씀해 주세요.","alt":"头皮附近我会用低档热风。","altKo":"두피 근처는 약한 열로 드라이할게요.","tip":"소음 구간에서는 짧게, 천천히. 길게 말하면 안 들립니다."},"replies":{"en":[{"text":"It's okay.","ko":"괜찮아요."},{"text":"A little cooler, please.","ko":"조금만 시원하게 해주세요."}],"ja":[{"text":"大丈夫です。","kana":"だいじょうぶです。","pron":"다이조오부데스.","ko":"괜찮아요."},{"text":"少し涼しくしてもらえますか？","kana":"すこし すずしくして もらえますか？","pron":"스코시 스즈시쿠 시테 모라에마스카?","ko":"조금만 시원하게 해주세요."}],"zh":[{"text":"没关系。","pinyin":"Méi guānxi.","pron":"메이 관시.","ko":"괜찮아요."},{"text":"可以稍微凉一点吗？","pinyin":"Kěyǐ shāowēi liáng yìdiǎn ma?","pron":"커이 사오웨이 량 이뎬 마?","ko":"조금만 시원하게 해주세요."}]}},{"id":"s35","ch":5,"scene":"거울 확인","key":{"en":"mirror","ja":"鏡","zh":"后面"},"en":{"text":"We're almost done — let's check the back in the mirror.","stress":"We're AL-most DONE — / let's CHECK the BACK in the MIR-ror.","pron":"위어 올모스트 던. 렛츠 체크 더 백 인 더 미러.","ko":"거의 다 됐습니다. 거울로 뒷면 확인해볼까요?","alt":"What do you think of the back?","altKo":"","tip":"뒷면은 손거울보다 정면 거울에서 각도를 틀어 보여주면 더 잘 보입니다."},"ja":{"text":"もうすぐ終わります。鏡で後ろを確認しましょう。","kana":"もうすぐ おわります。かがみで うしろを かくにんしましょう。","pron":"모오스구 오와리마스. 카가미데 우시로오 카쿠닌시마쇼오.","ko":"거의 다 됐습니다. 거울로 뒷면 확인해볼까요?","alt":"後ろの仕上がりはいかがですか？","altKo":"뒷면 어떤가요?","tip":"뒷면은 손거울보다 정면 거울에서 각도를 틀어 보여주면 더 잘 보입니다."},"zh":{"text":"快好了，我们来看看后面的效果。","pinyin":"Kuài hǎo le, wǒmen lái kànkan hòumiàn de xiàoguǒ.","pron":"콰이 하오 러, 워먼 라이 칸칸 허우미엔 더 시아오궈.","ko":"거의 다 됐습니다. 거울로 뒷면 확인해볼까요?","alt":"后面的效果您觉得怎么样？","altKo":"뒷면 어떠세요?","tip":"뒷면은 손거울보다 정면 거울에서 각도를 틀어 보여주면 더 잘 보입니다."},"replies":{"en":[{"text":"Oh, that looks great.","ko":"오, 좋아 보여요."},{"text":"Could you take a little more off the back?","ko":"뒤쪽을 조금만 더 잘라주실 수 있나요?"}],"ja":[{"text":"わあ、いい感じですね。","kana":"わあ、いい かんじですね。","pron":"와아, 이이 칸지데스네.","ko":"오, 좋아 보여요."},{"text":"後ろをもう少し切ってもらえますか？","kana":"うしろを もうすこし きって もらえますか？","pron":"우시로오 모오 스코시 킷테 모라에마스카?","ko":"뒤쪽을 조금만 더 잘라주실 수 있나요?"}],"zh":[{"text":"哦，看起来很棒。","pinyin":"Ó, kàn qǐlái hěn bàng.","pron":"오, 칸 치라이 헌 방.","ko":"오, 좋아 보여요."},{"text":"后面可以再剪掉一点吗？","pinyin":"Hòumiàn kěyǐ zài jiǎn diào yìdiǎn ma?","pron":"허우미엔 커이 자이 지엔 댸 이뎬 마?","ko":"뒤쪽을 조금만 더 잘라주실 수 있나요?"}]}},{"id":"s36","ch":5,"scene":"집에서 손질 팁","key":{"en":"wax","ja":"ワックス","zh":"发蜡"},"en":{"text":"For styling at home, use a little wax on damp hair and work it through.","stress":"For STYL-ing at HOME, / use a LIT-tle WAX on DAMP HAIR / and WORK it THROUGH.","pron":"포 스타일링 앳 홈, 유즈 어 리틀 왁스 온 댐프 헤어 앤 워크 잇 쓰루.","ko":"집에서 손질하실 땐 젖은 머리에 왁스를 조금 발라 펴주세요.","alt":"A quick blow-dry with your fingers is enough.","altKo":"","tip":"work it through는 '골고루 펴 바르다'. 손동작을 같이 보여주면 설명이 끝납니다."},"ja":{"text":"家でのスタイリングは、濡れた髪にワックスを少しつけて、全体になじませてください。","kana":"いえでの すたいりんぐは、ぬれた かみに わっくすを すこし つけて、ぜんたいに なじませてください。","pron":"이에데노 스타일링구와, 누레타 카미니 왁쿠스오 스코시 쓰케테, 젠타이니 나지마세테 쿠다사이.","ko":"집에서 손질하실 땐 젖은 머리에 왁스를 조금 발라 펴주세요.","alt":"指でさっと乾かすだけで十分です。","altKo":"손가락으로 살짝 말리기만 하면 충분해요.","tip":"「全体になじませてください」는 '골고루 펴 바르다'. 손동작을 같이 보여주면 설명이 끝납니다."},"zh":{"text":"在家打理的话，在半干的头发上抹一点发蜡，均匀抹开就好。","pinyin":"Zài jiā dǎlǐ de huà, zài bàngān de tóufa shàng mǒ yìdiǎn fàlà, jūnyún mǒ kāi jiù hǎo.","pron":"자이 지아 다리 더 화, 자이 반간 더 토우파 샹 무어 이뎬 파라, 쥔윈 무어 카이 지우 하오.","ko":"집에서 손질하실 땐 젖은 머리에 왁스를 조금 발라 펴주세요.","alt":"用手指简单吹干就够了。","altKo":"손가락으로 간단히 말리면 충분해요.","tip":"「均匀抹开」는 '골고루 펴 바르다'. 손동작을 같이 보여주면 설명이 끝납니다."},"replies":{"en":[{"text":"Do I put it on wet or dry hair?","ko":"젖은 머리에 발라요, 마른 머리에 발라요?"},{"text":"I usually just use a dryer.","ko":"저는 보통 드라이어만 써요."}],"ja":[{"text":"濡れた髪と乾いた髪、どちらにつけますか？","kana":"ぬれた かみと かわいた かみ、どちらに つけますか？","pron":"누레타 카미토 카와이타 카미, 도치라니 쓰케마스카?","ko":"젖은 머리에 발라요, 마른 머리에 발라요?"},{"text":"いつもはドライヤーだけ使っています。","kana":"いつもは どらいやーだけ つかっています。","pron":"이쓰모와 도라이야아다케 쓰캇테이마스.","ko":"저는 보통 드라이어만 써요."}],"zh":[{"text":"是湿发的时候抹，还是干发的时候抹？","pinyin":"Shì shīfà de shíhou mǒ, háishi gānfà de shíhou mǒ?","pron":"스 스파 더 스허우 무어, 하이스 간파 더 스허우 무어?","ko":"젖은 머리에 발라요, 마른 머리에 발라요?"},{"text":"我平时只用吹风机。","pinyin":"Wǒ píngshí zhǐ yòng chuīfēngjī.","pron":"워 핑스 즈 융 추이펑지.","ko":"저는 보통 드라이어만 써요."}]}},{"id":"s37","ch":5,"scene":"시술 마무리 칭찬","key":{"en":"suits","ja":"似合","zh":"适合"},"en":{"text":"You look great — this style really suits you.","stress":"You look GREAT — / this STYLE REA-lly SUITS you.","pron":"유 룩 그레잇. 디스 스타일 리얼리 수츠 유.","ko":"정말 잘 어울리세요.","alt":"This cut brings out your face shape.","altKo":"","tip":"suits you는 '어울린다'. 마지막 칭찬 한마디가 재방문으로 이어집니다."},"ja":{"text":"とてもお似合いですよ。このスタイル、すごく似合っています。","kana":"とても おにあいですよ。この すたいる、すごく にあっています。","pron":"토테모 오니아이데스요. 코노 스타일루, 스고쿠 니앗테이마스.","ko":"정말 잘 어울리세요.","alt":"このカットで顔のラインが引き立ちますね。","altKo":"이 커트로 얼굴 라인이 살아나네요.","tip":"「お似合いです」는 '어울린다'. 마지막 칭찬 한마디가 재방문으로 이어집니다."},"zh":{"text":"您看起来真精神，这个发型特别适合您。","pinyin":"Nín kàn qǐlái zhēn jīngshen, zhège fàxíng tèbié shìhé nín.","pron":"닌 칸 치라이 전 징션, 저거 파싱 터비에 스허 닌.","ko":"정말 잘 어울리세요.","alt":"这个发型很衬您的脸型。","altKo":"이 커트가 얼굴형을 살려줍니다.","tip":"「适合您」는 '어울린다'. 마지막 칭찬 한마디가 재방문으로 이어집니다."},"replies":{"en":[{"text":"Thank you, I love it.","ko":"고마워요, 마음에 들어요."}],"ja":[{"text":"ありがとうございます、気に入りました。","kana":"ありがとうございます、きにいりました。","pron":"아리가토오 고자이마스, 키니이리마시타.","ko":"고마워요, 마음에 들어요."}],"zh":[{"text":"谢谢，我很喜欢。","pinyin":"Xièxie, wǒ hěn xǐhuan.","pron":"시에시에, 워 헌 시환.","ko":"고마워요, 마음에 들어요."}]}},{"id":"s38","ch":6,"scene":"마무리 만족 확인","key":{"en":"happy","ja":"仕上がり","zh":"满意"},"en":{"text":"You're all done. Are you happy with it?","stress":"You're ALL DONE. / Are you HAP-py with it?","pron":"유어 올 던. 아 유 해피 위드 잇?","ko":"다 끝났습니다. 마음에 드세요?","alt":"How does it feel?","altKo":"","tip":"불만이 있으면 지금이 고칠 마지막 순간입니다. 열린 질문으로 물어보세요."},"ja":{"text":"すべて終わりました。仕上がりはいかがですか？","kana":"すべて おわりました。しあがりは いかがですか？","pron":"스베테 오와리마시타. 시아가리와 이카가데스카?","ko":"다 끝났습니다. 마음에 드세요?","alt":"いかがでしょうか？","altKo":"어떠세요?","tip":"불만이 있으면 지금이 고칠 마지막 순간입니다. 열린 질문으로 물어보세요."},"zh":{"text":"全部做好了。您还满意吗？","pinyin":"Quánbù zuò hǎo le. Nín hái mǎnyì ma?","pron":"취엔부 주어 하오 러. 닌 하이 만이 마?","ko":"다 끝났습니다. 마음에 드세요?","alt":"感觉怎么样？","altKo":"어떠세요?","tip":"불만이 있으면 지금이 고칠 마지막 순간입니다. 열린 질문으로 물어보세요."},"replies":{"en":[{"text":"I love it, thank you.","ko":"마음에 들어요, 감사합니다."},{"text":"It's shorter than I expected, but I like it.","ko":"생각보다 짧지만 마음에 들어요."}],"ja":[{"text":"とても気に入りました、ありがとうございます。","kana":"とても きにいりました、ありがとうございます。","pron":"토테모 키니이리마시타, 아리가토오 고자이마스.","ko":"마음에 들어요, 감사합니다."},{"text":"思ったより短いですが、気に入りました。","kana":"おもったより みじかいですが、きにいりました。","pron":"오못타요리 미지카이데스가, 키니이리마시타.","ko":"생각보다 짧지만 마음에 들어요."}],"zh":[{"text":"我很喜欢，谢谢。","pinyin":"Wǒ hěn xǐhuan, xièxie.","pron":"워 헌 시환, 시에시에.","ko":"마음에 들어요, 감사합니다."},{"text":"比我想的短，不过我喜欢。","pinyin":"Bǐ wǒ xiǎng de duǎn, búguò wǒ xǐhuan.","pron":"비 워 샹 더 두안, 부궈 워 시환.","ko":"생각보다 짧지만 마음에 들어요."}]}},{"id":"s39","ch":6,"scene":"결제 위치 안내","key":{"en":"cash","ja":"現金","zh":"现金"},"en":{"text":"You can pay at the front desk — card or cash, both are fine.","stress":"You can PAY at the FRONT DESK — / CARD or CASH, BOTH are FINE.","pron":"유 캔 페이 앳 더 프론트 데스크. 카드 오어 캐시, 보쓰 알 파인.","ko":"결제는 카운터에서 하시면 됩니다. 카드도 현금도 괜찮아요.","alt":"We take card, cash, and mobile pay.","altKo":"","tip":"외국인은 알리페이·위챗페이를 자주 물어요. \"Do you take Alipay?\"에 답할 수 있게 준비하세요."},"ja":{"text":"お会計はフロントでお願いします。カードでも現金でも大丈夫です。","kana":"おかいけいは ふろんとで おねがいします。かーどでも げんきんでも だいじょうぶです。","pron":"오카이케이와 후론토데 오네가이시마스. 카아도데모 겐킨데모 다이조오부데스.","ko":"결제는 카운터에서 하시면 됩니다. 카드도 현금도 괜찮아요.","alt":"カード、現金、モバイル決済が使えます。","altKo":"카드, 현금, 모바일 결제 다 됩니다.","tip":"외국인은 알리페이·위챗페이를 자주 물어요. 「アリペイは使えますか」에 답할 수 있게 준비하세요."},"zh":{"text":"在前台结账就可以，刷卡或现金都行。","pinyin":"Zài qiántái jiézhàng jiù kěyǐ, shuākǎ huò xiànjīn dōu xíng.","pron":"자이 치엔타이 지에장 지우 커이, 솨카 훠 시엔진 도우 싱.","ko":"결제는 카운터에서 하시면 됩니다. 카드도 현금도 괜찮아요.","alt":"我们支持刷卡、现金和手机支付。","altKo":"카드, 현금, 모바일 결제 다 됩니다.","tip":"중국 고객은 알리페이·위챗페이를 자주 물어요. 「可以用支付宝吗」에 답할 수 있게 준비하세요."},"replies":{"en":[{"text":"Card, please.","ko":"카드로 할게요."},{"text":"Do you take Alipay?","ko":"알리페이 되나요?"}],"ja":[{"text":"カードでお願いします。","kana":"かーどで おねがいします。","pron":"카아도데 오네가이시마스.","ko":"카드로 할게요."},{"text":"アリペイは使えますか？","kana":"ありぺいは つかえますか？","pron":"아리페이와 쓰카에마스카?","ko":"알리페이 되나요?"}],"zh":[{"text":"刷卡吧。","pinyin":"Shuākǎ ba.","pron":"솨카 바.","ko":"카드로 할게요."},{"text":"可以用支付宝吗？","pinyin":"Kěyǐ yòng Zhīfùbǎo ma?","pron":"커이 융 즈푸바오 마?","ko":"알리페이 되나요?"}]}},{"id":"s40","ch":6,"scene":"영수증 안내","key":{"en":"receipt","ja":"レシート","zh":"收据"},"en":{"text":"Would you like a receipt?","stress":"Would you like a re-CEIPT?","pron":"우쥬 라이크 어 리시트?","ko":"영수증 필요하세요?","alt":"Do you need a receipt for your expenses?","altKo":"","tip":"receipt 발음은 '리시트'에 가깝습니다. p는 소리 내지 않아요."},"ja":{"text":"レシートはご入り用ですか？","kana":"れしーとは ごいりようですか？","pron":"레시이토와 고이리요오데스카?","ko":"영수증 필요하세요?","alt":"経費精算用のレシートは必要ですか？","altKo":"경비 처리용 영수증 필요하세요?","tip":"「レシート」와 「領収書」 둘 다 통합니다. 경비 처리용은 「経費精算用」이라고 하세요."},"zh":{"text":"您需要收据吗？","pinyin":"Nín xūyào shōujù ma?","pron":"닌 쉬야오 셔우쥐 마?","ko":"영수증 필요하세요?","alt":"报销需要收据吗？","altKo":"경비 처리용 영수증 필요하세요?","tip":"「收据」와 「发票」가 다 통합니다. 경비 처리는 「报销用的收据」라고 하세요."},"replies":{"en":[{"text":"Yes, please.","ko":"네, 주세요."},{"text":"No, that's okay.","ko":"아니요, 괜찮아요."}],"ja":[{"text":"はい、お願いします。","kana":"はい、おねがいします。","pron":"하이, 오네가이시마스.","ko":"네, 주세요."},{"text":"いいえ、大丈夫です。","kana":"いいえ、だいじょうぶです。","pron":"이이에, 다이조오부데스.","ko":"아니요, 괜찮아요."}],"zh":[{"text":"要的，谢谢。","pinyin":"Yào de, xièxie.","pron":"야오 더, 시에시에.","ko":"네, 주세요."},{"text":"不用了，谢谢。","pinyin":"Búyòng le, xièxie.","pron":"부용 러, 시에시에.","ko":"아니요, 괜찮아요."}]}},{"id":"s41","ch":6,"scene":"사진·인스타 태그 요청","key":{"en":"tag","ja":"タグ","zh":"标记"},"en":{"text":"If you post the photos, please tag us — it really helps us.","stress":"If you POST the PHO-tos, please TAG us — / it REA-lly HELPS us.","pron":"이프 유 포스트 더 포토스, 플리즈 태그 어스. 잇 리얼리 헬프스 어스.","ko":"사진 올리실 때 저희를 태그해 주세요. 큰 도움이 됩니다.","alt":"We'd love it if you tagged us on Instagram.","altKo":"","tip":"부탁은 \"it really helps us\"처럼 이유를 붙이면 훨씬 잘 받아들여집니다."},"ja":{"text":"写真を投稿される際は、ぜひタグ付けしてください。とても励みになります。","kana":"しゃしんを とうこうされる さいは、ぜひ たぐづけしてください。とても はげみに なります。","pron":"샤신오 토오코오 사레루 사이와, 제히 타구즈케 시테쿠다사이. 토테모 하게미니 나리마스.","ko":"사진 올리실 때 저희를 태그해 주세요. 큰 도움이 됩니다.","alt":"インスタグラムでタグ付けしていただけると嬉しいです。","altKo":"인스타그램에 태그해 주시면 기뻐요.","tip":"부탁은 「とても励みになります」처럼 이유를 붙이면 훨씬 잘 받아들여집니다."},"zh":{"text":"如果发照片的话，请标记一下我们，对我们帮助很大。","pinyin":"Rúguǒ fā zhàopiàn de huà, qǐng biāojì yíxià wǒmen, duì wǒmen bāngzhù hěn dà.","pron":"루궈 파 자오피엔 더 화, 칭 바오지 이샤 워먼, 두이 워먼 방주 헌 다.","ko":"사진 올리실 때 저희를 태그해 주세요. 큰 도움이 됩니다.","alt":"在 Instagram 上标记我们的话我们会很开心。","altKo":"인스타그램에 태그해 주시면 기뻐요.","tip":"부탁은 「对我们帮助很大」처럼 이유를 붙이면 훨씬 잘 받아들여집니다."},"replies":{"en":[{"text":"Sure, I'll tag you.","ko":"네, 태그할게요."},{"text":"What's your handle?","ko":"아이디가 어떻게 되세요?"}],"ja":[{"text":"もちろん、タグ付けしますね。","kana":"もちろん、たぐづけしますね。","pron":"모치론, 타구즈케 시마스네.","ko":"네, 태그할게요."},{"text":"アカウントは何ですか？","kana":"あかうんとは なんですか？","pron":"아카운토와 난데스카?","ko":"아이디가 어떻게 되세요?"}],"zh":[{"text":"好的，我会标记的。","pinyin":"Hǎo de, wǒ huì biāojì de.","pron":"하오 더, 워 후이 바오지 더.","ko":"네, 태그할게요."},{"text":"你们的账号是什么？","pinyin":"Nǐmen de zhànghào shì shénme?","pron":"니먼 더 장하오 스 션머?","ko":"아이디가 어떻게 되세요?"}]}},{"id":"s42","ch":6,"scene":"다음 방문 주기 안내","key":{"en":"weeks","ja":"週間","zh":"周"},"en":{"text":"When would you like to come back? I'd recommend five to six weeks for a trim.","stress":"When would you like to COME BACK? / I'd rec-om-MEND FIVE to SIX WEEKS for a TRIM.","pron":"웬 우쥬 라이크 투 컴 백? 아이드 레커멘드 파이브 투 식스 윅스 포 어 트림.","ko":"다음엔 언제 오실래요? 커트는 5~6주를 권해드립니다.","alt":"A trim every six weeks keeps the shape.","altKo":"","tip":"주기를 숫자로 제안하면 재방문이 자연스러워집니다. \"five to six weeks\"처럼 범위로 말하세요."},"ja":{"text":"次はいつごろいらっしゃいますか？カットは5〜6週間がおすすめです。","kana":"つぎは いつごろ いらっしゃいますか？かっとは ごろくしゅうかんが おすすめです。","pron":"쓰기와 이쓰고로 이랏샤이마스카? 캇토와 고로쿠슈우칸가 오스스메데스.","ko":"다음엔 언제 오실래요? 커트는 5~6주를 권해드립니다.","alt":"6週間ごとに整えると、形が保てますよ。","altKo":"6주마다 다듬으면 모양이 유지됩니다.","tip":"주기를 숫자로 제안하면 재방문이 자연스러워집니다. \"five to six weeks\"처럼 범위로 말하세요."},"zh":{"text":"下次想什么时候来？剪发建议五到六周一次。","pinyin":"Xiàcì xiǎng shénme shíhou lái? Jiǎnfà jiànyì wǔ dào liù zhōu yí cì.","pron":"시아츠 샹 션머 스허우 라이? 지엔파 지엔이 우 따오 리우 저우 이 츠.","ko":"다음엔 언제 오실래요? 커트는 5~6주를 권해드립니다.","alt":"每六周修一次，发型能保持得更好。","altKo":"6주마다 다듬으면 모양이 유지됩니다.","tip":"주기를 숫자로 제안하면 재방문이 자연스러워집니다. \"five to six weeks\"처럼 범위로 말하세요."},"replies":{"en":[{"text":"Let's do four weeks.","ko":"4주 뒤로 할게요."},{"text":"I'll book when I'm back in Seoul.","ko":"서울에 다시 오면 예약할게요."}],"ja":[{"text":"4週間後にしましょう。","kana":"よんしゅうかんごに しましょう。","pron":"욘슈우칸고니 시마쇼오.","ko":"4주 뒤로 할게요."},{"text":"ソウルに戻ったら予約します。","kana":"そうるに もどったら よやくします。","pron":"소우루니 모돗타라 요야쿠시마스.","ko":"서울에 다시 오면 예약할게요."}],"zh":[{"text":"那就四周后吧。","pinyin":"Nà jiù sì zhōu hòu ba.","pron":"나 지우 스 저우 허우 바.","ko":"4주 뒤로 할게요."},{"text":"等我回首尔再预约。","pinyin":"Děng wǒ huí Shǒu'ěr zài yùyuē.","pron":"더엉 워 후이 셔우얼 자이 위위에.","ko":"서울에 다시 오면 예약할게요."}]}},{"id":"s43","ch":6,"scene":"다음 예약 제안","key":{"en":"book","ja":"予約","zh":"预约"},"en":{"text":"Would you like me to book your next appointment now?","stress":"Would you like me to BOOK your NEXT ap-POINT-ment NOW?","pron":"우쥬 라이크 미 투 북 유어 넥스트 어포인트먼트 나우?","ko":"다음 예약을 지금 잡아드릴까요?","alt":"I can book you in for the same time next month.","altKo":"","tip":"지금 잡으면 재방문율이 올라갑니다. 부담 없이 한 번만 물어보세요."},"ja":{"text":"次のご予約を今承りましょうか？","kana":"つぎの ごよやくを いま うけたまわりましょうか？","pron":"쓰기노 고요야쿠오 이마 우케타마와리마쇼오카?","ko":"다음 예약을 지금 잡아드릴까요?","alt":"来月の同じ時間でお取りできますよ。","altKo":"다음 달 같은 시간으로 잡아드릴 수 있어요.","tip":"지금 잡으면 재방문율이 올라갑니다. 부담 없이 한 번만 물어보세요."},"zh":{"text":"要不要现在帮您预约下一次？","pinyin":"Yào bu yào xiànzài bāng nín yùyuē xià yí cì?","pron":"야오 부 야오 시엔자이 방 닌 위위에 시아 이 츠?","ko":"다음 예약을 지금 잡아드릴까요?","alt":"可以帮您约下个月同一时间。","altKo":"다음 달 같은 시간으로 잡아드릴 수 있어요.","tip":"지금 잡으면 재방문율이 올라갑니다. 부담 없이 한 번만 물어보세요."},"replies":{"en":[{"text":"Yes, same time in four weeks.","ko":"네, 4주 뒤 같은 시간으로요."},{"text":"Not now — I'll message you.","ko":"지금은 됐고, 메시지 드릴게요."}],"ja":[{"text":"はい、4週間後の同じ時間でお願いします。","kana":"はい、よんしゅうかんごの おなじ じかんで おねがいします。","pron":"하이, 욘슈우칸고노 오나지 지칸데 오네가이시마스.","ko":"네, 4주 뒤 같은 시간으로요."},{"text":"今は大丈夫です。またメッセージします。","kana":"いまは だいじょうぶです。また めっせーじします。","pron":"이마와 다이조오부데스. 마타 멧세에지 시마스.","ko":"지금은 됐고, 메시지 드릴게요."}],"zh":[{"text":"好的，四周后同一时间。","pinyin":"Hǎo de, sì zhōu hòu tóng yī shíjiān.","pron":"하오 더, 스 저우 허우 퉁 이 스지엔.","ko":"네, 4주 뒤 같은 시간으로요."},{"text":"现在不用，我再联系您。","pinyin":"Xiànzài búyòng, wǒ zài liánxì nín.","pron":"시엔자이 부용, 워 자이 리엔시 닌.","ko":"지금은 됐고, 메시지 드릴게요."}]}},{"id":"s44","ch":6,"scene":"명함 전달","key":{"en":"card","ja":"名刺","zh":"名片"},"en":{"text":"Here's my card — you can reach me anytime.","stress":"Here's my CARD — / you can REACH me AN-y-time.","pron":"히어즈 마이 카드. 유 캔 리치 미 애니타임.","ko":"제 명함입니다. 언제든 연락 주세요.","alt":"You can message us on Instagram anytime.","altKo":"","tip":"명함은 두 손으로, 눈을 보며. reach me는 '연락하다'라는 뜻입니다."},"ja":{"text":"私の名刺です。いつでもご連絡ください。","kana":"わたしの めいしです。いつでも ごれんらくください。","pron":"와타시노 메이시데스. 이쓰데모 고렌라쿠 쿠다사이.","ko":"제 명함입니다. 언제든 연락 주세요.","alt":"インスタグラムでもいつでもご連絡ください。","altKo":"인스타그램으로도 언제든 연락 주세요.","tip":"명함은 두 손으로, 눈을 보며. 「ご連絡ください」는 '연락 주세요'입니다."},"zh":{"text":"这是我的名片，随时可以联系我。","pinyin":"Zhè shì wǒ de míngpiàn, suíshí kěyǐ liánxì wǒ.","pron":"저 스 워 더 밍피엔, 수이스 커이 리엔시 워.","ko":"제 명함입니다. 언제든 연락 주세요.","alt":"也可以随时在 Instagram 上给我们发消息。","altKo":"인스타그램으로도 언제든 메시지 주세요.","tip":"명함은 두 손으로, 눈을 보며. 「联系我」는 '연락하다'입니다."},"replies":{"en":[{"text":"Thank you, I'll save your number.","ko":"고마워요, 번호 저장할게요."}],"ja":[{"text":"ありがとうございます、番号を保存しますね。","kana":"ありがとうございます、ばんごうを ほぞんしますね。","pron":"아리가토오 고자이마스, 방고오오 호존시마스네.","ko":"고마워요, 번호 저장할게요."}],"zh":[{"text":"谢谢，我存一下您的号码。","pinyin":"Xièxie, wǒ cún yíxià nín de hàomǎ.","pron":"시에시에, 워 춘 이샤 닌 더 하오마.","ko":"고마워요, 번호 저장할게요."}]}},{"id":"s45","ch":6,"scene":"배웅 인사","key":{"en":"trip","ja":"旅行","zh":"旅程"},"en":{"text":"Thank you for coming. Enjoy the rest of your trip!","stress":"THANK you for COM-ing. / En-JOY the REST of your TRIP!","pron":"땡큐 포 커밍. 엔조이 더 레스트 오브 유어 트립!","ko":"와주셔서 감사합니다. 남은 여행 즐겁게 보내세요!","alt":"Have a great day — see you next time!","altKo":"","tip":"문까지 안내하며 말하면 마지막 인상이 좋아집니다. 마지막 한마디를 아끼지 마세요."},"ja":{"text":"ご来店いただきありがとうございました。残りの旅行も楽しんでくださいね！","kana":"ごらいてん いただき ありがとうございました。のこりの りょこうも たのしんでくださいね！","pron":"고라이텐 이타다키 아리가토오 고자이마시타. 노코리노 료코오모 타노신데 쿠다사이네!","ko":"와주셔서 감사합니다. 남은 여행 즐겁게 보내세요!","alt":"よい一日を。またお会いしましょう！","altKo":"좋은 하루 보내세요. 다음에 또 뵙죠!","tip":"문까지 안내하며 말하면 마지막 인상이 좋아집니다. 마지막 한마디를 아끼지 마세요."},"zh":{"text":"感谢您的光临，祝您接下来的旅程愉快！","pinyin":"Gǎnxiè nín de guānglín, zhù nín jiēxiàlái de lǚchéng yúkuài!","pron":"간시에 닌 더 광린, 주 닌 지에시아라이 더 뤼청 위콰이!","ko":"와주셔서 감사합니다. 남은 여행 즐겁게 보내세요!","alt":"祝您愉快，下次见！","altKo":"좋은 하루 보내세요, 다음에 또 봬요!","tip":"문까지 안내하며 말하면 마지막 인상이 좋아집니다. 마지막 한마디를 아끼지 마세요."},"replies":{"en":[{"text":"Thanks, see you next time!","ko":"고마워요, 다음에 또 봐요!"}],"ja":[{"text":"ありがとうございました、また来ます！","kana":"ありがとうございました、また きます！","pron":"아리가토오 고자이마시타, 마타 키마스!","ko":"고마워요, 다음에 또 봐요!"}],"zh":[{"text":"谢谢，下次见！","pinyin":"Xièxie, xiàcì jiàn!","pron":"시에시에, 시아츠 지엔!","ko":"고마워요, 다음에 또 봐요!"}]}}],"aud":{"en":{"1":{"s01":[[0.0,4.88],[5.35,8.26],[8.73,11.68]],"s02":[[12.13,14.3],[14.77,16.72],[17.19,19.45]],"s03":[[19.9,23.41],[23.88,26.19]],"s04":[[26.64,30.08],[30.55,33.25],[33.72,36.95]],"s05":[[37.4,41.8],[42.27,44.22],[44.69,47.09]],"s06":[[47.54,51.27],[51.74,53.76],[54.23,56.11]],"s07":[[56.56,60.6],[61.07,62.94]]},"2":{"s08":[[0.0,2.98],[3.45,5.69],[6.16,8.04]],"s09":[[8.49,10.78],[11.25,13.75],[14.22,17.46]],"s10":[[17.91,20.25],[20.72,23.44],[23.91,26.74]],"s11":[[27.19,30.77],[31.24,33.39],[33.86,36.13]],"s12":[[36.58,41.34],[41.81,44.63],[45.1,48.12]],"s13":[[48.57,52.06],[52.53,54.96],[55.43,57.98]],"s14":[[58.43,62.61],[63.08,65.25],[65.72,67.93]],"s15":[[68.38,73.79],[74.26,76.21],[76.68,79.44]]},"3":{"s16":[[0.0,2.82],[3.29,5.24],[5.71,7.58]],"s17":[[8.03,11.4],[11.87,13.82],[14.29,16.93]],"s18":[[17.38,21.11],[21.58,24.15],[24.62,27.26]],"s19":[[27.71,30.98],[31.45,33.4],[33.87,35.8]],"s20":[[36.25,39.98],[40.45,42.52],[42.99,45.2]],"s21":[[45.65,48.44],[48.91,50.86],[51.33,53.51]],"s22":[[53.96,57.14],[57.61,59.48]]},"4":{"s23":[[0.0,3.56],[4.03,5.9]],"s24":[[6.35,8.57],[9.04,10.99],[11.46,13.43]],"s25":[[13.88,16.55],[17.02,18.97],[19.44,21.31]],"s26":[[21.76,25.49],[25.96,28.15],[28.62,31.34]],"s27":[[31.79,36.12],[36.59,38.54],[39.01,41.19]],"s28":[[41.64,46.54],[47.01,48.97],[49.44,51.55]],"s29":[[52.0,55.85],[56.32,58.63],[59.1,61.02]]},"5":{"s30":[[0.0,2.46],[2.93,5.79],[6.26,8.18]],"s31":[[8.63,11.21],[11.68,13.94],[14.41,16.95]],"s32":[[17.4,21.01],[21.48,23.62],[24.09,26.23]],"s33":[[26.68,30.07],[30.54,32.49],[32.96,34.84]],"s34":[[35.29,39.33],[39.8,41.75],[42.22,44.19]],"s35":[[44.64,47.72],[48.19,50.33],[50.8,52.79]],"s36":[[53.24,57.47],[57.94,60.25],[60.72,62.96]],"s37":[[63.41,66.27],[66.74,68.62]]},"6":{"s38":[[0.0,2.46],[2.93,4.9],[5.37,8.4]],"s39":[[8.85,12.96],[13.43,15.38],[15.85,17.72]],"s40":[[18.17,20.12],[20.59,22.54],[23.01,24.89]],"s41":[[25.34,29.36],[29.83,31.78],[32.25,34.12]],"s42":[[34.57,38.73],[39.2,41.15],[41.62,43.71]],"s43":[[44.16,46.52],[46.99,49.61],[50.08,52.29]],"s44":[[52.74,55.41],[55.88,57.92]],"s45":[[58.37,61.45],[61.92,63.82]]}},"ja":{"1":{"s01":[[0.0,7.06],[7.49,12.79],[13.22,18.74]],"s02":[[19.17,21.93],[22.36,24.35],[24.78,28.62]],"s03":[[29.05,36.47],[36.9,41.53]],"s04":[[41.96,47.82],[48.25,53.07],[53.5,58.85]],"s05":[[59.28,65.28],[65.71,68.5],[68.93,73.65]],"s06":[[74.08,79.29],[79.72,83.47],[83.9,87.16]],"s07":[[87.59,93.45],[93.88,96.3]]},"2":{"s08":[[0.0,3.86],[4.29,7.61],[8.04,11.3]],"s09":[[11.73,14.85],[15.28,18.64],[19.07,25.21]],"s10":[[25.64,28.55],[28.98,32.12],[32.55,36.75]],"s11":[[37.18,43.42],[43.85,47.36],[47.79,51.46]],"s12":[[51.89,58.25],[58.68,62.45],[62.88,67.17]],"s13":[[67.6,71.56],[71.99,75.4],[75.83,79.57]],"s14":[[80.0,85.76],[86.19,89.46],[89.89,93.75]],"s15":[[94.18,103.35],[103.78,106.52],[106.95,110.88]]},"3":{"s16":[[0.0,4.54],[4.97,7.1],[7.53,10.56]],"s17":[[10.99,14.8],[15.23,17.7],[18.13,22.53]],"s18":[[22.96,28.67],[29.1,33.9],[34.33,38.19]],"s19":[[38.62,43.23],[43.66,47.12],[47.55,50.11]],"s20":[[50.54,54.67],[55.1,58.25],[58.68,61.89]],"s21":[[62.32,66.95],[67.38,69.86],[70.29,74.15]],"s22":[[74.58,80.39],[80.82,84.23]]},"4":{"s23":[[0.0,5.38],[5.81,8.78]],"s24":[[9.21,11.76],[12.19,14.27],[14.7,17.94]],"s25":[[18.37,21.57],[22.0,24.06],[24.49,27.47]],"s26":[[27.9,32.91],[33.34,36.7],[37.13,41.93]],"s27":[[42.36,48.22],[48.65,53.16],[53.59,56.73]],"s28":[[57.16,63.81],[64.24,66.31],[66.74,70.29]],"s29":[[70.72,77.29],[77.72,80.56],[80.99,83.75]]},"5":{"s30":[[0.0,3.26],[3.69,7.89],[8.32,10.82]],"s31":[[11.25,14.95],[15.38,19.43],[19.86,23.51]],"s32":[[23.94,29.24],[29.67,33.32],[33.75,36.97]],"s33":[[37.4,42.87],[43.3,46.76],[47.19,50.04]],"s34":[[50.47,56.14],[56.57,58.63],[59.06,62.23]],"s35":[[62.66,67.6],[68.03,70.79],[71.22,74.7]],"s36":[[75.13,81.66],[82.09,86.41],[86.84,90.34]],"s37":[[90.77,96.1],[96.53,100.13]]},"6":{"s38":[[0.0,4.32],[4.75,8.64],[9.07,13.03]],"s39":[[13.46,19.89],[20.32,22.86],[23.29,25.86]],"s40":[[26.29,28.98],[29.41,32.05],[32.48,35.26]],"s41":[[35.69,42.49],[42.92,45.89],[46.32,48.99]],"s42":[[49.42,55.68],[56.11,58.92],[59.35,62.56]],"s43":[[62.99,66.4],[66.83,71.39],[71.82,76.65]],"s44":[[77.08,81.68],[82.11,86.34]],"s45":[[86.77,92.98],[93.41,96.75]]}},"zh":{"1":{"s01":[[0.0,6.65],[7.08,11.3],[11.73,14.88]],"s02":[[15.31,17.49],[17.92,19.96],[20.39,23.44]],"s03":[[23.87,28.76],[29.19,32.36]],"s04":[[32.79,38.17],[38.6,42.03],[42.46,46.61]],"s05":[[47.04,52.11],[52.54,54.82],[55.25,58.34]],"s06":[[58.77,63.55],[63.98,66.4],[66.83,69.45]],"s07":[[69.88,74.44],[74.87,76.96]]},"2":{"s08":[[0.0,4.58],[5.01,7.82],[8.25,10.39]],"s09":[[10.82,14.37],[14.8,17.56],[17.99,20.99]],"s10":[[21.42,24.06],[24.49,26.7],[27.13,30.7]],"s11":[[31.13,35.19],[35.62,38.43],[38.86,41.21]],"s12":[[41.64,47.59],[48.02,50.97],[51.4,54.52]],"s13":[[54.95,58.91],[59.34,61.67],[62.1,65.49]],"s14":[[65.92,70.69],[71.12,73.67],[74.1,77.17]],"s15":[[77.6,84.25],[84.68,86.96],[87.39,90.36]]},"3":{"s16":[[0.0,4.25],[4.68,6.74],[7.17,9.16]],"s17":[[9.59,13.1],[13.53,15.74],[16.17,19.79]],"s18":[[20.22,25.19],[25.62,28.74],[29.17,32.07]],"s19":[[32.5,36.53],[36.96,39.12],[39.55,41.74]],"s20":[[42.17,45.77],[46.2,48.62],[49.05,51.48]],"s21":[[51.91,55.89],[56.32,58.46],[58.89,61.19]],"s22":[[61.62,65.15],[65.58,67.98]]},"4":{"s23":[[0.0,3.43],[3.86,5.95]],"s24":[[6.38,8.44],[8.87,10.87],[11.3,13.29]],"s25":[[13.72,16.81],[17.24,19.24],[19.67,21.73]],"s26":[[22.16,27.1],[27.53,29.93],[30.36,33.48]],"s27":[[33.91,38.38],[38.81,41.83],[42.26,44.64]],"s28":[[45.07,51.43],[51.86,53.85],[54.28,56.94]],"s29":[[57.37,62.39],[62.82,65.46],[65.89,67.88]]},"5":{"s30":[[0.0,3.46],[3.89,6.77],[7.2,9.4]],"s31":[[9.83,13.36],[13.79,15.95],[16.38,19.05]],"s32":[[19.48,23.51],[23.94,26.34],[26.77,29.43]],"s33":[[29.86,34.23],[34.66,36.89],[37.32,39.34]],"s34":[[39.77,44.88],[45.31,47.3],[47.73,50.04]],"s35":[[50.47,53.92],[54.35,56.63],[57.06,59.56]],"s36":[[59.99,65.96],[66.39,70.11],[70.54,73.06]],"s37":[[73.49,77.77],[78.2,80.55]]},"6":{"s38":[[0.0,3.7],[4.13,6.53],[6.96,9.81]],"s39":[[10.24,14.83],[15.26,17.25],[17.68,19.74]],"s40":[[20.17,22.43],[22.86,24.92],[25.35,27.51]],"s41":[[27.94,33.03],[33.46,35.86],[36.29,38.45]],"s42":[[38.88,43.68],[44.11,46.13],[46.56,48.91]],"s43":[[49.34,52.27],[52.7,55.72],[56.15,58.98]],"s44":[[59.41,62.96],[63.39,66.3]],"s45":[[66.73,70.69],[71.12,73.37]]}}}};
+</script>
+<script>
+(function(){
+  "use strict";
+  const CH = DATA.chapters;
+  const IT = DATA.items;
+  const AUD = DATA.aud;
+  const TOTAL = IT.length;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const LANGS = ['en', 'ja', 'zh'];
+  const LANG_TALLY = { en: 'ENGLISH', ja: '日本語', zh: '中文' };
+  const READ_LABEL = { en: '강세·리듬', ja: '히라가나', zh: '병음' };
+  const READ_KEY = { en: 'stress', ja: 'kana', zh: 'pinyin' };
+  const KO_ORD = { en: '영어로', ja: '일본어로', zh: '중국어로' };
+  const BYID = {};
+  IT.forEach(function(it){ BYID[it.id] = it; });
+  const cn = {};
+  CH.forEach(function(c){ cn[c.n] = c; });
+
+  /* ── saved values ── */
+  function ls(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+  function lset(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function lrm(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function ss(k, d){ try { const v = sessionStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+  function sset(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+
+  let lang = ls('pref:lang', 'en');
+  if (LANGS.indexOf(lang) === -1) lang = 'en';
+
+  /* English keeps its original keys (mastered:s01, fav:s01, best:1, weak:s01);
+     Japanese and Chinese get their own namespace (mastered:ja:s01, mastered:zh:s01, ...). */
+  function pre(){ return lang === 'en' ? '' : lang + ':'; }
+  const K = {
+    m: function(id){ return 'mastered:' + pre() + id; },
+    f: function(id){ return 'fav:' + pre() + id; },
+    w: function(id){ return 'weak:' + pre() + id; },
+    best: function(sc){ return 'best:' + pre() + sc; }
+  };
+
+  let mastered = {}, fav = {}, weak = {};
+  function loadLangState(){
+    mastered = {}; fav = {}; weak = {};
+    IT.forEach(function(it){
+      if (ls(K.m(it.id), '0') === '1') mastered[it.id] = true;
+      if (ls(K.f(it.id), '0') === '1') fav[it.id] = true;
+      if (ls(K.w(it.id), '0') === '1') weak[it.id] = true;
+    });
+  }
+  const pref = {
+    slow: ls('pref:slow', '0') === '1',
+    hideEn: ls('pref:hideEn', '0') === '1',
+    hideKo: ls('pref:hideKo', '0') === '1',
+    favOnly: false
+  };
+
+  /* ── audio: 6 chapter sprites per language (18 mp3), played by [start, end] ── */
+  const A = new Audio();
+  A.preload = 'auto';
+  let playSeq = 0;
+  let curBtn = null;
+  let curWatch = null;
+  let activeFinish = null;
+
+  function spriteUrl(l, ch){ return 'audio/' + l + '-c' + ch + '.mp3'; }
+  function spansOf(l, id){
+    const it = BYID[id];
+    const m = AUD[l] && AUD[l][String(it.ch)];
+    return (m && m[id]) || null;
+  }
+  function hardStopAudio(){
+    playSeq++;
+    if (curWatch){ clearInterval(curWatch); curWatch = null; }
+    try { A.pause(); } catch(e){}
+    if (curBtn){ curBtn.classList.remove('on'); curBtn = null; }
+  }
+  function playSpan(l, id, idx, opts){
+    opts = opts || {};
+    const it = BYID[id];
+    const sp = spansOf(l, id);
+    if (!sp || !sp[idx]){ if (opts.onend) opts.onend(); return; }
+    const span = sp[idx];
+    const seq = ++playSeq;
+    if (curWatch){ clearInterval(curWatch); curWatch = null; }
+    try { A.pause(); } catch(e){}
+    if (curBtn) curBtn.classList.remove('on');
+    curBtn = opts.btn || null;
+    if (curBtn) curBtn.classList.add('on');
+
+    const url = spriteUrl(l, it.ch);
+    const fresh = A.dataset.url !== url;
+    const rate = opts.rate || 1;
+    const start = span[0], end = span[1];
+    if (fresh){ A.dataset.url = url; A.src = url; A.load(); }
+
+    let started = false;
+    function finish(natural){
+      if (seq !== playSeq) return;
+      playSeq++;
+      if (curWatch){ clearInterval(curWatch); curWatch = null; }
+      try { A.pause(); } catch(e){}
+      if (curBtn){ curBtn.classList.remove('on'); curBtn = null; }
+      if (natural && opts.onend) opts.onend();
+    }
+    activeFinish = finish;
+    function beginPlay(){
+      if (seq !== playSeq || started) return;
+      started = true;
+      try { A.playbackRate = rate; } catch(e){}
+      const p = A.play();
+      if (p && p.catch) p.catch(function(){ finish(false); });
+      if (curWatch) clearInterval(curWatch);
+      curWatch = setInterval(function(){
+        if (seq !== playSeq){ clearInterval(curWatch); return; }
+        if (A.currentTime >= end - 0.03){ finish(true); }
+      }, 40);
+      if (opts.onstart) opts.onstart();
+    }
+    function seekAndPlay(){
+      if (seq !== playSeq || started) return;
+      if (Math.abs(A.currentTime - start) > 0.04){
+        let sought = false;
+        function onSeek(){
+          if (sought || seq !== playSeq) return;
+          sought = true; A.removeEventListener('seeked', onSeek); beginPlay();
+        }
+        try { A.currentTime = start; } catch(e){ beginPlay(); return; }
+        A.addEventListener('seeked', onSeek);
+        setTimeout(function(){
+          if (seq !== playSeq || sought) return;
+          sought = true; A.removeEventListener('seeked', onSeek); beginPlay();
+        }, 500);
+      } else {
+        beginPlay();
+      }
+    }
+    function onMeta(){
+      if (seq !== playSeq) return;
+      try { A.playbackRate = rate; } catch(e){}
+      seekAndPlay();
+    }
+    if (!fresh && A.readyState >= 1) onMeta();
+    else A.addEventListener('loadedmetadata', onMeta, { once: true });
+  }
+  A.addEventListener('ended', function(){ if (activeFinish) activeFinish(true); });
+
+  function togglePlay(l, id, idx, btn){
+    if (curBtn === btn && !A.paused){ hardStopAudio(); return; }
+    playSpan(l, id, idx, { btn: btn, rate: pref.slow ? 0.7 : 1 });
+  }
+
+  /* ── header ── */
+  function masteredCount(){
+    let n = 0;
+    IT.forEach(function(it){ if (mastered[it.id]) n++; });
+    return n;
+  }
+  function refreshHeader(){
+    const n = masteredCount();
+    $('#tallyNum').innerHTML = n + '<i> / ' + TOTAL + '</i>';
+    $('#pbarFill').style.width = (n / TOTAL * 100) + '%';
+    $('#tallyLab').textContent = LANG_TALLY[lang] + ' · 외웠어요';
+  }
+
+  /* ── chapters / chips ── */
+  function chCount(n){ return IT.filter(function(it){ return it.ch === n; }).length; }
+  function chDone(n){ return IT.filter(function(it){ return it.ch === n && mastered[it.id]; }).length; }
+
+  let chapter = 0;
+  function buildChips(){
+    const box = $('#chips');
+    let h = '<button class="chip' + (chapter === 0 ? ' on' : '') + '" data-ch="0">전체 <i>' + TOTAL + '</i></button>';
+    CH.forEach(function(c){
+      h += '<button class="chip' + (chapter === c.n ? ' on' : '') + '" data-ch="' + c.n + '">' +
+           '<b>0' + c.n + '</b>' + c.ko + ' <i>' + chDone(c.n) + '/' + chCount(c.n) + '</i></button>';
+    });
+    box.innerHTML = h;
+  }
+  function refreshChips(){
+    $$('#chips .chip').forEach(function(b){
+      const n = +b.dataset.ch;
+      b.classList.toggle('on', n === chapter);
+      if (n){ const i = b.querySelector('i'); if (i) i.textContent = chDone(n) + '/' + chCount(n); }
+    });
+  }
+
+  /* ── study cards ── */
+  let query = '';
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function match(it){
+    if (chapter && it.ch !== chapter) return false;
+    if (pref.favOnly && !fav[it.id]) return false;
+    if (!query) return true;
+    const L = it[lang], c = cn[it.ch];
+    const hay = [it.scene, L.tip, L.text, L.ko, L.pron, L[READ_KEY[lang]], L.alt, L.altKo || '', it.key[lang], c.ko, c[lang], c.en].join(' ').toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+  function replyHTML(it, r, j){
+    let lines = '';
+    if (lang !== 'en'){
+      lines += '<i class="rd">' + esc(r[READ_KEY[lang]]) + '</i>';
+      lines += '<span class="pn">' + esc(r.pron) + '</span>';
+    }
+    lines += '<span class="kk">' + esc(r.ko) + '</span>';
+    return '<button class="reply" data-play="' + it.id + '" data-seg="' + (j + 1) + '">' +
+      '<span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l6 4-6 4z"/></svg></span>' +
+      '<span class="rt"><em>' + esc(r.text) + '</em>' + lines + '</span></button>';
+  }
+  function cardHTML(it, i){
+    const c = cn[it.ch];
+    const L = it[lang];
+    const marked = !!mastered[it.id];
+    const starred = !!fav[it.id];
+    const replies = it.replies[lang].map(function(r, j){ return replyHTML(it, r, j); }).join('');
+    const altKo = L.altKo ? ' <span class="alt-ko">— ' + esc(L.altKo) + '</span>' : '';
+    return '<article class="card' + (marked ? ' is-marked' : '') + '" data-id="' + it.id + '">' +
+      '<div class="chead"><span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="chname">' + esc(c[lang] || c.en) + '</span></div>' +
+      '<p class="en" data-kind="native">' + esc(L.text) + '</p>' +
+      '<p class="pron reading"><span class="lab">' + READ_LABEL[lang] + '</span><span>' + esc(L[READ_KEY[lang]]) + '</span></p>' +
+      '<p class="pron kr"><span class="lab kr">한글 발음</span><span>' + esc(L.pron) + '</span></p>' +
+      '<p class="ko" data-kind="ko">' + esc(L.ko) + '</p>' +
+      '<div class="cfoot">' +
+        '<button class="play" data-play="' + it.id + '" data-seg="0"><svg viewBox="0 0 10 10"><path d="M2 1l6 4-6 4z"/></svg><span>원어민</span></button>' +
+        '<button class="sh-cut" data-shadow="' + it.id + '"><svg viewBox="0 0 12 12"><path d="M2 6a4 4 0 0 1 6.9-2.7M10 6a4 4 0 0 1-6.9 2.7"/><path d="M9 1.2v2.4H6.6M3 10.8V8.4h2.4"/></svg>쉐도잉</button>' +
+        '<button class="detail" data-detail aria-expanded="false">팁·답변 <svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button>' +
+        '<div class="cfoot-r">' +
+          '<button class="star" data-fav aria-pressed="' + (starred ? 'true' : 'false') + '" aria-label="즐겨찾기">★</button>' +
+          '<button class="mark" data-stamp aria-label="' + (marked ? '외웠어요 표시 취소' : '외웠어요 표시') + '">외웠어요</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-body"><div class="detail-in">' +
+        '<div class="scene">' + esc(it.scene) + '</div>' +
+        '<p class="tip">' + esc(L.tip) + '</p>' +
+        '<p class="alt"><b>다른 표현</b>' + esc(L.alt) + altKo + '</p>' +
+        '<div class="replies"><div class="rlab">고객은 이렇게 답합니다</div>' + replies + '</div>' +
+      '</div></div>' +
+    '</article>';
+  }
+  function renderCards(){
+    const list = [];
+    IT.forEach(function(it, i){ if (match(it)) list.push([it, i]); });
+    const box = $('#cards');
+    if (!list.length){
+      box.innerHTML = '<div class="empty">조건에 맞는 표현이 없어요.<br>검색어나 필터를 바꿔보세요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(p){ return cardHTML(p[0], p[1]); }).join('');
+    applyVeil();
+  }
+  function applyVeil(){
+    $$('#cards .card').forEach(function(card){
+      const en = card.querySelector('[data-kind="native"]');
+      const ko = card.querySelector('[data-kind="ko"]');
+      en.classList.toggle('veiled', pref.hideEn && en.dataset.shown !== '1');
+      ko.classList.toggle('veiled', pref.hideKo && ko.dataset.shown !== '1');
+      en.classList.toggle('veil-hit', pref.hideEn);
+      ko.classList.toggle('veil-hit', pref.hideKo);
+    });
+  }
+
+  /* ── study interactions ── */
+  $('#cards').addEventListener('click', function(e){
+    const playBtn = e.target.closest('[data-play]');
+    if (playBtn){ togglePlay(lang, playBtn.dataset.play, +(playBtn.dataset.seg || 0), playBtn); return; }
+
+    const cutBtn = e.target.closest('[data-shadow]');
+    if (cutBtn){ openShadow(cutBtn.dataset.shadow); return; }
+
+    const star = e.target.closest('[data-fav]');
+    if (star){
+      const card = star.closest('.card');
+      const id = card.dataset.id;
+      const on = !fav[id];
+      fav[id] = on;
+      if (on) lset(K.f(id), '1'); else lrm(K.f(id));
+      star.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (pref.favOnly && !on) renderCards();
+      return;
+    }
+
+    const mark = e.target.closest('[data-stamp]');
+    if (mark){
+      const card = mark.closest('.card');
+      const id = card.dataset.id;
+      const on = !mastered[id];
+      mastered[id] = on;
+      if (on) lset(K.m(id), '1'); else lrm(K.m(id));
+      card.classList.toggle('is-marked', on);
+      mark.setAttribute('aria-label', on ? '외웠어요 표시 취소' : '외웠어요 표시');
+      refreshHeader();
+      refreshChips();
+      return;
+    }
+
+    const det = e.target.closest('[data-detail]');
+    if (det){
+      const body = det.closest('.card').querySelector('.detail-body');
+      const open = !body.classList.contains('open');
+      body.classList.toggle('open', open);
+      det.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+
+    const en = e.target.closest('[data-kind="native"]');
+    if (en && en.classList.contains('veiled')){ en.dataset.shown = '1'; applyVeil(); return; }
+    const ko = e.target.closest('[data-kind="ko"]');
+    if (ko && ko.classList.contains('veiled')){ ko.dataset.shown = '1'; applyVeil(); return; }
+  });
+
+  $('#chips').addEventListener('click', function(e){
+    const b = e.target.closest('[data-ch]');
+    if (!b) return;
+    chapter = +b.dataset.ch;
+    refreshChips();
+    renderCards();
+  });
+
+  let qTimer = null;
+  $('#q').addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase();
+    clearTimeout(qTimer);
+    qTimer = setTimeout(renderCards, 110);
+  });
+
+  $('#speedBtn').addEventListener('click', function(){
+    pref.slow = !pref.slow;
+    lset('pref:slow', pref.slow ? '1' : '0');
+    this.classList.toggle('on', pref.slow);
+    this.setAttribute('aria-pressed', pref.slow ? 'true' : 'false');
+    this.querySelector('b').textContent = pref.slow ? '0.7x' : '1.0x';
+    if (!A.paused && !SH.running && !SH.repeat) A.playbackRate = pref.slow ? 0.7 : 1;
+  });
+
+  $('#tgFav').addEventListener('click', function(){
+    pref.favOnly = !pref.favOnly;
+    this.classList.toggle('on', pref.favOnly);
+    renderCards();
+  });
+  $('#tgEn').addEventListener('click', function(){
+    pref.hideEn = !pref.hideEn;
+    lset('pref:hideEn', pref.hideEn ? '1' : '0');
+    this.classList.toggle('on', pref.hideEn);
+    renderCards();
+    syncHint();
+  });
+  $('#tgKo').addEventListener('click', function(){
+    pref.hideKo = !pref.hideKo;
+    lset('pref:hideKo', pref.hideKo ? '1' : '0');
+    this.classList.toggle('on', pref.hideKo);
+    renderCards();
+    syncHint();
+  });
+  function syncHint(){ $('#hintLine').hidden = !(pref.hideEn || pref.hideKo); }
+
+  /* ── tabs ── */
+  function setTab(tab){
+    const quiz = tab === 'quiz', shadow = tab === 'shadow';
+    hardStopAudio();
+    if (!shadow && (SH.running || SH.repeat)){
+      SH.token++;
+      if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+      SH.running = false; SH.repeat = false;
+      shSyncRepeatBtn(); shSetPhase('idle');
+    }
+    $('#studyScreen').hidden = tab !== 'study';
+    $('#shadowScreen').hidden = !shadow;
+    $('#quizScreen').hidden = !quiz;
+    $$('.seg-btn').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
+    $('#segInd').dataset.i = quiz ? '2' : (shadow ? '1' : '0');
+    sset('tab', tab);
+    window.scrollTo({ top: 0 });
+  }
+  $$('.seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.dataset.tab); });
+  });
+
+  /* ══════════ shadowing ══════════ */
+  const SH = {
+    scope: 0, ids: [], i: 0, running: false, phase: 'idle', token: 0, repeat: false,
+    auto: ls('pref:auto', '0') === '1',
+    loopOne: ls('pref:loopOne', '0') === '1',
+    speakMs: 4000, raf: 0, smooth: {}
+  };
+  const STEP_ORDER = ['listen', 'slow', 'speak'];
+
+  function shCur(){ return BYID[SH.ids[SH.i]] || null; }
+  function shList(){
+    if (SH.scope === -1) return IT.filter(function(it){ return !!weak[it.id]; });
+    if (SH.scope > 0) return IT.filter(function(it){ return it.ch === SH.scope; });
+    return IT.slice();
+  }
+  function shWeakCount(){ return IT.filter(function(it){ return !!weak[it.id]; }).length; }
+  function shBuildChips(){
+    const box = $('#shChips');
+    let h = '<button class="chip' + (SH.scope === 0 ? ' on' : '') + '" data-shch="0">전체 <i>' + TOTAL + '</i></button>';
+    CH.forEach(function(c){
+      h += '<button class="chip' + (SH.scope === c.n ? ' on' : '') + '" data-shch="' + c.n + '"><b>0' + c.n + '</b>' + c.ko + ' <i>' + chCount(c.n) + '</i></button>';
+    });
+    h += '<button class="chip' + (SH.scope === -1 ? ' on' : '') + '" data-shch="-1">↻ 더 연습 <i>' + shWeakCount() + '</i></button>';
+    box.innerHTML = h;
+  }
+  function shRefreshChips(){
+    $$('#shChips .chip').forEach(function(b){
+      const n = +b.dataset.shch;
+      b.classList.toggle('on', n === SH.scope);
+      if (n === -1){ const i = b.querySelector('i'); if (i) i.textContent = shWeakCount(); }
+    });
+  }
+  function shRebuild(reset){
+    shBuildChips();
+    SH.ids = shList().map(function(it){ return it.id; });
+    if (reset) SH.i = 0;
+    if (SH.i >= SH.ids.length) SH.i = 0;
+    shRender();
+  }
+  function shSyncPlayBtn(){
+    const on = SH.running && !SH.repeat;
+    $('#shPlay').classList.toggle('on', on);
+    $('#shPlayLab').textContent = on ? '■ 멈춤' : '▶ 연습 시작';
+  }
+  function shSyncRepeatBtn(){
+    $('#shRepeat').classList.toggle('on', SH.repeat);
+    $('#shRepeat').setAttribute('aria-pressed', SH.repeat ? 'true' : 'false');
+  }
+  function shSetPhase(phase){
+    SH.phase = phase;
+    const card = $('#shCard');
+    card.dataset.phase = phase;
+    const curIdx = STEP_ORDER.indexOf(phase);
+    $$('#shSteps .sh-step').forEach(function(el){
+      const idx = STEP_ORDER.indexOf(el.dataset.step);
+      el.classList.toggle('on', phase === el.dataset.step);
+      el.classList.toggle('done', phase === 'check' || (curIdx >= 0 && curIdx > idx));
+    });
+    const lab = $('#shStageLab'), cnt = $('#shCount'), bar = $('#shBarFill');
+    if (phase === 'idle'){ lab.textContent = '연습 시작을 누르면 원어민 음성으로 시작합니다'; cnt.textContent = ''; bar.style.width = '0%'; }
+    else if (phase === 'listen'){ lab.textContent = '① 원어민 발음 1.0x — 잘 듣고 끊어 읽는 곳을 기억하세요'; cnt.textContent = '1.0×'; bar.style.width = '100%'; }
+    else if (phase === 'slow'){ lab.textContent = '② 0.7x 천천히 — 소리에 맞춰 입 모양을 따라 해보세요'; cnt.textContent = '0.7×'; bar.style.width = '100%'; }
+    else if (phase === 'speak'){ lab.textContent = '③ 지금 따라 말하세요!'; }
+    else if (phase === 'check'){
+      lab.textContent = SH.loopOne ? '이 문장을 다시 반복합니다…' : (SH.auto ? '다음 문장으로 넘어갑니다…' : '어땠어요? 매끄러우면 ‘매끄럽게 됨’, 아니면 ‘더 연습’을 눌러주세요');
+      cnt.textContent = '✓'; bar.style.width = '0%';
+    }
+    shSyncPlayBtn();
+  }
+  function shRender(){
+    const it = shCur();
+    if (!it){
+      $('#shPos').textContent = '0 / 0';
+      $('#shCh').textContent = '';
+      $('#shScene').textContent = '';
+      $('#shNative').innerHTML = '<span class="sh-empty">' + (SH.scope === -1 ? '아직 ‘더 연습’으로 표시한 문장이 없어요.<br>쉐도잉을 하다 더 연습이 필요한 문장을 체크해 보세요.' : '표시할 문장이 없어요.') + '</span>';
+      $('#shReading').textContent = '';
+      $('#shPron').textContent = '';
+      $('#shKo').textContent = '';
+      $('#shRate').hidden = true;
+      return;
+    }
+    const L = it[lang], c = cn[it.ch];
+    $('#shRate').hidden = false;
+    $('#shPos').textContent = String(SH.i + 1).padStart(2, '0') + ' / ' + String(SH.ids.length).padStart(2, '0');
+    $('#shCh').textContent = c[lang] || c.en;
+    $('#shScene').textContent = it.scene;
+    $('#shNative').textContent = L.text;
+    $('#shReading').textContent = L[READ_KEY[lang]] || '';
+    $('#shPron').textContent = L.pron;
+    $('#shKo').textContent = L.ko;
+    const isWeak = !!weak[it.id];
+    $('.sh-rate-btn.more').setAttribute('aria-pressed', isWeak ? 'true' : 'false');
+    $('.sh-rate-btn.ok').setAttribute('aria-pressed', (!isWeak && !!SH.smooth[it.id]) ? 'true' : 'false');
+  }
+  function later(fn, ms){
+    const t = SH.token;
+    setTimeout(function(){ if (t === SH.token) fn(); }, ms);
+  }
+  function shCycle(){
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    SH.running = true;
+    shPhaseListen();
+  }
+  function shPhaseListen(){
+    const it = shCur(); if (!it || !SH.running) return;
+    shSetPhase('listen');
+    playSpan(lang, it.id, 0, { rate: 1.0, onend: function(){ later(shPhaseSlow, 380); } });
+  }
+  function shPhaseSlow(){
+    const it = shCur(); if (!it || !SH.running) return;
+    shSetPhase('slow');
+    playSpan(lang, it.id, 0, { rate: 0.7, onend: function(){ later(shPhaseSpeak, 380); } });
+  }
+  function shPhaseSpeak(){
+    const it = shCur(); if (!it || !SH.running) return;
+    shSetPhase('speak');
+    const dur = SH.speakMs, t0 = performance.now(), tok = SH.token;
+    const bar = $('#shBarFill'), cnt = $('#shCount');
+    function tick(now){
+      if (tok !== SH.token) return;
+      const left = Math.max(0, dur - (now - t0));
+      bar.style.width = (left / dur * 100) + '%';
+      cnt.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+      if (left <= 0){ shCheck(); return; }
+      SH.raf = requestAnimationFrame(tick);
+    }
+    SH.raf = requestAnimationFrame(tick);
+  }
+  function shCheck(){
+    shSetPhase('check');
+    if (!SH.running) return;
+    if (SH.loopOne){ later(function(){ shCycle(); }, 900); return; }
+    if (SH.auto){ later(function(){ shMove(1); }, 1300); }
+  }
+  function shStopAll(silent){
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.running = false;
+    if (!silent) shSetPhase('idle');
+  }
+  function shMove(dir){
+    if (!SH.ids.length) return;
+    const wasRunning = SH.running, wasRepeat = SH.repeat;
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.repeat = false;
+    SH.i = ((SH.i + dir) % SH.ids.length + SH.ids.length) % SH.ids.length;
+    shRender();
+    if (wasRunning){ shCycle(); }
+    else if (wasRepeat){ SH.repeat = true; shSyncRepeatBtn(); shSetPhase('listen'); shRepeatLoop(); }
+    else { shSetPhase('idle'); }
+  }
+  function shTogglePlay(){
+    if (SH.repeat) shStopRepeat(true);
+    if (SH.running){ shStopAll(); return; }
+    if (!shCur()) return;
+    SH.running = true;
+    shCycle();
+  }
+  function shRate(kind){
+    const it = shCur(); if (!it) return;
+    if (kind === 'more'){ weak[it.id] = true; lset(K.w(it.id), '1'); delete SH.smooth[it.id]; }
+    else { delete weak[it.id]; lrm(K.w(it.id)); SH.smooth[it.id] = true; }
+    const isWeak = !!weak[it.id];
+    $('.sh-rate-btn.more').setAttribute('aria-pressed', isWeak ? 'true' : 'false');
+    $('.sh-rate-btn.ok').setAttribute('aria-pressed', (!isWeak && !!SH.smooth[it.id]) ? 'true' : 'false');
+    shRefreshChips();
+    const wasRunning = SH.running;
+    if (SH.scope === -1){
+      SH.token++;
+      if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+      hardStopAudio();
+      SH.ids = shList().map(function(x){ return x.id; });
+      if (!SH.ids.length){ SH.i = 0; SH.running = false; shRender(); shSetPhase('idle'); return; }
+      if (weak[it.id]) SH.i = (SH.i + 1) % SH.ids.length;
+      else if (SH.i >= SH.ids.length) SH.i = 0;
+      shRender();
+      if (wasRunning) shCycle(); else shSetPhase('idle');
+      return;
+    }
+    if (wasRunning) shMove(1);
+  }
+  function shRepeatLoop(){
+    if (!SH.repeat) return;
+    const it = shCur(); if (!it){ shStopRepeat(true); return; }
+    playSpan(lang, it.id, 0, { rate: 1.0, onend: function(){
+      const t = SH.token;
+      setTimeout(function(){ if (t === SH.token && SH.repeat) shRepeatLoop(); }, 650);
+    }});
+  }
+  function shStopRepeat(updateBtn){
+    SH.repeat = false;
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    if (updateBtn){ shSyncRepeatBtn(); if (!SH.running) shSetPhase('idle'); }
+  }
+  function shToggleRepeat(){
+    if (SH.repeat){ shStopRepeat(true); shSetPhase('idle'); return; }
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.running = false;
+    if (!shCur()) return;
+    SH.repeat = true;
+    shSyncRepeatBtn();
+    shSetPhase('listen');
+    $('#shStageLab').textContent = '🔊 이 문장만 계속 반복해서 듣습니다 — 다시 누르면 멈춰요';
+    shRepeatLoop();
+  }
+  function openShadow(id){
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.running = false; SH.repeat = false;
+    shSyncRepeatBtn();
+    if (SH.ids.indexOf(id) === -1){
+      SH.scope = 0; SH.ids = shList().map(function(x){ return x.id; }); shRefreshChips();
+    }
+    const ix = SH.ids.indexOf(id);
+    SH.i = ix < 0 ? 0 : ix;
+    shRender(); shSetPhase('idle');
+    setTab('shadow');
+  }
+
+  $('#shPlay').addEventListener('click', shTogglePlay);
+  $('#shPrev').addEventListener('click', function(){ shMove(-1); });
+  $('#shNext').addEventListener('click', function(){ shMove(1); });
+  $('#shRepeat').addEventListener('click', shToggleRepeat);
+  $('#shLoopOne').addEventListener('click', function(){
+    SH.loopOne = !SH.loopOne;
+    lset('pref:loopOne', SH.loopOne ? '1' : '0');
+    this.classList.toggle('on', SH.loopOne);
+    this.setAttribute('aria-pressed', SH.loopOne ? 'true' : 'false');
+  });
+  $('#shAuto').addEventListener('click', function(){
+    SH.auto = !SH.auto;
+    lset('pref:auto', SH.auto ? '1' : '0');
+    this.classList.toggle('on', SH.auto);
+    this.setAttribute('aria-pressed', SH.auto ? 'true' : 'false');
+  });
+  $('#shRate').addEventListener('click', function(e){
+    const b = e.target.closest('[data-rate]');
+    if (b) shRate(b.dataset.rate);
+  });
+  $('#shChips').addEventListener('click', function(e){
+    const b = e.target.closest('[data-shch]');
+    if (!b) return;
+    const wasRunning = SH.running, wasRepeat = SH.repeat;
+    SH.scope = +b.dataset.shch;
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.repeat = false;
+    SH.ids = shList().map(function(x){ return x.id; });
+    SH.i = 0;
+    shRefreshChips();
+    shRender();
+    if (!SH.ids.length){ SH.running = false; shSetPhase('idle'); return; }
+    if (wasRunning){ shCycle(); }
+    else if (wasRepeat){ SH.repeat = true; shSyncRepeatBtn(); shSetPhase('listen'); shRepeatLoop(); }
+    else { shSetPhase('idle'); }
+  });
+
+  /* ── language switch ── */
+  function applyLangButtons(){
+    $$('.lang-btn').forEach(function(b){
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function setLang(l){
+    if (LANGS.indexOf(l) === -1 || l === lang) return;
+    SH.token++;
+    if (SH.raf){ cancelAnimationFrame(SH.raf); SH.raf = 0; }
+    hardStopAudio();
+    SH.running = false; SH.repeat = false;
+    lang = l;
+    lset('pref:lang', l);
+    applyLangButtons();
+    loadLangState();
+    buildChips(); refreshChips();
+    renderCards(); refreshHeader();
+    shSyncRepeatBtn(); shSyncPlayBtn();
+    shRebuild(true);
+    shSetPhase('idle');
+    resetQuiz();
+  }
+  $$('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+
+  /* ── quiz ── */
+  const Q = { scope: 0, qs: [], i: 0, score: 0, answered: false, misses: [] };
+  const TYPES = ['ko2t', 't2ko', 'blank'];
+  function shuffle(a){
+    for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pick(a, n){ return shuffle(a.slice()).slice(0, n); }
+  function blankOf(it){
+    const L = it[lang];
+    const k = it.key[lang];
+    if (!k) return null;
+    if (lang === 'en'){
+      const re = new RegExp(k, 'i');
+      if (!re.test(L.text)) return null;
+      return L.text.replace(re, '____');
+    }
+    if (L.text.indexOf(k) === -1) return null;
+    return L.text.replace(k, '____');
+  }
+  function keyList(){
+    const s = [];
+    IT.forEach(function(it){ const k = it.key[lang]; if (k && s.indexOf(k) === -1) s.push(k); });
+    return s;
+  }
+  function buildQuiz(){
+    const pool = IT.filter(function(it){ return !Q.scope || it.ch === Q.scope; });
+    const picks = pick(pool, Math.min(10, pool.length));
+    const allKeys = keyList();
+    Q.qs = picks.map(function(it){
+      const L = it[lang];
+      const blank = blankOf(it);
+      let type = TYPES[Math.floor(Math.random() * TYPES.length)];
+      if (type === 'blank' && !blank) type = 'ko2t';
+      let options = [], correct = '';
+      if (type === 'ko2t'){
+        correct = L.text;
+        const others = pick(pool.filter(function(o){ return o.id !== it.id; }), 3).map(function(o){ return o[lang].text; });
+        options = shuffle([correct].concat(others));
+      } else if (type === 't2ko'){
+        correct = L.ko;
+        const others = pick(pool.filter(function(o){ return o.id !== it.id; }), 3).map(function(o){ return o[lang].ko; });
+        options = shuffle([correct].concat(others));
+      } else {
+        correct = it.key[lang];
+        const others = pick(allKeys.filter(function(k){ return k !== correct; }), 3);
+        options = shuffle([correct].concat(others));
+      }
+      return { item: it, type: type, blank: blank, options: options, correct: correct };
+    });
+    Q.i = 0; Q.score = 0; Q.misses = []; Q.answered = false;
+  }
+  function renderSetup(){
+    const box = $('#qChips');
+    let h = '<button class="chip' + (Q.scope === 0 ? ' on' : '') + '" data-qch="0">전체 <i>' + TOTAL + '</i></button>';
+    CH.forEach(function(c){
+      h += '<button class="chip' + (Q.scope === c.n ? ' on' : '') + '" data-qch="' + c.n + '"><b>0' + c.n + '</b>' + c.ko + ' <i>' + chCount(c.n) + '</i></button>';
+    });
+    box.innerHTML = h;
+    const pool = IT.filter(function(it){ return !Q.scope || it.ch === Q.scope; }).length;
+    $('#startBtn').textContent = Math.min(10, pool) + '문제 시작하기';
+    const b = ls(K.best(String(Q.scope)), '');
+    $('#bestVal').innerHTML = b === '' ? '—' : b + '<i> / ' + Math.min(10, pool) + '</i>';
+  }
+  function resetQuiz(){
+    Q.scope = 0; Q.qs = []; Q.i = 0; Q.score = 0; Q.answered = false; Q.misses = [];
+    $('#quizSetup').hidden = false;
+    $('#quizRun').hidden = true;
+    $('#quizDone').hidden = true;
+    renderSetup();
+  }
+  $('#qChips').addEventListener('click', function(e){
+    const b = e.target.closest('[data-qch]');
+    if (!b) return;
+    Q.scope = +b.dataset.qch;
+    renderSetup();
+  });
+  $('#startBtn').addEventListener('click', function(){
+    hardStopAudio();
+    buildQuiz();
+    $('#quizSetup').hidden = true;
+    $('#quizDone').hidden = true;
+    $('#quizRun').hidden = false;
+    renderQ();
+  });
+  $('#againBtn').addEventListener('click', function(){
+    buildQuiz();
+    $('#quizDone').hidden = true;
+    $('#quizRun').hidden = false;
+    renderQ();
+  });
+  $('#toStudyBtn').addEventListener('click', function(){ setTab('study'); });
+
+  function renderQ(){
+    const q = Q.qs[Q.i];
+    Q.answered = false;
+    const n = Q.qs.length;
+    const it = q.item, L = it[lang];
+    $('#qPos').textContent = (Q.i + 1) + ' / ' + n;
+    $('#qScore').textContent = Q.score + '점';
+    $('#qFill').style.width = (Q.i / n * 100) + '%';
+    $('#qLab').textContent = q.type === 't2ko' ? '이 표현의 뜻은?' : (q.type === 'ko2t' ? '이 상황, ' + KO_ORD[lang] : '빈칸에 들어갈 말은?');
+    $('#qScene').textContent = q.type === 't2ko' ? cn[it.ch].ko : it.scene;
+    const qt = $('#qText');
+    qt.classList.toggle('cjk', lang !== 'en');
+    if (q.type === 't2ko') qt.textContent = L.text;
+    else if (q.type === 'ko2t') qt.textContent = L.ko;
+    else qt.innerHTML = esc(q.blank).replace('____', '<span class="blk">____</span>');
+    const letters = ['A', 'B', 'C', 'D'];
+    $('#opts').innerHTML = q.options.map(function(o, i){
+      return '<button class="opt" data-opt="' + i + '"><span class="lt">' + letters[i] + '</span><span class="tx">' + esc(o) + '</span></button>';
+    }).join('');
+    $('#expl').hidden = true;
+    $('#expl').innerHTML = '';
+    $('#nextBtn').hidden = true;
+  }
+
+  $('#opts').addEventListener('click', function(e){
+    const b = e.target.closest('[data-opt]');
+    if (!b || Q.answered) return;
+    Q.answered = true;
+    const q = Q.qs[Q.i];
+    const chosen = q.options[+b.dataset.opt];
+    const ok = chosen === q.correct;
+    if (ok) Q.score++;
+    else Q.misses.push(q.item);
+    $$('#opts .opt').forEach(function(el){
+      const val = q.options[+el.dataset.opt];
+      if (val === q.correct) el.classList.add('ok');
+      else if (el === b) el.classList.add('no');
+      else el.classList.add('dim');
+      el.disabled = true;
+    });
+    $('#qScore').textContent = Q.score + '점';
+    const it = q.item, L = it[lang];
+    $('#expl').innerHTML =
+      '<div class="res ' + (ok ? 'ok' : 'no') + '">' + (ok ? '정답입니다' : '아쉬워요 — 정답은') + '</div>' +
+      '<div class="ans">' + esc(L.text) + '</div>' +
+      '<div class="ans-rd">' + READ_LABEL[lang] + ' · ' + esc(L[READ_KEY[lang]]) + '</div>' +
+      '<div class="ans-pron">한글 발음 · ' + esc(L.pron) + '</div>' +
+      '<div class="ans-ko">' + esc(L.ko) + '</div>' +
+      '<div class="ans-tip">' + esc(L.tip) + '</div>' +
+      '<button class="play" data-expl-play><svg viewBox="0 0 10 10"><path d="M2 1l6 4-6 4z"/></svg><span>원어민 듣기</span></button>';
+    $('#expl').hidden = false;
+    $('#expl').querySelector('[data-expl-play]').addEventListener('click', function(){
+      togglePlay(lang, it.id, 0, this);
+    });
+    $('#nextBtn').hidden = false;
+    $('#nextBtn').textContent = Q.i === Q.qs.length - 1 ? '결과 보기' : '다음 문제';
+  });
+
+  $('#nextBtn').addEventListener('click', function(){
+    hardStopAudio();
+    if (Q.i < Q.qs.length - 1){ Q.i++; renderQ(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else finishQuiz();
+  });
+
+  function finishQuiz(){
+    const n = Q.qs.length;
+    $('#qFill').style.width = '100%';
+    $('#quizRun').hidden = true;
+    $('#quizDone').hidden = false;
+    $('#doneScore').innerHTML = Q.score + '<i>/' + n + '</i>';
+    const pct = Q.score / n;
+    $('#doneMsg').textContent = pct === 1 ? '완벽해요. 이대로면 외국인 고객 앞에서 막힘이 없습니다.'
+      : pct >= 0.8 ? '좋습니다. 틀린 것만 한 번 더 보면 끝입니다.'
+      : pct >= 0.5 ? '절반은 넘었습니다. 아래 틀린 표현부터 다시 들어보세요.'
+      : '괜찮아요. 배우기 탭에서 상황별로 한 번 훑고 다시 오면 확 올라갑니다.';
+    const key = K.best(String(Q.scope));
+    const prev = parseInt(ls(key, '0'), 10) || 0;
+    if (Q.score > prev) lset(key, String(Q.score));
+    const best = Math.max(prev, Q.score);
+    $('#doneBest').textContent = Q.score > prev ? '최고 점수 갱신 — ' + best + ' / ' + n : '최고 점수 ' + best + ' / ' + n;
+    const mbox = $('#missed');
+    if (!Q.misses.length){ mbox.innerHTML = ''; }
+    else {
+      mbox.innerHTML = '<h3>틀린 표현 ' + Q.misses.length + '</h3>' + Q.misses.map(function(it){
+        const L = it[lang];
+        return '<button class="mi" data-play="' + it.id + '" data-seg="0">' +
+          '<span class="ic"><svg viewBox="0 0 10 10"><path d="M2 1l6 4-6 4z"/></svg></span>' +
+          '<span style="min-width:0"><em>' + esc(L.text) + '</em><i class="rd">' + esc(L.pron) + ' · ' + esc(L.ko) + '</i></span></button>';
+      }).join('');
+    }
+    window.scrollTo({ top: 0 });
+  }
+  $('#missed').addEventListener('click', function(e){
+    const b = e.target.closest('[data-play]');
+    if (b) togglePlay(lang, b.dataset.play, +(b.dataset.seg || 0), b);
+  });
+
+  /* ── init ── */
+  applyLangButtons();
+  loadLangState();
+  buildChips();
+  renderCards();
+  refreshHeader();
+  renderSetup();
+  $('#speedBtn').classList.toggle('on', pref.slow);
+  $('#speedBtn').setAttribute('aria-pressed', pref.slow ? 'true' : 'false');
+  $('#speedBtn').querySelector('b').textContent = pref.slow ? '0.7x' : '1.0x';
+  $('#tgEn').classList.toggle('on', pref.hideEn);
+  $('#tgKo').classList.toggle('on', pref.hideKo);
+  $('#shAuto').classList.toggle('on', SH.auto);
+  $('#shAuto').setAttribute('aria-pressed', SH.auto ? 'true' : 'false');
+  $('#shLoopOne').classList.toggle('on', SH.loopOne);
+  $('#shLoopOne').setAttribute('aria-pressed', SH.loopOne ? 'true' : 'false');
+  shSyncRepeatBtn();
+  syncHint();
+  shRebuild(true);
+  shSetPhase('idle');
+  const t0 = ss('tab', 'study');
+  if (t0 === 'quiz' || t0 === 'shadow') setTab(t0);
+})();
+
+</script>
+</body>
+</html>
