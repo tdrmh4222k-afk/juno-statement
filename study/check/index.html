@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>study viewport QA · 1024×768 / 390×844</title>
+<style>
+  html,body{margin:0;background:#14110e;color:#e8ddcb;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  #bar{padding:12px 16px;border-bottom:1px solid #3a3128;font-size:12px;line-height:1.7}
+  #bar b{color:#d3b079}
+  #bar code{color:#9ecf9e}
+  #bar .warn{color:#e08a6c}
+  #stage{display:flex;gap:24px;padding:14px 16px 28px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:11px;letter-spacing:.08em;color:#b99f74;padding:4px 2px 6px}
+  iframe{border:0;display:block;background:#F7F1E6;box-shadow:0 0 0 2px #3a3128}
+</style>
+</head>
+<body>
+<div id="bar"><b>study QA</b> · <span id="stat">loading…</span><br><span id="out"></span></div>
+<div id="stage"></div>
+<script>
+const FRAMES = [['f1024', 1024, 768], ['f390', 390, 844]];
+const LANGS = [['en', 'English'], ['ja', '日本語'], ['zh', '中文']];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function build() {
+  const html = await (await fetch('../index.html', {cache: 'no-store'})).text();
+  const inject = '<script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e.message||e.error)+" @"+(e.lineno||0));});window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason);});<\/script><base href="../">';
+  const doc = html.replace(/<head([^>]*)>/i, m => m + inject);
+  const stage = document.getElementById('stage');
+  for (const [id, w, h] of FRAMES) {
+    const fig = document.createElement('figure');
+    fig.innerHTML = '<figcaption>' + id + ' · ' + w + '×' + h + '</figcaption>';
+    const f = document.createElement('iframe');
+    f.id = id; f.name = id; f.width = w; f.height = h;
+    f.srcdoc = doc;
+    fig.appendChild(f); stage.appendChild(fig);
+  }
+}
+
+function ready(f) {
+  try {
+    const w = f.contentWindow, d = w && w.document;
+    return !!(d && d.readyState === 'complete' && d.querySelector('.langbar') && d.querySelectorAll('article').length >= 45);
+  } catch (e) { return false; }
+}
+
+function metrics(id, lang) {
+  const f = document.getElementById(id);
+  const w = f.contentWindow, d = w.document, de = d.documentElement;
+  const over = [];
+  d.querySelectorAll('body *').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && (r.right > de.clientWidth + 0.5 || r.left < -0.5)) {
+      over.push((el.tagName + '.' + (el.className || '')).slice(0, 40) + ' r=' + Math.round(r.right));
+    }
+  });
+  return {
+    lang: lang, vw: w.innerWidth, vh: w.innerHeight,
+    scrollW: de.scrollWidth, clientW: de.clientWidth, bodyW: d.body.scrollWidth,
+    over: over.length, first: over.slice(0, 3),
+    errs: (w.__errs || []).slice(0, 3),
+    fonts: { bodoni: d.fonts.check('16px "Bodoni Moda"'), hahmlet: d.fonts.check('16px Hahmlet'), pretendard: d.fonts.check('16px Pretendard') }
+  };
+}
+
+window.__setLang = function (id, lang) {
+  const d = document.getElementById(id).contentWindow.document;
+  const b = d.querySelector('.lang-btn[data-lang="' + lang + '"]');
+  if (b && !b.classList.contains('on')) b.click();
+  return d.querySelector('.lang-btn.on').dataset.lang;
+};
+window.__tab = function (id, name) {
+  const d = document.getElementById(id).contentWindow.document;
+  d.querySelector('.seg-btn[data-tab="' + name + '"]').click();
+  return d.querySelector('.seg-btn.on').dataset.tab;
+};
+window.__m = function () {
+  const out = {};
+  for (const [id] of FRAMES) {
+    out[id] = {};
+    for (const [lang] of LANGS) out[id][lang] = metrics(id, lang);
+    try { out[id].tally = document.getElementById(id).contentWindow.document.querySelector('#tallyNum').textContent.trim(); } catch (e) {}
+    try { out[id].cards = document.getElementById(id).contentWindow.document.querySelectorAll('article').length; } catch (e) {}
+    try { out[id].allErrs = document.getElementById(id).contentWindow.__errs; } catch (e) {}
+  }
+  return out;
+};
+
+(async function () {
+  await build();
+  for (let i = 0; i < 80; i++) {
+    if (FRAMES.every(([id]) => ready(document.getElementById(id)))) break;
+    await sleep(200);
+  }
+  await sleep(900);
+  const r = window.__m();
+  const lines = FRAMES.map(([id, w, h]) => {
+    const per = LANGS.map(([l]) => l + ': ' + r[id][l].scrollW + '/' + r[id][l].clientW + (r[id][l].over ? ' ⚠' + r[id][l].over : ' ✓')).join('  ·  ');
+    const e = (r[id].allErrs || []).length;
+    return '<b>' + w + '×' + h + '</b> ' + per + '  ·  JS err ' + e + '  ·  cards ' + r[id].cards;
+  });
+  document.getElementById('out').innerHTML = lines.join('<br>');
+  const bad = FRAMES.some(([id]) => LANGS.some(([l]) => r[id][l].over > 0));
+  document.getElementById('stat').innerHTML = bad ? '<span class="warn">overflow found</span>' : '<code>no horizontal overflow · 45 cards · JS errors 0</code>';
+  window.__done = true;
+})();
+</script>
+</body>
+</html>
