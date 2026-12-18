@@ -134,81 +134,138 @@
   /* Page + sheet labels (the consultation labels themselves live in care.js). */
   var UI = {
     ko: {
-      tap: '사진이나 카드를 누르면 상세 설명과 함께 쓰면 좋은 홈케어 제품이 열립니다.',
+      tap: '사진이나 카드를 누르면 시술 원리와 단계별 안내를 확인할 수 있습니다.',
       detail: '상세 보기',
       priceLabel: 'PRICE',
       durLabel: '소요 시간',
-      priceNote: '모발 길이 · 상태 · 디자이너에 따라 달라질 수 있습니다.',
+      priceNote: '모발 길이 · 상태에 따라 달라질 수 있으며, 시술 전 상담에서 정확한 최종 금액을 안내해 드립니다.',
       priceFrom: '모발 길이 · 상태에 따라 상이',
       careFor: '추천 대상',
       principle: '시술 원리',
       stepsLabel: '단계별 안내',
       typesLabel: '추천 두피 타입',
       inSalon: 'IN-SALON LINE',
-      homeKicker: 'TRIA MILIA · HOME CARE',
-      homeTitle: '함께 사용하면 좋은 홈케어 제품',
-      homeLead: '시술 효과를 집에서도 오래 유지하는 트리아밀리아 홈케어입니다. 제품을 누르면 전체 가이드로 이동합니다.',
-      homeLink: '트리아밀리아 홈케어 가이드 전체 보기',
+      homeKicker: '선택 사항 · TRIA MILIA HOME CARE',
+      homeTitle: '유지력을 높이고 싶을 때 참고하는 홈케어',
+      homeLead: '시술 효과를 집에서도 이어 가고 싶은 분께 참고용으로 안내해 드리는 트리아밀리아 홈케어입니다. 구매는 필수가 아닌 선택 사항이며, 제품을 누르면 전체 가이드로 이동합니다.',
+      homeLink: '트리아밀리아 홈케어 가이드 보기',
       close: '닫기',
       guide: '가이드 보기'
     },
     en: {
-      tap: 'Tap a photo or card to open the details and the home-care products that pair with it.',
+      tap: 'Tap a photo or card to see how the treatment works and what each step does.',
       detail: 'View details',
       priceLabel: 'PRICE',
       durLabel: 'Duration',
-      priceNote: 'Varies with hair length, condition and designer.',
+      priceNote: 'May vary with hair length and condition. We confirm your exact total before the service begins.',
       priceFrom: 'Varies with length and condition',
       careFor: 'Recommended for',
       principle: 'How it works',
       stepsLabel: 'Step by step',
       typesLabel: 'Recommended scalp types',
       inSalon: 'IN-SALON LINE',
-      homeKicker: 'TRIA MILIA · HOME CARE',
-      homeTitle: 'Home care that pairs with this treatment',
-      homeLead: 'TRIA MILIA home care keeps the salon result going at home. Tap a product to open the full guide.',
-      homeLink: 'Open the full TRIA MILIA home-care guide',
+      homeKicker: 'OPTIONAL · TRIA MILIA HOME CARE',
+      homeTitle: 'Home care to keep the result longer — your choice',
+      homeLead: 'TRIA MILIA home care is shared for reference only, for anyone who wants to keep the salon result going at home. Purchase is entirely optional — tap a product to open the full guide.',
+      homeLink: 'Open the TRIA MILIA home-care guide',
       close: 'Close',
       guide: 'View guide'
     },
     zh: {
-      tap: '点击照片或卡片，即可查看详细说明与搭配使用的居家护理产品。',
+      tap: '点击照片或卡片，即可查看护理原理与各步骤说明。',
       detail: '查看详情',
       priceLabel: 'PRICE',
       durLabel: '所需时间',
-      priceNote: '价格因发长、发质与设计师而异。',
+      priceNote: '可能因发长与发质而异。施术前会为您确认准确总价。',
       priceFrom: '因发长与发质而异',
       careFor: '适用人群',
       principle: '护理原理',
       stepsLabel: '步骤说明',
       typesLabel: '推荐头皮类型',
       inSalon: 'IN-SALON LINE',
-      homeKicker: 'TRIA MILIA · HOME CARE',
-      homeTitle: '搭配使用的居家护理产品',
-      homeLead: '在加也能延续沙龙效果的 TRIA MILIA 居家护理。点击产品即可打开完整指南。',
-      homeLink: '查看 TRIA MILIA 居家护理完整指南',
+      homeKicker: '可选 · TRIA MILIA 居家护理',
+      homeTitle: '想延长效果时参考的居家护理',
+      homeLead: '这里提供的 TRIA MILIA 居家护理仅供参考，适合希望在家延续护理效果的客人。购买完全出于自愿，点击产品即可查看完整指南。',
+      homeLink: '查看 TRIA MILIA 居家护理指南',
       close: '关闭',
       guide: '查看指南'
     },
     ja: {
-      tap: '写真やカードをタップすると、詳細説明と一緒にお使いいただきたいホームケア製品が開きます。',
+      tap: '写真やカードをタップすると、施術の原理とステップのご案内が開きます。',
       detail: '詳細を見る',
       priceLabel: 'PRICE',
       durLabel: '所要時間',
-      priceNote: '髪の長さ・状態・スタイリストにより異なります。',
+      priceNote: '髪の長さ・状態により異なる場合があります。施術前に正確な合計金額をご案内いたします。',
       priceFrom: '髪の長さ・状態により異なります',
       careFor: 'おすすめの方',
       principle: '施術の原理',
       stepsLabel: 'ステップのご案内',
       typesLabel: 'おすすめの頭皮タイプ',
       inSalon: 'IN-SALON LINE',
-      homeKicker: 'TRIA MILIA · HOME CARE',
-      homeTitle: '一緒にお使いいただきたいホームケア製品',
-      homeLead: 'サロンの効果をご自宅でも長く保つ TRIA MILIA のホームケアです。製品をタップするとガイドが開きます。',
-      homeLink: 'TRIA MILIA ホームケアガイドをすべて見る',
+      homeKicker: '任意 · TRIA MILIA ホームケア',
+      homeTitle: '持ちを長くしたいときの参考ホームケア',
+      homeLead: 'サロンの効果をご自宅でも続けたい方向けの参考情報として、TRIA MILIA のホームケアをご案内しています。ご購入は任意です。製品をタップするとガイドが開きます。',
+      homeLink: 'TRIA MILIA ホームケアガイドを見る',
       close: '閉じる',
       guide: 'ガイドを見る'
     }
+  };
+
+  /* Official pricing assurance — a plaque right above the price plate, four
+     languages. Every non-Korean mode keeps the Korean sentence underneath, as
+     on the rest of the page. */
+  var TRUST = {
+    ko: {
+      kicker: 'JUNO HAIR · OFFICIAL PRICE',
+      title: '준오헤어는 전 지점 공식 정가(오피셜 가격)로 운영됩니다.',
+      lead: '불필요한 추가 시술 권유 없이, 상담 시 정확한 최종 금액을 먼저 안내해 드립니다.',
+      points: ['전 지점 동일 공식 정가', '시술 전 최종 금액 확인', '불필요한 추가 권유 없음']
+    },
+    en: {
+      kicker: 'JUNO HAIR · OFFICIAL PRICE',
+      title: 'All JUNO HAIR branches operate with official standardized pricing.',
+      lead: 'No unnecessary upselling. We always confirm your exact total before the service begins.',
+      koTitle: '준오헤어는 전 지점 공식 정가(오피셜 가격)로 운영됩니다.',
+      koLead: '불필요한 추가 시술 권유 없이, 상담 시 정확한 최종 금액을 먼저 안내해 드립니다.',
+      points: [
+        ['Official prices at every branch', '전 지점 동일 공식 정가'],
+        ['Exact total confirmed before the service', '시술 전 최종 금액 확인'],
+        ['No unnecessary upselling', '불필요한 추가 권유 없음']
+      ]
+    },
+    zh: {
+      kicker: 'JUNO HAIR · OFFICIAL PRICE',
+      title: 'JUNO HAIR 所有门店均实行官方统一明码标价。',
+      lead: '绝无多余推销，所有费用均在施术前为您确认准确总价。',
+      koTitle: '준오헤어는 전 지점 공식 정가(오피셜 가격)로 운영됩니다.',
+      koLead: '불필요한 추가 시술 권유 없이, 상담 시 정확한 최종 금액을 먼저 안내해 드립니다.',
+      points: [
+        ['全门店统一官方标价', '전 지점 동일 공식 정가'],
+        ['施术前确认准确总价', '시술 전 최종 금액 확인'],
+        ['绝无多余推销', '불필요한 추가 권유 없음']
+      ]
+    },
+    ja: {
+      kicker: 'JUNO HAIR · OFFICIAL PRICE',
+      title: 'JUNO HAIRは全店舗、公式の統一料金で運営しております。',
+      lead: '不要な追加提案はいたしません。施術前に正確な合計金額をご案内いたします。',
+      koTitle: '준오헤어는 전 지점 공식 정가(오피셜 가격)로 운영됩니다.',
+      koLead: '불필요한 추가 시술 권유 없이, 상담 시 정확한 최종 금액을 먼저 안내해 드립니다.',
+      points: [
+        ['全店舗共通の公式料金', '전 지점 동일 공식 정가'],
+        ['施術前に合計金額を確認', '시술 전 최종 금액 확인'],
+        ['不要な追加提案なし', '불필요한 추가 권유 없음']
+      ]
+    }
+  };
+
+  /* The line under the price table. It restates the official-price principle
+     in the menu's own words; data.js keeps its original for the statement app. */
+  var PRICE_NOTE = {
+    ko: '표기된 금액은 준오헤어 공식 정가입니다. 모발 길이·상태에 따라 달라지는 경우에도 시술 전 상담에서 정확한 최종 금액을 먼저 안내해 드립니다.',
+    en: 'All prices shown are official JUNO HAIR standardized prices. Where hair length or condition affects the price, we confirm your exact total before the service begins.',
+    zh: '以上均为 JUNO HAIR 官方统一标价。如因发长、发质有所不同，也会在施术前先行确认准确总价。',
+    ja: '表示の料金は JUNO HAIR 公式の統一料金です。髪の長さ・状態により異なる場合も、施術前に正確な合計金額を先にご案内いたします。'
   };
 
   /* TRIA MILIA cuts, prices and names — matched to triamilia/triamilia-data.js. */
@@ -449,14 +506,45 @@
     return rows;
   }
 
+  /* "남성 펌 (커트·다운펌 포함)" — the parenthetical says what the price already
+     includes. Pull it out as its own chip under the name so the included scope
+     reads at a glance (and does not break mid-parenthesis on a phone). */
+  function splitIncluded(name) {
+    var s = String(name == null ? '' : name);
+    var m = /^(.*?)\s*[(\uFF08]([^()\uFF08\uFF09]+)[)\uFF09]\s*$/.exec(s);
+    if (!m || !m[1].trim()) return { main: s, incl: '' };
+    return { main: m[1].trim(), incl: m[2].trim() };
+  }
+
+  function renderTrust() {
+    var t = TRUST[lang] || TRUST.ko;
+    var ko = TRUST.ko;
+    var kicker = $('#m-trust-kicker');
+    if (kicker) kicker.textContent = t.kicker;
+    text('#m-trust-title', t.title, t.koTitle || ko.title, 'ko-blk');
+    text('#m-trust-lead', t.lead, t.koLead || ko.lead, 'ko-blk');
+    var ul = $('#m-trust-points');
+    if (!ul) return;
+    ul.textContent = '';
+    (t.points || []).forEach(function (p) {
+      var v = Array.isArray(p) ? p[0] : p;
+      var k = Array.isArray(p) ? p[1] : '';
+      var li = el('li');
+      li.appendChild(document.createTextNode(v));
+      if (lang !== 'ko' && k && k !== v) li.appendChild(el('span', 'ko-in', k));
+      ul.appendChild(li);
+    });
+  }
+
   function renderPrices(M, Mko) {
     var ul = $('#m-prices');
     if (!ul) return;
     ul.textContent = '';
     priceRows((M || {}).items, (Mko || {}).items, M).forEach(function (row) {
       var li = el('li', 'price-row' + (row.head ? ' price-row--head' : '') + (row.tier ? ' price-row--tier' : ''));
+      var parts = splitIncluded(row.name);
       var line = el('div', 'price-line');
-      line.appendChild(pairText('span', 'price-name', row.name, row.ko, false));
+      line.appendChild(el('span', 'price-name', parts.main));
       if (!row.head) {
         var dots = el('span', 'dotline');
         dots.setAttribute('aria-hidden', 'true');
@@ -464,6 +552,10 @@
         line.appendChild(el('span', 'price-amount', row.amount));
       }
       li.appendChild(line);
+      /* The included scope is its own chip under the line, so it gets the full
+         row width on a phone instead of being squeezed beside the price. */
+      if (parts.incl) li.appendChild(el('span', 'price-incl', parts.incl));
+      if (lang !== 'ko' && row.ko && row.ko !== row.name) li.appendChild(el('span', 'ko-sub', row.ko));
       if (row.desc) li.appendChild(pairText('span', 'price-desc', row.desc.v, row.desc.ko, false));
       if (row.magic) {
         var mg = (M || {}).magic || {};
@@ -563,7 +655,7 @@
 
       list.push({
         id: key === 'headSpa' ? 'headspa' : key,
-        kicker: key === 'scalp' ? 'THE RITUAL · 01' : 'THE RITUAL · 02',
+        kicker: key === 'scalp' ? 'SCALP CARE' : 'HEAD SPA',
         img: key === 'scalp' ? 'assets/scalp.jpg' : 'assets/headspa.jpg',
         w: 1000, h: 1200,
         name: { v: langText(meta.name), ko: meta.name.ko },
@@ -931,9 +1023,17 @@
       dw.appendChild(durEl);
       meta.appendChild(dw);
     }
-    var noteEl = el('p', 'cm-note', c.priceNote || ui.priceNote);
-    if (c.priceNote && lang !== 'ko' && c.priceNoteKo && c.priceNoteKo !== c.priceNote) {
-      noteEl.appendChild(el('span', 'ko-blk', c.priceNoteKo));
+    var noteEl = el('p', 'cm-note');
+    if (c.priceNote) {
+      noteEl.textContent = c.priceNote;
+      if (lang !== 'ko' && c.priceNoteKo && c.priceNoteKo !== c.priceNote) {
+        noteEl.appendChild(el('span', 'ko-blk', c.priceNoteKo));
+      }
+    } else {
+      noteEl.textContent = ui.priceNote;
+      if (lang !== 'ko' && UI.ko && UI.ko.priceNote && UI.ko.priceNote !== ui.priceNote) {
+        noteEl.appendChild(el('span', 'ko-blk', UI.ko.priceNote));
+      }
     }
     meta.appendChild(noteEl);
     card.appendChild(meta);
@@ -1051,7 +1151,8 @@
     text('#m-kicker', M.kicker || 'JUNO HAIR · MYEONGDONG');
     text('#m-title', M.title || '', Mko.title, 'ko-blk');
     text('#m-sub', M.sub || '', Mko.sub, 'ko-blk');
-    text('#m-note', M.priceNote || '', Mko.priceNote, 'ko-blk');
+    text('#m-note', PRICE_NOTE[lang] || PRICE_NOTE.ko, PRICE_NOTE.ko, 'ko-blk');
+    renderTrust();
     text('#m-member', M.memberLine || '', Mko.memberLine, 'ko-blk');
     text('#m-clinic-kicker', M.clinicKicker || 'HAIR CLINIC');
     text('#m-clinic-title', M.clinicTitle || '', Mko.clinicTitle, 'ko-in');
