@@ -1049,18 +1049,18 @@
 
     const todayInfo = getTodayInfo();
 
-    // 2026-12-16(수) 마감 누적 기준 (2026-12-17 입력 칸은 0부터 새로 시작)
-    // 누적 미용 9,645,500 / 점판 570,000 / 총 10,215,500원 · 객수 66명 (A0·C2·S9·G52·B+0·B3)
+    // 2026-12-17(목) 마감 누적 기준 (2026-12-18 입력 칸은 0부터 새로 시작)
+    // 누적 미용 10,799,500 / 점판 570,000 / 총 11,369,500원 · 객수 72명 (A1·C2·S11·G54·B+0·B4)
     // 회원권 누적 발생 500,000 / 소진 45,000원 · 횟수권 0 / 0
-    // version 5: 2026-12-16 마감 기준으로 초기화 + 달마다 자동 저장(months) + 월별 비교
+    // version 6: 2026-12-17 마감 기준으로 초기화 + 달마다 자동 저장(months) + 월별 비교
     const DEFAULT_DATA = {
-      version: 5,
-      lastDate: '2026-12-17',
+      version: 6,
+      lastDate: '2026-12-18',
       currentMonth: '2026-12',
       targets: { total: 30000000, hair: 27000000, retail: 3000000, guest: 150 },
       baseCum: {
-        hair: 9645500, retail: 570000,
-        grades: { a: 0, c: 2, s: 9, g: 52, bp: 0, b: 3 },
+        hair: 10799500, retail: 570000,
+        grades: { a: 1, c: 2, s: 11, g: 54, bp: 0, b: 4 },
         membGen: 500000, membUse: 45000, countGen: 0, countUse: 0
       },
       daily: {
@@ -1137,7 +1137,7 @@
         if (saved) data = JSON.parse(saved);
       } catch (e) {}
 
-      if (!data || data.version !== 5) {
+      if (!data || data.version !== 6) {
         data = JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
 
