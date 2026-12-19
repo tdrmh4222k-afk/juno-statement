@@ -78,8 +78,25 @@
       margin-top: 3px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
+    /* ☁️ 클라우드 자동 동기화 상태 (작게, 눈에 거슬리지 않게) */
+    .sync-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(139, 148, 158, 0.10);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .sync-pill[data-state="synced"] { color: #7ee2a0; border-color: rgba(46, 160, 67, 0.32); background: rgba(46, 160, 67, 0.10); }
+    .sync-pill[data-state="syncing"] { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.30); background: rgba(212, 175, 55, 0.08); }
+    .sync-pill[data-state="offline"] { color: #f0a3a3; border-color: rgba(248, 81, 73, 0.34); background: rgba(248, 81, 73, 0.10); }
     .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .header-btn {
       display: inline-block;
@@ -492,7 +509,10 @@
       <div>
         <div class="brand-title">JUNO HAIR · MYEONGDONG</div>
         <h1>주마감표</h1>
-        <div class="date-tag"><span id="weekRangeDisplay">이번 주 확인 중...</span></div>
+        <div class="date-tag">
+          <span id="weekRangeDisplay">이번 주 확인 중...</span>
+          <span id="syncStatus" class="sync-pill" data-state="syncing" role="status" aria-live="polite">동기화 중…</span>
+        </div>
       </div>
       <div class="header-actions">
         <a class="header-btn" href="../">← 일/월 매출</a>
@@ -713,6 +733,7 @@
 
   <div id="toast">알림</div>
 
+  <script src="../sync-core.js?v=20261219a"></script>
   <script>
     'use strict';
 
@@ -923,8 +944,11 @@
 
     function onInput() {
       currentRecord = readInputs();
+      weeklyData.updatedAt = Date.now();   // 동기화 최신성 표시
       saveData(weeklyData);
       renderLive();
+      // 입력할 때마다 자동으로 클라우드에 올림 (디바운스)
+      if (window.salonSync) window.salonSync.schedulePush();
     }
 
     function fillReply(which) {
@@ -1223,6 +1247,49 @@
 
     /* ---------- 시작 ---------- */
     setWeek(THIS_WEEK_KEY);
+
+    /* ---------- ☁️ 클라우드 자동 동기화 (폰 ↔ 아이패드) ---------- */
+    // updatedAt 이 없는 기존 기기 데이터를 견줄 때 쓰는 내용 순위: 가장 늦은 기록 주차 → 기록 있는 주 수 → 채운 항목 수
+    function weeklyRank(data) {
+      var weeks = (data && data.weeks) || {};
+      var maxKey = '', contentWeeks = 0, filled = 0;
+      Object.keys(weeks).forEach(function (k) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+        var rec = normalizeRecord(weeks[k]);
+        if (!hasContent(rec)) return;
+        contentWeeks++;
+        if (k > maxKey) maxKey = k;
+        filled += guestTotal(rec)
+          + rec.google.photo + rec.google.text + rec.google.reply
+          + rec.naver.photo + rec.naver.text + rec.naver.reply
+          + rec.sns.video + rec.sns.photo + rec.naverpay + rec.msg
+          + (rec.off ? 1 : 0) + (rec.memb ? 1 : 0);
+      });
+      return [maxKey, contentWeeks, filled];
+    }
+
+    if (window.SalonCloudSync) {
+      window.salonSync = window.SalonCloudSync.create({
+        app: 'weekly',
+        statusEl: byId('syncStatus'),
+        getData: function () { return weeklyData; },
+        saveLocal: function () { saveData(weeklyData); },
+        validate: function (d) { return !!(d && typeof d === 'object' && d.weeks && typeof d.weeks === 'object'); },
+        rank: weeklyRank,
+        applyRemote: function (remote, stamp) {
+          var d = JSON.parse(JSON.stringify(remote));
+          if (!d.weeks || typeof d.weeks !== 'object') d.weeks = {};
+          if (d.weekStart !== 1) { d.weeks = migrateWeeksToMonday(d.weeks); d.weekStart = 1; }
+          d.version = DATA_VERSION;
+          d.seeded = true;
+          d.updatedAt = stamp;
+          weeklyData = d;
+          saveData(weeklyData);
+          setWeek(currentKey);   // 보고 있던 주 그대로 입력칸·요약 다시 그림
+        }
+      });
+      window.salonSync.start();
+    }
   </script>
 </body>
 </html>

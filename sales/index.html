@@ -88,8 +88,25 @@
       margin-top: 3px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
+    /* ☁️ 클라우드 자동 동기화 상태 (작게, 눈에 거슬리지 않게) */
+    .sync-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(139, 148, 158, 0.10);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .sync-pill[data-state="synced"] { color: #7ee2a0; border-color: rgba(46, 160, 67, 0.32); background: rgba(46, 160, 67, 0.10); }
+    .sync-pill[data-state="syncing"] { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.30); background: rgba(212, 175, 55, 0.08); }
+    .sync-pill[data-state="offline"] { color: #f0a3a3; border-color: rgba(248, 81, 73, 0.34); background: rgba(248, 81, 73, 0.10); }
     .header-actions {
       display: flex;
       gap: 6px;
@@ -655,6 +672,7 @@
         <div class="date-tag">
           <span id="currentDateDisplay">오늘 날짜 확인 중...</span>
           <span style="color:var(--text-muted); font-size:11px;">(날짜 자동 갱신)</span>
+          <span id="syncStatus" class="sync-pill" data-state="syncing" role="status" aria-live="polite">동기화 중…</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1032,6 +1050,7 @@
     </div>
   </div>
 
+  <script src="sync-core.js?v=20261219a"></script>
   <script>
     function getTodayInfo() {
       const now = new Date();
@@ -1176,14 +1195,22 @@
       return data;
     }
 
+    // 로컬 저장만 (updatedAt 은 건드리지 않음) — 클라우드 데이터를 받아들일 때 사용
+    function saveLocalOnly() {
+      try { localStorage.setItem('salon_sales_data_v2', JSON.stringify(appData)); } catch (e) {}
+    }
+
     function persistData() {
       try {
         appData.lastDate = todayInfo.dateString;
         appData.currentMonth = todayInfo.monthString;
         if (!appData.months || typeof appData.months !== 'object') appData.months = {};
         appData.months[appData.currentMonth] = buildMonthSnapshot(appData);
+        appData.updatedAt = Date.now();   // 동기화 최신성 표시
         localStorage.setItem('salon_sales_data_v2', JSON.stringify(appData));
       } catch (e) {}
+      // 입력할 때마다 자동으로 클라우드에 올림 (디바운스)
+      if (window.salonSync) window.salonSync.schedulePush();
     }
 
     function formatNumber(num) {
@@ -2109,6 +2136,49 @@
     appData = loadAndRollData();
     populateCells();
     renderCalculatedValues();
+
+    /* ---------------- ☁️ 클라우드 자동 동기화 (폰 ↔ 아이패드) ---------------- */
+    // updatedAt 이 없는 기존 기기 데이터를 견줄 때 쓰는 내용 순위: 마지막 날짜 → 오늘 입력 유무 → 누적 실적 → 오늘 입력량
+    function salesRank(data) {
+      const b = data.baseCum || {}, d = data.daily || {};
+      const guestsOf = g => GRADE_KEYS.reduce((s, k) => s + (Number(g && g[k]) || 0), 0);
+      const cum = (Number(b.hair) || 0) + (Number(b.retail) || 0) + guestsOf(b.grades)
+        + (Number(b.membGen) || 0) + (Number(b.countGen) || 0);
+      const dsum = (Number(d.hair) || 0) + (Number(d.retail) || 0) + guestsOf(d.grades)
+        + (Number(d.membGen) || 0) + (Number(d.countGen) || 0);
+      return [String(data.lastDate || ''), dsum > 0 ? 1 : 0, cum, dsum];
+    }
+
+    function renderAllViews() {
+      populateCells();
+      renderCalculatedValues();
+      const comparePanel = document.getElementById('compareTab');
+      if (comparePanel && comparePanel.classList.contains('active')) renderMonthly();
+      const reportPanel = document.getElementById('reportTab');
+      if (reportPanel && reportPanel.classList.contains('active')) updateReportPreview();
+    }
+
+    if (window.SalonCloudSync) {
+      window.salonSync = window.SalonCloudSync.create({
+        app: 'sales',
+        statusEl: document.getElementById('syncStatus'),
+        getData: () => appData,
+        saveLocal: saveLocalOnly,
+        validate: (d) => !!(d && typeof d === 'object' && d.version === 6 && d.baseCum && d.daily),
+        rank: salesRank,
+        applyRemote: (remote, stamp) => {
+          appData = JSON.parse(JSON.stringify(remote));
+          if (!appData.targets || typeof appData.targets !== 'object') appData.targets = JSON.parse(JSON.stringify(DEFAULT_DATA.targets));
+          if (!appData.months || typeof appData.months !== 'object') appData.months = {};
+          appData.updatedAt = stamp;
+          // 날짜가 바뀐 뒤 다른 기기 데이터를 받았으면 어제 입력분을 누적으로 넘기는 처리도 함께
+          applyDateRollover(appData, todayInfo.dateString, todayInfo.monthString);
+          saveLocalOnly();
+          renderAllViews();
+        }
+      });
+      window.salonSync.start();
+    }
   </script>
 </body>
 </html>
