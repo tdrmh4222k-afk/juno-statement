@@ -504,6 +504,7 @@
       -webkit-touch-callout: default;
       -webkit-user-select: auto;
       user-select: auto;
+      pointer-events: auto;
     }
     .img-hint {
       font-size: 11.5px;
@@ -1003,7 +1004,7 @@
       <div class="img-preview-wrap">
         <img id="closingImagePreview" alt="일매출 마감표 이미지">
       </div>
-      <div class="img-hint">이미지를 길게 눌러 <strong style="color:var(--gold-light);">‘사진에 저장’</strong>할 수도 있어요.</div>
+      <div class="img-hint">사진첩에 넣으려면 공유창에서 <strong style="color:var(--gold-light);">‘이미지 저장’</strong>을 누르거나 위 이미지를 꾹 눌러 <strong style="color:var(--gold-light);">‘사진에 저장’</strong>하세요.</div>
       <div class="img-actions">
         <button class="btn btn-gold" id="closingShareBtn" onclick="shareClosingImage()">📤 바로 공유하기 (카톡/전송)</button>
         <button class="btn btn-secondary" id="closingSaveBtn" onclick="saveClosingImage()">💾 이미지 저장</button>
@@ -1699,7 +1700,7 @@
     /* ---------------- 📸 마감표 이미지 (Canvas 2D · 2배 해상도, CDN 의존 없음) ---------------- */
     const CLOSING_IMG = { W: 720, SCALE: 2, PAD: 24 };
     const CLOSING_FONT_STACK = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif';
-    const closingImageState = { url: '', file: null, blob: null };
+    const closingImageState = { url: '', dataUrl: '', file: null, blob: null };
     let closingImageBusy = false;
 
     function cFont(weight, size) { return weight + ' ' + size + 'px ' + CLOSING_FONT_STACK; }
@@ -2064,8 +2065,13 @@
           } catch (e) {}
           try { await document.fonts.ready; } catch (e) {}
         }
-        const blob = await canvasToBlob(renderClosingCanvas());
+        const canvas = renderClosingCanvas();
+        const blob = await canvasToBlob(canvas);
         closingImageState.blob = blob;
+
+        // iOS Safari·홈 화면 앱은 blob: 주소를 길게 눌러도 '사진에 저장'이 안 뜬다 → data: URL을 미리보기 src로 쓴다
+        let dataUrl = '';
+        try { dataUrl = canvas.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
 
         const fileName = '일매출마감표_' + todayInfo.dateString + '.png';
         try {
@@ -2077,17 +2083,21 @@
 
         if (closingImageState.url) URL.revokeObjectURL(closingImageState.url);
         closingImageState.url = URL.createObjectURL(blob);
-        document.getElementById('closingImagePreview').src = closingImageState.url;
+        closingImageState.dataUrl = dataUrl;
+        document.getElementById('closingImagePreview').src = dataUrl || closingImageState.url;
 
         let canShareFiles = false;
         try {
           canShareFiles = !!(navigator.canShare && closingImageState.file && navigator.canShare({ files: [closingImageState.file] }));
         } catch (e) { canShareFiles = false; }
+        const preferShare = canShareFiles && isTouchOrIOS();
 
         const shareBtn = document.getElementById('closingShareBtn');
         const saveBtn = document.getElementById('closingSaveBtn');
         shareBtn.style.display = canShareFiles ? '' : 'none';
-        saveBtn.className = canShareFiles ? 'btn btn-secondary' : 'btn btn-gold';
+        shareBtn.className = preferShare ? 'btn btn-secondary' : 'btn btn-gold';
+        saveBtn.className = (canShareFiles && !preferShare) ? 'btn btn-secondary' : 'btn btn-gold';
+        saveBtn.textContent = preferShare ? '💾 사진첩에 저장' : '💾 이미지 저장';
 
         document.getElementById('closingImageModal').classList.add('open');
       } catch (err) {
@@ -2109,19 +2119,53 @@
       } catch (err) {
         if (err && err.name === 'AbortError') return;   // 사용자가 취소
       }
-      showToast('공유가 열리지 않으면 아래 ‘이미지 저장’을 눌러 주세요.');
+      showToast('공유가 열리지 않으면 위 이미지를 꾹 눌러 ‘사진에 저장’해 주세요.');
     }
 
-    function saveClosingImage() {
-      if (!closingImageState.url) return;
+    function isIOSDevice() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      // iPadOS 13+ 사파리는 Mac으로 자기 소개한다 → 터치 포인트 수로 구분
+      return navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1;
+    }
+
+    function isTouchOrIOS() {
+      return isIOSDevice() || (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+    }
+
+    function canShareClosingFile() {
+      const file = closingImageState.file;
+      if (!navigator.share || !navigator.canShare || !file) return false;
+      try { return !!navigator.canShare({ files: [file] }); } catch (e) { return false; }
+    }
+
+    async function saveClosingImage() {
+      if (!closingImageState.url && !closingImageState.dataUrl) return;
+      const file = closingImageState.file;
+      const preferShare = canShareClosingFile() && isTouchOrIOS();
+
+      // iOS Safari·홈 화면 앱: <a download>는 실패하거나 '파일' 앱으로 빠지므로 공유창을 연다
+      // 공유창에서 '이미지 저장' → 사진첩(Photos)에 바로 저장
+      if (preferShare) {
+        try {
+          await navigator.share({ files: [file], title: todayInfo.month + '월 일매출 마감표' });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;   // 사용자가 공유창을 닫음
+          // 그 밖의 실패는 아래 다운로드로 넘어가고, 길게 눌러 저장도 안내
+        }
+      }
+
+      // 데스크톱·공유 미지원 환경: 기존 <a download>
       const a = document.createElement('a');
-      a.href = closingImageState.url;
+      a.href = closingImageState.url || closingImageState.dataUrl;
       a.download = '일매출마감표_' + todayInfo.dateString + '.png';
       a.rel = 'noopener';
       document.body.appendChild(a);
       a.click();
       setTimeout(() => a.remove(), 0);
-      showToast('저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.');
+      if (preferShare) showToast('공유창을 열지 못했어요. 위 이미지를 꾹 눌러 ‘사진에 저장’해 주세요.');
+      else showToast('저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.');
     }
 
     function closeClosingImage() {
@@ -2130,6 +2174,7 @@
       const url = closingImageState.url;
       if (preview) preview.removeAttribute('src');
       closingImageState.url = '';
+      closingImageState.dataUrl = '';
       if (url) setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
