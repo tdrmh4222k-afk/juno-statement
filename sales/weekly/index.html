@@ -477,6 +477,92 @@
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* 📸 주마감표 이미지 공유 / 저장 */
+    .btn-stamp {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18);
+    }
+    .btn-stamp:active { transform: scale(0.99); }
+    .btn-stamp[disabled] { opacity: 0.65; }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .modal h2 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+    .modal.modal-image {
+      max-width: 560px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .modal.modal-image h2 { margin-bottom: 12px; }
+    .img-preview-wrap {
+      background: #0a0c10;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    #closingImagePreview {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      /* 길게 눌러 '사진에 저장'이 되도록 body의 touch-callout 해제를 되돌림 */
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+      pointer-events: auto;
+    }
+    .img-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 10px 0 0;
+      line-height: 1.45;
+    }
+    .img-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      flex: 0 0 auto;
+    }
+    .img-actions .btn + .btn { margin-top: 0; }
+
     /* 좁은 화면: 비교표 첫 열(주차)을 고정해 가로 스크롤 중에도 기준이 보이게 */
     @media (max-width: 470px) {
       .week-table th:first-child, .week-table td:first-child {
@@ -564,6 +650,9 @@
         <div class="summary-sub" id="summaryOff">휴무 -</div>
       </div>
     </div>
+
+    <!-- 📸 주마감표 이미지 공유 / 저장 -->
+    <button class="btn btn-gold btn-stamp" id="stampBtn" onclick="openWeeklyImage()">📸 주마감표 이미지 공유 / 저장</button>
 
     <!-- Tabs -->
     <div class="tab-nav">
@@ -732,6 +821,22 @@
   </div>
 
   <div id="toast">알림</div>
+
+  <!-- 📸 주마감표 이미지 미리보기 모달 -->
+  <div class="modal-overlay" id="closingImageModal" onclick="if (event.target === this) closeWeeklyImage()">
+    <div class="modal modal-image">
+      <h2>📸 주마감표 이미지</h2>
+      <div class="img-preview-wrap">
+        <img id="closingImagePreview" alt="주마감표 이미지">
+      </div>
+      <div class="img-hint">사진첩에 넣으려면 공유창에서 <strong style="color:var(--gold-light);">‘이미지 저장’</strong>을 누르거나 위 이미지를 꾹 눌러 <strong style="color:var(--gold-light);">‘사진에 저장’</strong>하세요.</div>
+      <div class="img-actions">
+        <button class="btn btn-gold" id="closingShareBtn" onclick="shareWeeklyImage()">📤 바로 공유하기 (카톡/전송)</button>
+        <button class="btn btn-secondary" id="closingSaveBtn" onclick="saveWeeklyImage()">💾 사진첩에 저장</button>
+        <button class="btn btn-secondary" onclick="closeWeeklyImage()">닫기</button>
+      </div>
+    </div>
+  </div>
 
   <script src="../sync-core.js?v=20261219a"></script>
   <script>
@@ -1243,6 +1348,589 @@
       t.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+    }
+
+    /* ---------------- 📸 주마감표 이미지 (Canvas 2D · 2배 해상도, CDN 의존 없음) ---------------- */
+    var WEEKLY_IMG = { W: 720, SCALE: 2, PAD: 24 };
+    var WEEKLY_FONT_STACK = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif';
+    var WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    var weeklyImageState = { url: '', dataUrl: '', file: null, blob: null };
+    var weeklyImageBusy = false;
+
+    function cFont(weight, size) { return weight + ' ' + size + 'px ' + WEEKLY_FONT_STACK; }
+
+    function cRoundRect(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function cFit(ctx, text, maxW, weight, baseSize, minSize) {
+      var size = baseSize;
+      var floor = minSize || 9;
+      ctx.font = cFont(weight, size);
+      while (size > floor && ctx.measureText(text).width > maxW) {
+        size -= 0.5;
+        ctx.font = cFont(weight, size);
+      }
+      return size;
+    }
+
+    // 예: 2026.12.14 (월) ~ 12.20 (일)
+    function weeklyRangeText(key) {
+      var w = weekInfo(key);
+      var s = w.start, e = w.end;
+      var head = s.getFullYear() + '.' + pad2(s.getMonth() + 1) + '.' + pad2(s.getDate()) + ' (' + WEEKDAY_KO[s.getDay()] + ') ~ ';
+      var tail = (e.getFullYear() !== s.getFullYear() ? e.getFullYear() + '.' : '')
+        + pad2(e.getMonth() + 1) + '.' + pad2(e.getDate()) + ' (' + WEEKDAY_KO[e.getDay()] + ')';
+      return head + tail;
+    }
+
+    // 표 한 장(카드 + 제목 + 헤더 + 본문) 그리기
+    function cDrawTable(ctx, x, y, w, spec) {
+      var PADX = 14;
+      var titleH = 42, headH = 32, rowH = 32;
+      var h = titleH + headH + rowH * spec.rows.length;
+      var widths = spec.widths;
+      var goldCols = spec.goldCols || [];
+
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = '#161a22';
+      ctx.fill();
+
+      ctx.save();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.clip();
+
+      // 제목
+      ctx.fillStyle = '#d4af37';
+      cRoundRect(ctx, x + PADX, y + 15, 3, 13, 1.5);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = cFont(700, 13);
+      ctx.fillStyle = '#d4af37';
+      ctx.fillText(spec.title, x + PADX + 11, y + 26);
+
+      if (spec.hint) {
+        var hintW = w - (PADX * 2 + 11) - ctx.measureText(spec.title).width - 12;
+        cFit(ctx, spec.hint, Math.max(40, hintW), 400, 10.5, 8);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(spec.hint, x + w - PADX, y + 26);
+      }
+
+      ctx.fillStyle = '#232936';
+      ctx.fillRect(x, y + titleH - 1, w, 1);
+
+      // 헤더 줄
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.fillRect(x, y + titleH, w, headH);
+
+      var colX = [];
+      var acc = x;
+      for (var i = 0; i < widths.length; i++) { colX.push(acc); acc += widths[i]; }
+      var rightEdge = function (idx) { return idx === widths.length - 1 ? x + w - PADX : colX[idx] + widths[idx] - 8; };
+
+      spec.columns.forEach(function (label, ci) {
+        var isLabel = ci === 0;
+        var maxW = widths[ci] - (isLabel ? PADX + 4 : 12);
+        cFit(ctx, label, maxW, 600, 10.5, 8);
+        ctx.fillStyle = goldCols.indexOf(ci) >= 0 ? '#d4af37' : '#8b949e';
+        if (isLabel) {
+          ctx.textAlign = 'left';
+          ctx.fillText(label, x + PADX, y + titleH + 21);
+        } else {
+          ctx.textAlign = 'right';
+          ctx.fillText(label, rightEdge(ci), y + titleH + 21);
+        }
+      });
+
+      // 본문
+      spec.rows.forEach(function (row, ri) {
+        var rowY = y + titleH + headH + ri * rowH;
+        if (row.total) {
+          ctx.fillStyle = 'rgba(212,175,55,0.09)';
+          ctx.fillRect(x, rowY, w, rowH);
+        } else if (ri < spec.rows.length - 1) {
+          ctx.fillStyle = 'rgba(255,255,255,0.04)';
+          ctx.fillRect(x, rowY + rowH - 1, w, 1);
+        }
+        var baseY = rowY + 21;
+        row.cells.forEach(function (cell, ci) {
+          var text = String(cell);
+          var isLabel = ci === 0;
+          var weight = row.total ? 700 : (isLabel ? 600 : 500);
+          var maxW = widths[ci] - (isLabel ? PADX + 4 : 12);
+          cFit(ctx, text, maxW, weight, 12.5, 9);
+          if (isLabel) {
+            ctx.textAlign = 'left';
+            ctx.fillStyle = row.total ? '#f3e5ab' : '#ffffff';
+            ctx.fillText(text, x + PADX, baseY);
+          } else {
+            ctx.textAlign = 'right';
+            var color = row.total ? '#f3e5ab' : '#e6edf3';
+            if (text === '-') color = '#6e7681';
+            ctx.fillStyle = color;
+            ctx.fillText(text, rightEdge(ci), baseY);
+          }
+        });
+      });
+
+      ctx.restore();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.strokeStyle = '#232936';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      return h;
+    }
+
+    // ③ 홍보 및 기타 — 위 4칸은 큰 숫자(영상/사진/네이버페이/마감문자), 아래 2줄은 텍스트(회원권·횟수권/휴무)
+    function cDrawWeeklyEtc(ctx, x, y, w, data) {
+      var PADX = 14;
+      var titleH = 42, statH = 74, kvH = 34;
+      var h = titleH + statH + kvH * 2;
+
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = '#161a22';
+      ctx.fill();
+
+      ctx.save();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.clip();
+
+      // 제목
+      ctx.fillStyle = '#d4af37';
+      cRoundRect(ctx, x + PADX, y + 15, 3, 13, 1.5);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = cFont(700, 13);
+      ctx.fillStyle = '#d4af37';
+      var title = '③ 홍보 및 기타';
+      ctx.fillText(title, x + PADX + 11, y + 26);
+
+      var hint = 'SNS · 네이버페이 · 회원권·횟수권 · 휴무 · 마감문자';
+      var hintW = w - (PADX * 2 + 11) - ctx.measureText(title).width - 12;
+      cFit(ctx, hint, Math.max(40, hintW), 400, 10.5, 8);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#8b949e';
+      ctx.fillText(hint, x + w - PADX, y + 26);
+
+      ctx.fillStyle = '#232936';
+      ctx.fillRect(x, y + titleH - 1, w, 1);
+
+      // 스탯 4칸
+      var cells = [
+        { label: 'SNS 영상', value: data.video },
+        { label: 'SNS 사진', value: data.photo },
+        { label: '네이버페이', value: data.naverpay },
+        { label: '마감문자', value: data.msg }
+      ];
+      var cellW = w / 4;
+      cells.forEach(function (cell, i) {
+        var cx = x + cellW * i;
+        if (i > 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(cx, y + titleH + 16, 1, statH - 32);
+        }
+        ctx.textAlign = 'center';
+        cFit(ctx, cell.label, cellW - 16, 500, 11, 8.5);
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(cell.label, cx + cellW / 2, y + titleH + 26);
+        var valText = String(cell.value);
+        cFit(ctx, valText, cellW - 24, 800, 24, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(valText, cx + cellW / 2, y + titleH + 58);
+      });
+
+      ctx.fillStyle = '#232936';
+      ctx.fillRect(x + PADX, y + titleH + statH - 1, w - PADX * 2, 1);
+
+      // 텍스트 2줄
+      var rows = [
+        { label: '회원권 · 횟수권', value: data.memb || '-' },
+        { label: '휴무', value: data.off || '-' }
+      ];
+      rows.forEach(function (row, i) {
+        var ry = y + titleH + statH + i * kvH;
+        if (i > 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.04)';
+          ctx.fillRect(x + PADX, ry, w - PADX * 2, 1);
+        }
+        var baseY = ry + 22;
+        ctx.textAlign = 'left';
+        ctx.font = cFont(600, 12.5);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(row.label, x + PADX, baseY);
+        var labelW = ctx.measureText(row.label).width;
+        var valMaxW = w - PADX * 2 - labelW - 24;
+        cFit(ctx, row.value, valMaxW, 600, 12.5, 9);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = row.value === '-' ? '#6e7681' : '#f3e5ab';
+        ctx.fillText(row.value, x + w - PADX, baseY);
+      });
+
+      ctx.restore();
+      cRoundRect(ctx, x, y, w, h, 14);
+      ctx.strokeStyle = '#232936';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      return h;
+    }
+
+    // 선택한 주차의 기록을 다크 골드 보고서 카드 이미지로 그린다
+    function renderWeeklyCanvas() {
+      var rec = normalizeRecord(currentRecord || recordFor(currentKey));
+      var w = weekInfo(currentKey);
+      var prev = prevWeekRecord();
+      var W = WEEKLY_IMG.W, S = WEEKLY_IMG.SCALE, PAD = WEEKLY_IMG.PAD;
+      var CW = W - PAD * 2;
+      var GAP = 12, SEC_GAP = 14;
+
+      var g = rec.grades;
+      var gt = guestTotal(rec);
+      var gp = rec.google.photo, gtx = rec.google.text, gr = rec.google.reply;
+      var np = rec.naver.photo, ntx = rec.naver.text, nr = rec.naver.reply;
+      var sv = rec.sns.video, sp = rec.sns.photo;
+      var membText = rec.memb ? rec.memb : '-';
+      var offText = rec.off ? rec.off : '-';
+
+      // 지난주 대비
+      var deltaText = '지난주 기록 없음', deltaColor = '#d4af37';
+      if (prev && guestTotal(prev) > 0) {
+        var pt = guestTotal(prev);
+        if (gt === 0) {
+          deltaText = '지난주 ' + pt + '명';
+        } else {
+          var d = gt - pt;
+          var pct = Math.round(Math.abs(d / pt) * 100);
+          deltaText = (d > 0 ? '▲ ' + pct + '%' : (d < 0 ? '▼ ' + pct + '%' : '- 0%')) + ' (지난주 ' + pt + '명)';
+          deltaColor = d > 0 ? '#3fb950' : '#f3e5ab';
+        }
+      }
+
+      var now = new Date();
+      var stampText = now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate())
+        + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      // 레이아웃
+      var HEAD_TOP = 26;
+      var HERO_H = 104, KPI_H = 88;
+      var T1_H = 42 + 32 + 32 * 1;      // ① 고객 등급별 객수 (1행)
+      var T2_H = 42 + 32 + 32 * 3;      // ② 리뷰 현황 (3행)
+      var T3_H = 42 + 74 + 34 * 2;      // ③ 홍보 및 기타
+      var FOOT_H = 40;
+
+      var heroY = 132;
+      var kpiY = heroY + HERO_H + GAP;
+      var t1Y = kpiY + KPI_H + SEC_GAP;
+      var t2Y = t1Y + T1_H + SEC_GAP;
+      var t3Y = t2Y + T2_H + SEC_GAP;
+      var footerY = t3Y + T3_H + SEC_GAP;
+      var totalH = footerY + FOOT_H;
+
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(W * S);
+      canvas.height = Math.round(totalH * S);
+      var ctx = canvas.getContext('2d');
+      ctx.scale(S, S);
+      ctx.textBaseline = 'alphabetic';
+
+      // 배경 + 은은한 골드 글로우
+      ctx.fillStyle = '#0d0f12';
+      ctx.fillRect(0, 0, W, totalH);
+      var glow = ctx.createRadialGradient(W / 2, 30, 0, W / 2, 30, W * 0.9);
+      glow.addColorStop(0, 'rgba(212,175,55,0.10)');
+      glow.addColorStop(1, 'rgba(212,175,55,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // 헤더
+      ctx.textAlign = 'left';
+      ctx.font = cFont(700, 11.5);
+      ctx.fillStyle = '#d4af37';
+      ctx.fillText('JUNO HAIR 명동예술극장점 · 박사무엘', PAD, HEAD_TOP + 10);
+
+      ctx.textAlign = 'right';
+      ctx.font = cFont(600, 12);
+      ctx.fillStyle = '#f3e5ab';
+      ctx.fillText(w.label, PAD + CW, HEAD_TOP + 10);
+
+      ctx.textAlign = 'left';
+      ctx.font = cFont(800, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('주마감표', PAD, HEAD_TOP + 50);
+
+      ctx.font = cFont(500, 13);
+      ctx.fillStyle = '#f3e5ab';
+      ctx.fillText(weeklyRangeText(currentKey), PAD, HEAD_TOP + 74);
+
+      var hairLine = ctx.createLinearGradient(PAD, 0, PAD + CW, 0);
+      hairLine.addColorStop(0, 'rgba(212,175,55,0.62)');
+      hairLine.addColorStop(1, 'rgba(212,175,55,0.04)');
+      ctx.fillStyle = hairLine;
+      ctx.fillRect(PAD, HEAD_TOP + 90, CW, 1);
+
+      // 히어로: 총 객수
+      cRoundRect(ctx, PAD, heroY, CW, HERO_H, 14);
+      var hg = ctx.createLinearGradient(PAD, heroY, PAD + CW, heroY + HERO_H);
+      hg.addColorStop(0, '#181d26');
+      hg.addColorStop(1, '#11141b');
+      ctx.fillStyle = hg;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(212,175,55,0.38)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = cFont(500, 11.5);
+      ctx.fillStyle = '#8b949e';
+      ctx.fillText('총 객수 (A · G · S · C · B · B+)', PAD + 16, heroY + 26);
+
+      cFit(ctx, gt + '명', CW * 0.45, 800, 30, 18);
+      ctx.fillStyle = '#f3e5ab';
+      ctx.fillText(gt + '명', PAD + 16, heroY + 66);
+
+      var breakdown = 'A ' + g.a + ' · G ' + g.g + ' · S ' + g.s + ' · C ' + g.c + ' · B ' + g.b + ' · B+ ' + g.bp;
+      cFit(ctx, breakdown, CW - 32, 400, 11.5, 9);
+      ctx.fillStyle = '#8b949e';
+      ctx.fillText(breakdown, PAD + 16, heroY + 88);
+
+      ctx.textAlign = 'right';
+      cFit(ctx, deltaText, CW * 0.52, 600, 12, 9);
+      ctx.fillStyle = deltaColor;
+      ctx.fillText(deltaText, PAD + CW - 16, heroY + 26);
+
+      // 요약 4카드
+      var kpiW = (CW - GAP * 3) / 4;
+      var cards = [
+        { label: '구글 리뷰 (포토/글)', value: gp + ' / ' + gtx, sub: '답글 ' + gr + ' · 합계 ' + (gp + gtx) },
+        { label: '네이버 리뷰 (포토/글)', value: np + ' / ' + ntx, sub: '답글 ' + nr + ' · 합계 ' + (np + ntx) },
+        { label: 'SNS (영상/사진)', value: sv + ' / ' + sp, sub: '합계 ' + (sv + sp) },
+        { label: '마감문자', value: String(rec.msg), sub: '휴무 ' + offText }
+      ];
+      cards.forEach(function (card, i) {
+        var cx = PAD + i * (kpiW + GAP);
+        cRoundRect(ctx, cx, kpiY, kpiW, KPI_H, 14);
+        ctx.fillStyle = '#161a22';
+        ctx.fill();
+        ctx.strokeStyle = '#232936';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        cFit(ctx, card.label, kpiW - 24, 500, 11, 8.5);
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(card.label, cx + 12, kpiY + 24);
+
+        cFit(ctx, String(card.value), kpiW - 24, 800, 21, 13);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(String(card.value), cx + 12, kpiY + 54);
+
+        cFit(ctx, card.sub, kpiW - 24, 400, 10.5, 8);
+        ctx.fillStyle = '#8b949e';
+        ctx.fillText(card.sub, cx + 12, kpiY + 73);
+      });
+
+      // ① 고객 등급별 객수
+      cDrawTable(ctx, PAD, t1Y, CW, {
+        title: '① 고객 등급별 객수',
+        hint: '주간 누적 · ' + deltaText,
+        columns: ['구분', 'A', 'G', 'S', 'C', 'B', 'B+', '합계'],
+        widths: [120, 74, 74, 74, 74, 74, 74, 108],
+        goldCols: [7],
+        rows: [
+          { cells: ['객수', g.a, g.g, g.s, g.c, g.b, g.bp, gt + '명'], total: true }
+        ]
+      });
+
+      // ② 리뷰 현황
+      cDrawTable(ctx, PAD, t2Y, CW, {
+        title: '② 리뷰 현황',
+        hint: '포토 + 글 = 합계',
+        columns: ['구분', '포토', '글', '답글', '합계'],
+        widths: [172, 125, 125, 125, 125],
+        goldCols: [4],
+        rows: [
+          { cells: ['구글 리뷰', gp, gtx, gr, gp + gtx] },
+          { cells: ['네이버 리뷰', np, ntx, nr, np + ntx] },
+          { cells: ['합계', gp + np, gtx + ntx, gr + nr, gp + gtx + np + ntx], total: true }
+        ]
+      });
+
+      // ③ 홍보 및 기타
+      cDrawWeeklyEtc(ctx, PAD, t3Y, CW, {
+        video: sv, photo: sp, naverpay: rec.naverpay, msg: rec.msg,
+        memb: membText, off: offText
+      });
+
+      // 푸터
+      ctx.font = cFont(400, 10.5);
+      ctx.fillStyle = '#6e7681';
+      ctx.textAlign = 'left';
+      ctx.fillText('JUNO HAIR 명동예술극장점 · 박사무엘', PAD, footerY + 18);
+      ctx.textAlign = 'right';
+      ctx.fillText('주마감표 · ' + stampText, PAD + CW, footerY + 18);
+
+      return canvas;
+    }
+
+    function canvasToBlob(canvas) {
+      return new Promise(function (resolve, reject) {
+        if (!canvas.toBlob) {
+          try {
+            var dataUrl = canvas.toDataURL('image/png');
+            var bin = atob(dataUrl.split(',')[1]);
+            var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve(new Blob([arr], { type: 'image/png' }));
+          } catch (err) { reject(err); }
+          return;
+        }
+        canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('empty blob')); }, 'image/png');
+      });
+    }
+
+    function isIOSDevice() {
+      var ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      // iPadOS 13+ 사파리는 Mac으로 자기 소개한다 → 터치 포인트 수로 구분
+      return navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1;
+    }
+
+    function isTouchOrIOS() {
+      return isIOSDevice() || (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+    }
+
+    function canShareWeeklyFile() {
+      var file = weeklyImageState.file;
+      if (!navigator.share || !navigator.canShare || !file) return false;
+      try { return !!navigator.canShare({ files: [file] }); } catch (e) { return false; }
+    }
+
+    function weeklyImageTitle() {
+      return '주마감표 (' + weekInfo(currentKey).range + ')';
+    }
+
+    async function openWeeklyImage() {
+      if (weeklyImageBusy) return;
+      weeklyImageBusy = true;
+      var btn = byId('stampBtn');
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = '이미지 만드는 중...'; }
+
+      try {
+        if (document.fonts) {
+          try {
+            await Promise.all([
+              document.fonts.load('400 13px Pretendard'),
+              document.fonts.load('500 13px Pretendard'),
+              document.fonts.load('600 13px Pretendard'),
+              document.fonts.load('700 13px Pretendard'),
+              document.fonts.load('800 26px Pretendard')
+            ]);
+          } catch (e) {}
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        var canvas = renderWeeklyCanvas();
+        var blob = await canvasToBlob(canvas);
+        weeklyImageState.blob = blob;
+
+        // iOS Safari·홈 화면 앱은 blob: 주소를 길게 눌러도 '사진에 저장'이 안 뜬다 → data: URL을 미리보기 src로 쓴다
+        var dataUrl = '';
+        try { dataUrl = canvas.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+
+        var fileName = '주마감표_' + currentKey + '.png';
+        try {
+          weeklyImageState.file = new File([blob], fileName, { type: 'image/png' });
+        } catch (e) {
+          weeklyImageState.file = blob;
+          weeklyImageState.file.name = fileName;
+        }
+
+        if (weeklyImageState.url) URL.revokeObjectURL(weeklyImageState.url);
+        weeklyImageState.url = URL.createObjectURL(blob);
+        weeklyImageState.dataUrl = dataUrl;
+        byId('closingImagePreview').src = dataUrl || weeklyImageState.url;
+
+        var canShareFiles = false;
+        try {
+          canShareFiles = !!(navigator.canShare && weeklyImageState.file && navigator.canShare({ files: [weeklyImageState.file] }));
+        } catch (e) { canShareFiles = false; }
+        var preferShare = canShareFiles && isTouchOrIOS();
+
+        var shareBtn = byId('closingShareBtn');
+        var saveBtn = byId('closingSaveBtn');
+        shareBtn.style.display = canShareFiles ? '' : 'none';
+        shareBtn.className = preferShare ? 'btn btn-secondary' : 'btn btn-gold';
+        saveBtn.className = (canShareFiles && !preferShare) ? 'btn btn-secondary' : 'btn btn-gold';
+        saveBtn.textContent = (preferShare || isTouchOrIOS()) ? '💾 사진첩에 저장' : '💾 이미지 저장';
+
+        byId('closingImageModal').classList.add('open');
+      } catch (err) {
+        showToast('이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.');
+      } finally {
+        weeklyImageBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || '📸 주마감표 이미지 공유 / 저장'; }
+      }
+    }
+
+    async function shareWeeklyImage() {
+      var file = weeklyImageState.file;
+      if (!file) return;
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: weeklyImageTitle() });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;   // 사용자가 취소
+      }
+      showToast('공유가 열리지 않으면 위 이미지를 꾹 눌러 ‘사진에 저장’해 주세요.');
+    }
+
+    async function saveWeeklyImage() {
+      if (!weeklyImageState.url && !weeklyImageState.dataUrl) return;
+      var file = weeklyImageState.file;
+      var preferShare = canShareWeeklyFile() && isTouchOrIOS();
+
+      // iOS Safari·홈 화면 앱: <a download>는 실패하거나 '파일' 앱으로 빠지므로 공유창을 연다
+      // 공유창에서 '이미지 저장' → 사진첩(Photos)에 바로 저장
+      if (preferShare) {
+        try {
+          await navigator.share({ files: [file], title: weeklyImageTitle() });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;   // 사용자가 공유창을 닫음
+          // 그 밖의 실패는 아래 다운로드로 넘어가고, 길게 눌러 저장도 안내
+        }
+      }
+
+      // 데스크톱·공유 미지원 환경: 기존 <a download>
+      var a = document.createElement('a');
+      a.href = weeklyImageState.url || weeklyImageState.dataUrl;
+      a.download = '주마감표_' + currentKey + '.png';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { a.remove(); }, 0);
+      if (preferShare) showToast('공유창을 열지 못했어요. 위 이미지를 꾹 눌러 ‘사진에 저장’해 주세요.');
+      else showToast('저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.');
+    }
+
+    function closeWeeklyImage() {
+      byId('closingImageModal').classList.remove('open');
+      var preview = byId('closingImagePreview');
+      var url = weeklyImageState.url;
+      if (preview) preview.removeAttribute('src');
+      weeklyImageState.url = '';
+      weeklyImageState.dataUrl = '';
+      if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
     }
 
     /* ---------- 시작 ---------- */
