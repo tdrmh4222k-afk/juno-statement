@@ -521,6 +521,148 @@
       flex: 0 0 auto;
     }
 
+    /* 💵 실수령액 자동 계산기 (개인 확인용 · 마감표 이미지/보고서에는 미포함) */
+    .takehome-card { border-color: rgba(212, 175, 55, 0.30); }
+    .takehome-body { padding: 12px 14px 14px; }
+    .takehome-mode {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: #12151c;
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .takehome-mode-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 7px 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .takehome-mode-btn.active {
+      background: var(--card-bg);
+      color: var(--gold);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .takehome-manual {
+      background: #12151c;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .takehome-manual[hidden] { display: none; }
+    .takehome-manual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .takehome-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .takehome-field label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .takehome-field input {
+      background: #0d1016;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      border-radius: 7px;
+      padding: 8px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      width: 100%;
+      min-width: 0;
+    }
+    .takehome-field input:focus { border-color: var(--gold); background: #141923; }
+    .takehome-reset-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid #373e4d;
+      background: #252b37;
+      color: #e6edf3;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .takehome-list { display: flex; flex-direction: column; }
+    .takehome-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 2px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .takehome-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .takehome-label small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .takehome-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .takehome-value.is-rate { color: var(--gold-light); }
+    .takehome-value.is-tax { color: #f0a3a3; }
+    .takehome-value.is-muted { color: var(--text-muted); }
+    .takehome-row.is-pre {
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      margin-top: 2px;
+      padding-top: 10px;
+    }
+    .takehome-final {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+    }
+    .takehome-final .takehome-label { color: var(--gold-light); font-size: 13px; font-weight: 700; }
+    .takehome-final .takehome-label small { color: rgba(243, 229, 171, 0.62); }
+    .takehome-final .takehome-value { font-size: 20px; font-weight: 800; color: var(--gold-light); }
+    .takehome-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+    .takehome-note.is-warn {
+      color: var(--gold-light);
+      background: var(--gold-bg);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .takehome-note[hidden] { display: none; }
+
     /* 월별 비교 */
     .chart-scroll {
       overflow-x: auto;
@@ -661,6 +803,13 @@
       .month-chart { gap: 8px; padding: 14px 10px 10px; }
       .chart-col { flex: 1 0 48px; }
       .chart-track { height: 112px; }
+      .takehome-body { padding: 11px 11px 12px; }
+      .takehome-card .table-title { flex-wrap: wrap; row-gap: 1px; }
+      .takehome-card .table-title > span:first-child { white-space: nowrap; }
+      .takehome-card .table-title span.sub-hint { font-size: 10.5px; }
+      .takehome-final .takehome-value { font-size: 18px; }
+      .takehome-label { font-size: 12px; }
+      .takehome-value { font-size: 13px; }
     }
   </style>
 </head>
@@ -778,6 +927,77 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- 1-2) 💵 실수령액 자동 계산기 (개인 확인용 — 마감표 이미지·단톡방 보고서에는 나가지 않음) -->
+      <div class="table-card takehome-card" id="takehomeCard">
+        <div class="table-title">
+          <span>💵 실수령액 자동 계산기</span>
+          <span class="sub-hint" id="takehomeSourceHint">이번 달 누적 자동 연동 · 오늘 입력 포함</span>
+        </div>
+        <div class="takehome-body">
+          <div class="takehome-mode" role="group" aria-label="실수령액 계산 기준">
+            <button type="button" class="takehome-mode-btn active" id="thModeAutoBtn" aria-pressed="true" onclick="setTakehomeMode('auto')">이번 달 누적 자동</button>
+            <button type="button" class="takehome-mode-btn" id="thModeManualBtn" aria-pressed="false" onclick="setTakehomeMode('manual')">직접 입력 계산</button>
+          </div>
+
+          <div class="takehome-manual" id="takehomeManualBox" hidden>
+            <div class="takehome-manual-grid">
+              <div class="takehome-field">
+                <label for="thInHair">미용매출 (원)</label>
+                <input type="text" id="thInHair" inputmode="numeric" placeholder="0" oninput="onTakehomeManualInput(this)">
+              </div>
+              <div class="takehome-field">
+                <label for="thInRetail">점판매출 (원)</label>
+                <input type="text" id="thInRetail" inputmode="numeric" placeholder="0" oninput="onTakehomeManualInput(this)">
+              </div>
+            </div>
+            <button type="button" class="takehome-reset-btn" onclick="resetTakehomeManual()">↺ 대시보드 누적값 불러오기</button>
+          </div>
+
+          <div class="takehome-list">
+            <div class="takehome-row">
+              <span class="takehome-label">미용매출</span>
+              <span class="takehome-value" id="thHairSales">0원</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">미용 순매출<small>미용매출 × 87.5%</small></span>
+              <span class="takehome-value" id="thNetHair">0원</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">미용 인센티브율<small id="thRateSub">구간 확인 중</small></span>
+              <span class="takehome-value is-rate" id="thRate">-</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">미용 인센티브 금액<small id="thHairIncentiveSub">미용 순매출 × 인센티브율</small></span>
+              <span class="takehome-value" id="thHairIncentive">0원</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">점판매출</span>
+              <span class="takehome-value" id="thRetailSales">0원</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">점판 인센티브 금액<small>점판매출 × 30%</small></span>
+              <span class="takehome-value" id="thRetailIncentive">0원</span>
+            </div>
+            <div class="takehome-row is-pre">
+              <span class="takehome-label">세전 급여<small>미용 인센티브 + 점판 인센티브</small></span>
+              <span class="takehome-value" id="thPreTax">0원</span>
+            </div>
+            <div class="takehome-row">
+              <span class="takehome-label">세금 3.3%</span>
+              <span class="takehome-value is-tax" id="thTax">0원</span>
+            </div>
+          </div>
+
+          <div class="takehome-final">
+            <span class="takehome-label">최종 예상 실수령액<small id="thTakeHomeSub">세전 급여 × 96.7%</small></span>
+            <span class="takehome-value" id="thTakeHome">0원</span>
+          </div>
+
+          <div class="takehome-note" id="thNote">대시보드의 누적 미용매출·점판매출이 바뀌면 자동으로 다시 계산돼요.</div>
+          <div class="takehome-note">※ 개인 확인용 계산기예요. 📸 마감표 이미지와 단톡방 보고서에는 포함되지 않아요.</div>
         </div>
       </div>
 
@@ -1426,6 +1646,7 @@
 
       updateReportPreview();
       renderMonthly();
+      renderTakehome();
     }
 
     function buildReportString() {
@@ -1695,6 +1916,155 @@
       toast.innerText = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* ---------------- 💵 실수령액 자동 계산기 (개인 확인용 · 마감표 이미지/보고서에는 미포함) ---------------- */
+    // 미용 순매출 = 미용매출 × 87.5% → 구간별 인센티브율을 미용 순매출 전체에 적용
+    // 점판 인센티브 = 점판매출 × 30% · 세전 급여 = 미용 인센티브 + 점판 인센티브
+    // 최종 예상 실수령액 = (미용 순매출 × 인센티브율 + 점판매출 × 30%) × 96.7% (원 단위 반올림)
+    // 세금 3.3% = 세전 급여 − 실수령액 (화면에 보이는 금액끼리 정확히 맞물리게)
+    const TAKEHOME_BRACKETS = [
+      { over: 6000000,  upTo: 10000000, rate: 30, label: '600만 초과 ~ 1,000만 이하' },
+      { over: 10000000, upTo: 12500000, rate: 31, label: '1,000만 초과 ~ 1,250만 이하' },
+      { over: 12500000, upTo: 15000000, rate: 34, label: '1,250만 초과 ~ 1,500만 이하' },
+      { over: 15000000, upTo: 20000000, rate: 36, label: '1,500만 초과 ~ 2,000만 이하' },
+      { over: 20000000, upTo: 30000000, rate: 39, label: '2,000만 초과 ~ 3,000만 이하' },
+      { over: 30000000, upTo: 40000000, rate: 41, label: '3,000만 초과 ~ 4,000만 이하' },
+      { over: 40000000, upTo: null,     rate: 43, label: '4,000만 초과' }
+    ];
+    const takehomeState = { mode: 'auto' };
+
+    function getTakehomeBracket(netHairExact) {
+      if (!(netHairExact > 6000000)) return null;   // 600만 원 이하 → 별도 급여 기준 확인
+      for (const b of TAKEHOME_BRACKETS) {
+        if (netHairExact > b.over && (b.upTo === null || netHairExact <= b.upTo)) return b;
+      }
+      return null;
+    }
+
+    function calcTakehome(hairSales, retailSales) {
+      const hair = Math.max(0, Math.round(Number(hairSales) || 0));
+      const retail = Math.max(0, Math.round(Number(retailSales) || 0));
+      const netHairExact = hair * 0.875;
+      const netHair = Math.round(netHairExact);
+      const bracket = getTakehomeBracket(netHairExact);
+      const ratePct = bracket ? bracket.rate : null;
+      const hairIncentive = bracket ? Math.round(netHairExact * bracket.rate / 100) : null;
+      const retailIncentive = Math.round(retail * 0.30);
+      const preTax = bracket ? (hairIncentive + retailIncentive) : null;
+      const takeHome = bracket ? Math.round((netHairExact * bracket.rate / 100 + retail * 0.30) * 0.967) : null;
+      const tax = bracket ? (preTax - takeHome) : null;
+      return { hair, netHair, bracket, ratePct, hairIncentive, retail, retailIncentive, preTax, tax, takeHome };
+    }
+
+    function getTakehomeInputs() {
+      if (takehomeState.mode === 'manual') {
+        return {
+          hair: parseNumber(document.getElementById('thInHair').value),
+          retail: parseNumber(document.getElementById('thInRetail').value)
+        };
+      }
+      const cum = getCumTotals();
+      return { hair: cum.hair, retail: cum.retail };
+    }
+
+    function renderTakehome() {
+      const card = document.getElementById('takehomeCard');
+      if (!card) return;
+      const srcHint = document.getElementById('takehomeSourceHint');
+      if (srcHint) srcHint.innerText = takehomeState.mode === 'manual'
+        ? '직접 입력 계산 · 대시보드와 별개'
+        : '이번 달 누적 자동 연동 · 오늘 입력 포함';
+
+      const inp = getTakehomeInputs();
+      const r = calcTakehome(inp.hair, inp.retail);
+      const won = v => formatNumber(v) + '원';
+      const setText = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
+      const setClass = (id, cls) => { const el = document.getElementById(id); if (el) el.className = cls; };
+
+      setText('thHairSales', won(r.hair));
+      setText('thNetHair', won(r.netHair));
+      setText('thRetailSales', won(r.retail));
+      setText('thRetailIncentive', won(r.retailIncentive));
+
+      const note = document.getElementById('thNote');
+      const isZero = r.hair <= 0 && r.retail <= 0;
+
+      if (r.bracket) {
+        setText('thRate', r.ratePct + '%');
+        setClass('thRate', 'takehome-value is-rate');
+        setText('thRateSub', r.bracket.label);
+        setText('thHairIncentive', won(r.hairIncentive));
+        setClass('thHairIncentive', 'takehome-value');
+        setText('thHairIncentiveSub', '미용 순매출 × ' + r.ratePct + '%');
+        setText('thPreTax', won(r.preTax));
+        setClass('thPreTax', 'takehome-value');
+        setText('thTax', '-' + won(r.tax));
+        setClass('thTax', 'takehome-value is-tax');
+        setText('thTakeHome', won(r.takeHome));
+        setClass('thTakeHome', 'takehome-value');
+        setText('thTakeHomeSub', '세전 급여 × 96.7% (세금 3.3% 차감)');
+        if (note) {
+          note.className = 'takehome-note';
+          note.innerText = '미용 순매출 ' + won(r.netHair) + ' 전체에 ' + r.ratePct + '%를 적용하고, 세금 3.3%를 뺀 예상 금액이에요.';
+        }
+      } else {
+        setText('thRate', '별도 급여 기준 확인');
+        setClass('thRate', 'takehome-value is-rate');
+        setText('thRateSub', '미용 순매출 600만 원 이하');
+        setText('thHairIncentive', '—');
+        setClass('thHairIncentive', 'takehome-value is-muted');
+        setText('thHairIncentiveSub', '별도 급여 기준 확인');
+        setText('thPreTax', '—');
+        setClass('thPreTax', 'takehome-value is-muted');
+        setText('thTax', '—');
+        setClass('thTax', 'takehome-value is-muted');
+        setText('thTakeHome', '별도 기준');
+        setClass('thTakeHome', 'takehome-value is-muted');
+        setText('thTakeHomeSub', '점판 인센티브 ' + won(r.retailIncentive) + ' 별도');
+        if (note) {
+          if (isZero) {
+            note.className = 'takehome-note';
+            note.innerText = '표에 오늘 매출을 입력하면 누적 기준으로 바로 계산돼요.';
+          } else {
+            note.className = 'takehome-note is-warn';
+            note.innerText = '미용 순매출이 600만 원 이하여서 인센티브율 대신 별도 급여 기준을 확인해야 해요. (점판 인센티브 ' + won(r.retailIncentive) + '은 따로 계산돼요)';
+          }
+        }
+      }
+    }
+
+    function setTakehomeMode(mode) {
+      takehomeState.mode = (mode === 'manual') ? 'manual' : 'auto';
+      const autoBtn = document.getElementById('thModeAutoBtn');
+      const manualBtn = document.getElementById('thModeManualBtn');
+      const isManual = takehomeState.mode === 'manual';
+      if (autoBtn) { autoBtn.classList.toggle('active', !isManual); autoBtn.setAttribute('aria-pressed', isManual ? 'false' : 'true'); }
+      if (manualBtn) { manualBtn.classList.toggle('active', isManual); manualBtn.setAttribute('aria-pressed', isManual ? 'true' : 'false'); }
+      const box = document.getElementById('takehomeManualBox');
+      if (box) box.hidden = !isManual;
+      if (isManual) {
+        const cum = getCumTotals();
+        const inHair = document.getElementById('thInHair');
+        const inRetail = document.getElementById('thInRetail');
+        if (inHair) inHair.value = formatNumber(cum.hair);
+        if (inRetail) inRetail.value = formatNumber(cum.retail);
+      }
+      renderTakehome();
+    }
+
+    function onTakehomeManualInput(el) {
+      formatInputOnly(el);
+      renderTakehome();
+    }
+
+    function resetTakehomeManual() {
+      const cum = getCumTotals();
+      const inHair = document.getElementById('thInHair');
+      const inRetail = document.getElementById('thInRetail');
+      if (inHair) inHair.value = formatNumber(cum.hair);
+      if (inRetail) inRetail.value = formatNumber(cum.retail);
+      renderTakehome();
     }
 
     /* ---------------- 📸 마감표 이미지 (Canvas 2D · 2배 해상도, CDN 의존 없음) ---------------- */
