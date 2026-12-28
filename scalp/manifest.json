@@ -1,0 +1,15 @@
+{
+  "name": "JUNO HAIR · 두피 진단",
+  "short_name": "두피 진단",
+  "description": "JUNO HAIR 명동예술극장점 박사무엘 — 실시간 두피 진단 & 1:1 맞춤 케어 추천",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0f12",
+  "theme_color": "#0e0f12",
+  "icons": [
+    { "src": "../icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
