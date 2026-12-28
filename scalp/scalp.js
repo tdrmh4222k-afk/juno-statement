@@ -1917,8 +1917,14 @@
     var typeFont = lang === 'ko' || lang === 'zh' || lang === 'ja' ? '400 40px ' + serifKR : '400 36px ' + serifKR;
     ctx.font = typeFont;
     var typeName = S('type' + typeKey);
-    var ty = ctx.measureText(typeName).width > rw ? 352 : 372;
-    ctx.fillText(typeName, rx, ty);
+    var ty = 388;
+    var tnLines = wrapLines(ctx, typeName, rw);
+    if (tnLines.length > 1) {
+      for (var ti = 0; ti < Math.min(2, tnLines.length); ti++) ctx.fillText(tnLines[ti], rx, ty + ti * 46);
+      ty = ty + 46 * (Math.min(2, tnLines.length) - 1);
+    } else {
+      ctx.fillText(typeName, rx, ty);
+    }
     // type line
     ctx.fillStyle = ink2; ctx.font = '400 21px ' + sans;
     drawWrapped(ctx, S('type' + typeKey + 'Line'), rx, ty + 40, rw, 31, 4);
