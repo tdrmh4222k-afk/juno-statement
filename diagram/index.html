@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1320">
+<meta name="description" content="JUNO HAIR 명동예술극장점 · 박사무엘 — 커트·펌 도해도(Headsheet) 드로잉 &amp; 시술 레시피">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="도해도">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>도해도 — JUNO HAIR × 박사무엘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=Noto+Serif+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="diagram.css?v=20261228a">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">JUNO HAIR</span>
+      <span class="brand-x">×</span>
+      <span class="brand-name">박사무엘</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-page">도해도<em>Hair Design Sheet</em></span>
+    </div>
+
+    <div class="tpl-bar" role="group" aria-label="두상 템플릿">
+      <button type="button" class="tpl-btn is-on" data-tpl="quad" aria-pressed="true">4분할 전체</button>
+      <button type="button" class="tpl-btn" data-tpl="front" aria-pressed="false">정면</button>
+      <button type="button" class="tpl-btn" data-tpl="side" aria-pressed="false">측면</button>
+      <button type="button" class="tpl-btn" data-tpl="back" aria-pressed="false">후면</button>
+      <button type="button" class="tpl-btn" data-tpl="top" aria-pressed="false">탑 뷰</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btnUndo" class="icon-btn" title="실행 취소" aria-label="실행 취소 (Undo)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      </button>
+      <button type="button" id="btnRedo" class="icon-btn" title="다시 실행" aria-label="다시 실행 (Redo)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+      </button>
+      <button type="button" id="btnClear" class="icon-btn" title="전체 지우기" aria-label="도해도 전체 지우기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6.5 7 1 13h9l1-13"/></svg>
+      </button>
+      <span class="top-sep" aria-hidden="true"></span>
+      <button type="button" id="btnRecipe" class="pill-btn" aria-expanded="false" aria-controls="recipeDrawer">레시피</button>
+      <button type="button" id="btnSave" class="pill-btn">저장</button>
+      <button type="button" id="btnLibrary" class="pill-btn">보관함</button>
+      <button type="button" id="btnPng" class="pill-btn is-gold">PNG 저장</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="rail" aria-label="드로잉 도구">
+      <div class="rail-group tools" role="group" aria-label="펜 종류">
+        <button type="button" class="tool-btn is-on" data-tool="pen" title="실선" aria-label="실선 펜" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4.5-.4 6.2-2 9.5-5.5L19 9l-4-4-5.5 5.5C6.1 13.8 4.4 15.5 4 20Z"/><path d="m13.5 6.5 4 4"/></svg>
+          <span class="t">실선</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="dashed" title="점선 (섹션·파팅)" aria-label="점선 펜" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-5 6-5 9 0s6 5 9 0" stroke-dasharray="2.6 3.2"/></svg>
+          <span class="t">점선</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="highlighter" title="형광펜" aria-label="형광펜" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h5l9-9-4-4-9 9v4Z"/><path d="M12.5 8.5 15.5 11.5" stroke-width="4"/></svg>
+          <span class="t">형광펜</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="eraser" title="지우개" aria-label="지우개" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5 4 15l9.5-9.5L19 11l-7.5 8.5h-3Z"/><path d="M9.5 10 15 15.5"/></svg>
+          <span class="t">지우개</span>
+        </button>
+      </div>
+
+      <div class="rail-rule" aria-hidden="true"></div>
+
+      <div class="rail-group colors" role="group" aria-label="색상">
+        <button type="button" class="color-dot is-on" data-color="#17191f" style="--c:#17191f" title="블랙" aria-label="블랙" aria-pressed="true"></button>
+        <button type="button" class="color-dot" data-color="#c8352c" style="--c:#c8352c" title="레드 — 커트 라인" aria-label="레드" aria-pressed="false"></button>
+        <button type="button" class="color-dot" data-color="#2563c9" style="--c:#2563c9" title="블루 — 섹션·파팅" aria-label="블루" aria-pressed="false"></button>
+        <button type="button" class="color-dot" data-color="#c9861b" style="--c:#c9861b" title="골드 — 각도·방향" aria-label="골드" aria-pressed="false"></button>
+        <button type="button" class="color-dot" data-color="#2a8459" style="--c:#2a8459" title="그린 — 펌·약제" aria-label="그린" aria-pressed="false"></button>
+      </div>
+
+      <div class="rail-rule" aria-hidden="true"></div>
+
+      <div class="rail-group sizes" role="group" aria-label="굵기">
+        <button type="button" class="size-btn" data-size="S" title="가늘게" aria-pressed="false">S</button>
+        <button type="button" class="size-btn is-on" data-size="M" title="보통" aria-pressed="true">M</button>
+        <button type="button" class="size-btn" data-size="L" title="굵게" aria-pressed="false">L</button>
+      </div>
+    </aside>
+
+    <section class="stage-col">
+      <div class="stage" id="stage">
+        <div class="sheet" id="sheet">
+          <canvas id="bgCanvas" aria-hidden="true"></canvas>
+          <canvas id="drawCanvas" aria-label="도해도 도화지" role="img"></canvas>
+        </div>
+        <div class="armed-hint" id="armedHint" hidden></div>
+      </div>
+
+      <div class="tray" id="tray">
+        <div class="tray-row">
+          <span class="tray-label">각도 · 방향</span>
+          <button type="button" class="stamp-chip" data-stamp="angle:0">0°</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:45">45°</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:90">90°</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:135">135°</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:180">180°</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:lift">↑ 리프트</button>
+          <button type="button" class="stamp-chip" data-stamp="angle:over">→ 오버디렉션</button>
+          <span class="tray-sep" aria-hidden="true"></span>
+          <span class="tray-label">메모</span>
+          <button type="button" class="stamp-chip chip-text" data-stamp="text"><b>T</b> 텍스트</button>
+        </div>
+        <div class="tray-row">
+          <span class="tray-label">펌 롯드</span>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:10"><i style="--rc:#e0b23c"></i>10호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:12"><i style="--rc:#e8802f"></i>12호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:14"><i style="--rc:#d94a3d"></i>14호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:16"><i style="--rc:#b9509f"></i>16호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:18"><i style="--rc:#6a5ad0"></i>18호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:20"><i style="--rc:#3f7fd6"></i>20호</button>
+          <button type="button" class="stamp-chip chip-rod" data-stamp="rod:22"><i style="--rc:#2f9e6e"></i>22호</button>
+          <span class="tray-sep" aria-hidden="true"></span>
+          <span class="tray-label">컬</span>
+          <button type="button" class="stamp-chip" data-stamp="curl:S">S컬</button>
+          <button type="button" class="stamp-chip" data-stamp="curl:C">C컬</button>
+          <button type="button" class="stamp-chip" data-stamp="curl:CS">CS컬</button>
+          <span class="tray-sep" aria-hidden="true"></span>
+          <label class="guide-ctl" for="bgOpacity">
+            <span>가이드</span>
+            <input type="range" id="bgOpacity" min="15" max="100" step="1" value="90" aria-label="두상 가이드 불투명도">
+            <output id="bgOpacityOut" for="bgOpacity">90%</output>
+          </label>
+        </div>
+      </div>
+      <!-- 시술 레시피 드로어 -->
+      <aside class="recipe-drawer" id="recipeDrawer" aria-label="시술 레시피" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Treatment Recipe</p>
+            <h2>시술 레시피</h2>
+          </div>
+          <button type="button" id="btnRecipeClose" class="drawer-close" aria-label="레시피 닫기">닫기</button>
+        </div>
+        <div class="drawer-body">
+          <div class="field">
+            <span class="f-label">시술명</span>
+            <div class="preset-chips" id="presetChips">
+              <button type="button" class="preset" data-preset="슬릭펌">슬릭펌</button>
+              <button type="button" class="preset" data-preset="텍스쳐펌">텍스쳐펌</button>
+              <button type="button" class="preset" data-preset="리프컷">리프컷</button>
+              <button type="button" class="preset" data-preset="하이레이어드컷">하이레이어드컷</button>
+              <button type="button" class="preset" data-preset="단발컷">단발컷</button>
+              <button type="button" class="preset" data-preset="복구매직">복구매직</button>
+              <button type="button" class="preset preset-custom" data-preset="__custom">직접 입력</button>
+            </div>
+            <input type="text" id="rcTreatment" class="f-input" placeholder="시술명을 직접 입력" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="f-label" for="rcClient">고객명</label>
+              <input type="text" id="rcClient" class="f-input" placeholder="예: 김서연" autocomplete="off">
+            </div>
+            <div class="field field-date">
+              <label class="f-label" for="rcDate">날짜</label>
+              <input type="date" id="rcDate" class="f-input">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="rcHair">모질 · 손상도</label>
+            <input type="text" id="rcHair" class="f-input" placeholder="예: 연모 2회, 끝부분 건조" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="rcChem">사용 약제</label>
+            <input type="text" id="rcChem" class="f-input" placeholder="예: 1제 브로마이드 · 2제 중화" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="f-label" for="rcTime">방치 시간</label>
+              <input type="text" id="rcTime" class="f-input" placeholder="예: 1제 12분">
+            </div>
+            <div class="field">
+              <label class="f-label" for="rcHeat">열처리</label>
+              <input type="text" id="rcHeat" class="f-input" placeholder="예: 180°C 아이롱">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="rcRod">롯드 호수</label>
+            <input type="text" id="rcRod" class="f-input" placeholder="예: 16호 · 18호 믹스">
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="rcMemo">메모</label>
+            <textarea id="rcMemo" class="f-input f-area" rows="3" placeholder="커트 구성 · 파팅 · 약제 반응 메모"></textarea>
+          </div>
+
+          <p class="drawer-tip">입력한 레시피는 <b>PNG 저장</b> 시 도해도 오른쪽 패널에 함께 합성되고, <b>자동 보관</b>됩니다.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+</div>
+
+
+<!-- 텍스트 메모 입력 모달 -->
+<div class="modal-back" id="textModal" hidden>
+  <div class="modal-card is-small" role="dialog" aria-modal="true" aria-labelledby="textModalTitle">
+    <h3 id="textModalTitle">텍스트 메모</h3>
+    <p class="modal-sub">도화지에서 찍은 위치에 라벨로 들어갑니다.</p>
+    <input type="text" id="textMemoInput" class="f-input" placeholder="예: 정수리 볼륨, 옆머리 다운펌" autocomplete="off" maxlength="40">
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close="textModal">취소</button>
+      <button type="button" class="btn-gold" id="btnTextPlace">배치</button>
+    </div>
+  </div>
+</div>
+
+<!-- 저장 모달 -->
+<div class="modal-back" id="saveModal" hidden>
+  <div class="modal-card is-small" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <h3 id="saveModalTitle">도해도 저장</h3>
+    <p class="modal-sub">이 기기의 보관함(브라우저 저장소)에 저장됩니다.</p>
+    <input type="text" id="saveNameInput" class="f-input" placeholder="예: 김서연 · 텍스쳐펌" autocomplete="off" maxlength="60">
+    <div class="modal-actions" id="saveActions">
+      <button type="button" class="btn-ghost" data-close="saveModal">취소</button>
+      <button type="button" class="btn-ghost" id="btnSaveNew" hidden>새로 저장</button>
+      <button type="button" class="btn-gold" id="btnSaveConfirm">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 보관함 모달 -->
+<div class="modal-back" id="libraryModal" hidden>
+  <div class="modal-card is-wide" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Saved Sheets</p>
+        <h3 id="libraryModalTitle">보관함</h3>
+      </div>
+      <button type="button" class="modal-x" data-close="libraryModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="lib-list" id="libList"></div>
+  </div>
+</div>
+
+<!-- PNG 미리보기 모달 -->
+<div class="modal-back" id="pngModal" hidden>
+  <div class="modal-card is-wide" role="dialog" aria-modal="true" aria-labelledby="pngModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Export</p>
+        <h3 id="pngModalTitle">PNG 미리보기 <span class="png-meta" id="pngMeta">1600 × 1200</span></h3>
+      </div>
+      <button type="button" class="modal-x" data-close="pngModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="png-frame">
+      <img id="pngPreview" alt="도해도 PNG 미리보기">
+    </div>
+    <div class="modal-actions png-actions">
+      <button type="button" class="btn-ghost" data-close="pngModal">닫기</button>
+      <a class="btn-ghost" id="pngDownload" download="도해도.png" href="#">파일 다운로드</a>
+      <button type="button" class="btn-gold" id="btnPngShare">공유 · 사진첩에 저장</button>
+    </div>
+    <p class="modal-tip">아이패드에서는 <b>공유 · 사진첩에 저장</b> → <b>이미지 저장</b>을 누르면 사진첩에 들어갑니다. 이미지를 길게 눌러 저장해도 됩니다.</p>
+  </div>
+</div>
+
+<!-- 확인 모달 -->
+<div class="modal-back" id="confirmModal" hidden>
+  <div class="modal-card is-small" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">확인</h3>
+    <p class="modal-sub" id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="btnConfirmNo">취소</button>
+      <button type="button" class="btn-gold" id="btnConfirmYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="diagram.js?v=20261228a"></script>
+</body>
+</html>

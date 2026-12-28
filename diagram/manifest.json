@@ -1,0 +1,15 @@
+{
+  "name": "도해도 · JUNO HAIR × 박사무엘",
+  "short_name": "도해도",
+  "description": "JUNO HAIR 명동예술극장점 박사무엘 — 아이패드 애플펜슬 커트·펌 도해도(Headsheet) 드로잉 & 시술 레시피",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1320",
+  "theme_color": "#0e1320",
+  "icons": [
+    { "src": "../icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
