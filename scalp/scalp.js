@@ -1733,9 +1733,11 @@
       var card = document.createElement('article');
       card.className = 'hc-card';
       card.setAttribute('data-product', pid);
-      var price = p.sizes[0][1];
-      var sizeLabel = p.sizes[0][0];
-      var suffix = p.sizes.length > 1 ? '~' : '';
+      // always show the largest (bulk) size as a single fixed price
+      var maxSize = p.sizes[p.sizes.length - 1];
+      var price = maxSize[1];
+      var sizeLabel = maxSize[0];
+      var suffix = '';
       card.innerHTML =
         '<div class="hc-img-wrap"><img loading="lazy" src="../triamilia/' + p.img + '" alt="' + escapeHtml(p.name[lang] || p.name.ko) + '" onerror="this.style.opacity=0"></div>' +
         '<div class="hc-body">' +
@@ -2024,9 +2026,10 @@
       var nm = p.name[lang] || p.name.ko;
       var lines = wrapLines(ctx, nm, cellW - tile - 16).slice(0, 2);
       for (var l = 0; l < lines.length; l++) ctx.fillText(lines[l], x + tile + 10, y + 18 + l * 19);
-      // price
+      // price + largest (bulk) size
+      var maxSize = p.sizes[p.sizes.length - 1];
       ctx.fillStyle = gold; ctx.font = '600 15px ' + sans;
-      ctx.fillText(fmtPrice(p.sizes[0][1]) + (p.sizes.length > 1 ? '~' : ''), x + tile + 10, y + 18 + lines.length * 19 + 6);
+      ctx.fillText(fmtPrice(maxSize[1]) + ' · ' + maxSize[0], x + tile + 10, y + 18 + lines.length * 19 + 6, cellW - tile - 16);
     });
 
     // ---- footer
