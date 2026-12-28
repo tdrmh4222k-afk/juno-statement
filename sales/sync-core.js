@@ -142,6 +142,12 @@
     var binUrl = CONFIG.endpoint + bin.id;
     var statusEl = options.statusEl || null;
 
+    // 로컬이 아직 손대지 않은 '초기 기본값'인지 알려 주는 콜백(선택).
+    // 이런 기본값은 어떤 경우에도 클라우드로 올리지 않는다 — 클라우드에 내용이 있으면 무조건 내려받는다.
+    function isDefaultLocal() {
+      try { return typeof options.isDefault === 'function' && !!options.isDefault(); } catch (e) { return false; }
+    }
+
     var state = {
       started: false,
       dirty: false,
@@ -167,6 +173,7 @@
 
     /* ----- 올리기 ----- */
     function schedulePush(delay) {
+      if (isDefaultLocal()) return;   // 초기 기본값은 절대 올리지 않는다
       state.dirty = true;
       setStatus('syncing');
       if (state.pushTimer) clearTimeout(state.pushTimer);
@@ -177,6 +184,7 @@
     }
 
     async function pushNow(keepalive) {
+      if (isDefaultLocal()) { state.dirty = false; return; }   // 초기 기본값은 절대 올리지 않는다
       if (state.pushing) { state.pushAgain = true; return; }
       state.pushing = true;
       if (state.pushTimer) { clearTimeout(state.pushTimer); state.pushTimer = null; }
@@ -233,6 +241,13 @@
         if (res.status === 404) {
           // 클라우드에 아직 없음 → 지금 이 기기 데이터를 올려 시작
           state.pulling = false;
+          if (isDefaultLocal()) {
+            // 이 기기에 초기 기본값뿐이면 새 bin을 만들지 않는다 (사용자가 실제로 입력하면 그때 올라간다)
+            state.dirty = false;
+            if (!state.lastSyncAt) state.lastSyncAt = Date.now();
+            setStatus('synced');
+            return;
+          }
           state.dirty = true;
           await pushNow();
           return;
@@ -249,6 +264,13 @@
         }
         if (!readable) {
           // 클라우드 내용을 읽을 수 없음(아직 초기화 전이거나 다른 내용) → 이 기기 데이터로 다시 올려 고친다
+          if (isDefaultLocal()) {
+            // 이 기기 데이터도 초기 기본값뿐이면 클라우드를 덮어쓰지 않는다
+            state.dirty = false;
+            if (!state.lastSyncAt) state.lastSyncAt = Date.now();
+            setStatus('synced');
+            return;
+          }
           state.pulling = false;
           state.dirty = true;
           await pushNow();
@@ -261,7 +283,10 @@
         var localStamp = (typeof local.updatedAt === 'number' && local.updatedAt > 0) ? local.updatedAt : 0;
 
         var decision = 'none';
-        if (!localStamp) {
+        if (isDefaultLocal()) {
+          // 초기 기본값(미초기화) 기기는 클라우드 내용이 있으면 무조건 내려받는다 — 날짜·시각 비교로 올리는 일 없음
+          decision = 'adopt';
+        } else if (!localStamp) {
           // updatedAt 이 없는 기존 기기: 내용 순위로 비교해 더 많은 기록을 살린다
           decision = compareRank(options.rank(local), options.rank(cloudData)) > 0 ? 'push' : 'adopt';
         } else if (cloudStamp > localStamp) {

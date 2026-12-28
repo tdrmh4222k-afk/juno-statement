@@ -1271,7 +1271,7 @@
     </div>
   </div>
 
-  <script src="sync-core.js?v=20261219a"></script>
+  <script src="sync-core.js?v=20261228a"></script>
   <script>
     function getTodayInfo() {
       const now = new Date();
@@ -1379,6 +1379,8 @@
 
       if (!data || data.version !== 6) {
         data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        // 새 기기·빈 브라우저에서 처음 만들어지는 하드코딩 기본값: 사용자가 실제로 입력하기 전까지 클라우드로 올리지 않는다
+        data.seed = true;
       }
 
       applyDateRollover(data, todayInfo.dateString, todayInfo.monthString);
@@ -1421,8 +1423,29 @@
       try { localStorage.setItem('salon_sales_data_v2', JSON.stringify(appData)); } catch (e) {}
     }
 
+    // 하드코딩된 초기 기본값(미초기화) 상태인지 판별한다.
+    // 이런 데이터는 어떤 경우에도 클라우드로 올리지 않는다 — 신규 기기에서 날짜가 바뀌어 열려도 기본값이 클라우드를 덮어쓰지 않는다.
+    function isDefaultSeedData(data) {
+      if (!data || typeof data !== 'object') return true;
+      if (data.seed === true) return true;         // 새 기기에서 처음 만든 기본값
+      if (data.userEdited === true) return false;  // 사용자가 실제로 입력·수정한 데이터
+      // 플래그가 없는 기존 기기 데이터: 내용이 하드코딩 기본값과 똑같고 사용 기록이 없으면 기본값으로 본다
+      const b = data.baseCum || {}, d = data.daily || {}, def = DEFAULT_DATA.baseCum;
+      const sumGrades = g => GRADE_KEYS.reduce((s, k) => s + (Number(g && g[k]) || 0), 0);
+      const dailyZero = !(Number(d.hair) || 0) && !(Number(d.retail) || 0) && sumGrades(d.grades) === 0
+        && !(Number(d.membGen) || 0) && !(Number(d.membUse) || 0) && !(Number(d.countGen) || 0) && !(Number(d.countUse) || 0);
+      const baseIsDefault = (Number(b.hair) || 0) === def.hair && (Number(b.retail) || 0) === def.retail
+        && GRADE_KEYS.every(k => (Number(b.grades && b.grades[k]) || 0) === def.grades[k])
+        && (Number(b.membGen) || 0) === def.membGen && (Number(b.membUse) || 0) === def.membUse
+        && !(Number(b.countGen) || 0) && !(Number(b.countUse) || 0);
+      const hasManualMonths = Object.keys(data.months || {}).some(k => data.months[k] && data.months[k].manual);
+      return dailyZero && baseIsDefault && !hasManualMonths;
+    }
+
     function persistData() {
       try {
+        delete appData.seed;                // 사용자가 실제로 입력·수정함 → 더 이상 초기 기본값 상태가 아니다
+        appData.userEdited = true;
         appData.lastDate = todayInfo.dateString;
         appData.currentMonth = todayInfo.monthString;
         if (!appData.months || typeof appData.months !== 'object') appData.months = {};
@@ -2581,8 +2604,10 @@
         saveLocal: saveLocalOnly,
         validate: (d) => !!(d && typeof d === 'object' && d.version === 6 && d.baseCum && d.daily),
         rank: salesRank,
+        isDefault: () => isDefaultSeedData(appData),   // 초기 기본값은 절대 클라우드로 올리지 않는다
         applyRemote: (remote, stamp) => {
           appData = JSON.parse(JSON.stringify(remote));
+          delete appData.seed;
           if (!appData.targets || typeof appData.targets !== 'object') appData.targets = JSON.parse(JSON.stringify(DEFAULT_DATA.targets));
           if (!appData.months || typeof appData.months !== 'object') appData.months = {};
           appData.updatedAt = stamp;
