@@ -8,6 +8,11 @@
   var BASE = 'https://junohair-myeongdong.com/';
   var DEFAULT_LANG = 'zh-hans';
 
+  /* Google "write a review" link for JUNO HAIR Myeongdong Arts Theater. The place ID
+     ChIJjc9GGwCjfDURX8maD4olGSg (cid 2889381910832400735, 8 Myeongdong 7-gil 3F) is the one
+     the salon's own site (junohair-myeongdong.com) carries for its Google listing. */
+  var REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJjc9GGwCjfDURX8maD4olGSg';
+
   var LANGS = {
     'zh-hans': {
       htmlLang: 'zh-Hans',
@@ -21,7 +26,14 @@
         designerLabel: '设计师',
         shop: 'JUNO HAIR 明洞艺术剧场店',
         btnPng: '保存高清二维码',
-        btnPrint: '打印'
+        btnPrint: '打印',
+        revKicker: 'GOOGLE REVIEW',
+        revTitle: '今天的体验还满意吗？',
+        revLead: '欢迎在 Google 留下简短评价，并提到「Samuel」。',
+        revBtn: '写 Google 评价',
+        revQr: '评价二维码',
+        revQrHint: '手机扫码，直接打开 Google 评价',
+        revQrAlt: 'Google 评价二维码'
       }
     },
     en: {
@@ -36,7 +48,14 @@
         designerLabel: 'Stylist',
         shop: 'JUNO HAIR Myeongdong Art Theater',
         btnPng: 'Save HD QR',
-        btnPrint: 'Print'
+        btnPrint: 'Print',
+        revKicker: 'GOOGLE REVIEW',
+        revTitle: 'Enjoyed your visit?',
+        revLead: 'Leave a quick Google review mentioning “Samuel”.',
+        revBtn: 'Google Review',
+        revQr: 'Review QR',
+        revQrHint: 'Scan to open the Google review page',
+        revQrAlt: 'Google review QR code'
       }
     },
     ko: {
@@ -51,7 +70,14 @@
         designerLabel: '디자이너',
         shop: '준오헤어 명동예술극장점',
         btnPng: '고해상도 QR 저장',
-        btnPrint: '인쇄'
+        btnPrint: '인쇄',
+        revKicker: 'GOOGLE REVIEW',
+        revTitle: '방문은 어떠셨나요?',
+        revLead: '구글 리뷰에 “Samuel”을 한 줄 남겨 주세요.',
+        revBtn: '구글 리뷰 남기기',
+        revQr: '리뷰 QR',
+        revQrHint: '스캔하면 구글 리뷰 작성 화면이 열립니다',
+        revQrAlt: '구글 리뷰 QR 코드'
       }
     },
     ja: {
@@ -66,7 +92,14 @@
         designerLabel: 'スタイリスト',
         shop: 'JUNO HAIR 明洞芸術劇場店',
         btnPng: '高画質QRを保存',
-        btnPrint: '印刷'
+        btnPrint: '印刷',
+        revKicker: 'GOOGLE REVIEW',
+        revTitle: 'ご来店はいかがでしたか？',
+        revLead: 'Google レビューに「Samuel」とひと言添えてください。',
+        revBtn: 'Google レビューを書く',
+        revQr: 'レビューQR',
+        revQrHint: 'スキャンすると Google レビュー画面が開きます',
+        revQrAlt: 'Google レビューQRコード'
       }
     },
     th: {
@@ -81,7 +114,14 @@
         designerLabel: 'ช่างออกแบบผม',
         shop: 'JUNO HAIR สาขาโรงละครศิลปะมยองดง',
         btnPng: 'บันทึก QR ความละเอียดสูง',
-        btnPrint: 'พิมพ์'
+        btnPrint: 'พิมพ์',
+        revKicker: 'GOOGLE REVIEW',
+        revTitle: 'ประทับใจในการมาใช้บริการไหม?',
+        revLead: 'ฝากรีวิวสั้น ๆ บน Google และเอ่ยถึง “Samuel”',
+        revBtn: 'รีวิวบน Google',
+        revQr: 'QR รีวิว',
+        revQrHint: 'สแกนเพื่อเปิดหน้ารีวิวบน Google',
+        revQrAlt: 'QR โค้ดรีวิว Google'
       }
     }
   };
@@ -105,11 +145,15 @@
     print: document.getElementById('printBtn'),
     live: document.getElementById('live'),
     pills: Array.prototype.slice.call(document.querySelectorAll('.pill')),
-    i18n: Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'))
+    i18n: Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')),
+    revBtn: document.getElementById('revQrBtn'),
+    revWrap: document.getElementById('revQrWrap'),
+    revQr: document.getElementById('revQr')
   };
 
   var current = DEFAULT_LANG;
   var currentQR = null;
+  var reviewQR = null;
 
   /* ---------------- language ---------------- */
 
@@ -155,6 +199,7 @@
     currentQR = makeQR(href);
     drawSVG(currentQR);
     el.qr.setAttribute('aria-label', text('title') + ' · SAMUEL PARK QR');
+    if (el.revQr && text('revQrAlt')) el.revQr.setAttribute('aria-label', text('revQrAlt'));
 
     if (opts && opts.push && window.history && history.replaceState) {
       var qs = new URLSearchParams(window.location.search);
@@ -173,7 +218,8 @@
     return qr;
   }
 
-  function drawSVG(qr) {
+  function drawSVG(qr, target) {
+    var svg = target || el.qr;
     var n = qr.getModuleCount();
     var total = n + QR_MARGIN * 2;
     var d = '';
@@ -188,10 +234,18 @@
         }
       }
     }
-    el.qr.setAttribute('viewBox', '0 0 ' + total + ' ' + total);
-    el.qr.innerHTML =
+    svg.setAttribute('viewBox', '0 0 ' + total + ' ' + total);
+    svg.innerHTML =
       '<rect width="100%" height="100%" fill="#ffffff"></rect>' +
       '<path d="' + d + '" fill="#15120f" shape-rendering="crispEdges"></path>';
+  }
+
+  /* the small review QR is drawn once and revealed by its toggle */
+  function ensureReviewQR() {
+    if (reviewQR || !el.revQr) return reviewQR;
+    reviewQR = makeQR(REVIEW_URL);
+    drawSVG(reviewQR, el.revQr);
+    return reviewQR;
   }
 
   /* ---------------- fonts for the exported card ---------------- */
@@ -524,6 +578,18 @@
   });
 
   el.print.addEventListener('click', function () { window.print(); });
+
+  if (el.revBtn && el.revWrap) {
+    el.revBtn.addEventListener('click', function () {
+      var open = el.revWrap.hidden;
+      if (open) ensureReviewQR();
+      el.revWrap.hidden = !open;
+      el.revBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && el.revWrap.scrollIntoView) {
+        try { el.revWrap.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      }
+    });
+  }
 
   el.save.addEventListener('click', function () {
     el.save.disabled = true;

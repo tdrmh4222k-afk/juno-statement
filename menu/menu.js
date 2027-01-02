@@ -150,7 +150,8 @@
       homeLead: '시술 효과를 집에서도 이어 가고 싶은 분께 참고용으로 안내해 드리는 트리아밀리아 홈케어입니다. 구매는 필수가 아닌 선택 사항이며, 제품을 누르면 전체 가이드로 이동합니다.',
       homeLink: '트리아밀리아 홈케어 가이드 보기',
       close: '닫기',
-      guide: '가이드 보기'
+      guide: '가이드 보기',
+      sheetLink: '시술내역서'
     },
     en: {
       tap: 'Tap a photo or card to see how the treatment works and what each step does.',
@@ -169,7 +170,8 @@
       homeLead: 'TRIA MILIA home care is shared for reference only, for anyone who wants to keep the salon result going at home. Purchase is entirely optional — tap a product to open the full guide.',
       homeLink: 'Open the TRIA MILIA home-care guide',
       close: 'Close',
-      guide: 'View guide'
+      guide: 'View guide',
+      sheetLink: 'Statement'
     },
     zh: {
       tap: '点击照片或卡片，即可查看护理原理与各步骤说明。',
@@ -188,7 +190,8 @@
       homeLead: '这里提供的 TRIA MILIA 居家护理仅供参考，适合希望在家延续护理效果的客人。购买完全出于自愿，点击产品即可查看完整指南。',
       homeLink: '查看 TRIA MILIA 居家护理指南',
       close: '关闭',
-      guide: '查看指南'
+      guide: '查看指南',
+      sheetLink: '服务明细单'
     },
     ja: {
       tap: '写真やカードをタップすると、施術の原理とステップのご案内が開きます。',
@@ -207,7 +210,8 @@
       homeLead: 'サロンの効果をご自宅でも続けたい方向けの参考情報として、TRIA MILIA のホームケアをご案内しています。ご購入は任意です。製品をタップするとガイドが開きます。',
       homeLink: 'TRIA MILIA ホームケアガイドを見る',
       close: '閉じる',
-      guide: 'ガイドを見る'
+      guide: 'ガイドを見る',
+      sheetLink: '施術明細書'
     }
   };
 
@@ -1165,6 +1169,10 @@
       var node = $(sel);
       if (node) node.textContent = pageUi.tap;
     });
+
+    /* the quiet switch back to the detailed statement (../) */
+    var sheetLabel = $('#m-to-sheet-label');
+    if (sheetLabel) sheetLabel.textContent = pageUi.sheetLink || '시술내역서';
 
     /* The stylist's name reads in the client's script: 한글 for Korean,
        the roman form already used in the footer for everyone else. */

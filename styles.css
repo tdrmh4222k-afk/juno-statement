@@ -146,6 +146,41 @@ img { max-width: 100%; }
   max-width: 100%;
 }
 
+/* a quiet switch to /menu/ — same tools row, so the statement header keeps one line */
+.top-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+}
+.top-tools .langs { align-self: center; }
+
+.top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.72);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.top-link:hover { border-color: var(--gold); color: var(--ink); background: rgba(255, 253, 248, 0.96); }
+.top-link-ico { width: 13px; height: 13px; flex: none; color: var(--gold); }
+
+@media (max-width: 699px) {
+  .top-tools { gap: 7px; }
+  .top-link { padding: 6px 10px; font-size: 11px; }
+}
+
 @media (min-width: 700px) { .langs { align-self: auto; } }
 
 .lang {

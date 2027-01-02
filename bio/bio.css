@@ -403,6 +403,21 @@ h1 {
 }
 .btn--global .ico svg { width: 20px; height: 20px; }
 
+/* head spa & repair guide: ivory leaf, gold ink */
+
+.btn--guide {
+  border-color: rgba(168, 133, 78, 0.40);
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.96), rgba(249, 242, 228, 0.84));
+}
+.btn--guide .ico {
+  border-color: rgba(201, 174, 126, 0.62);
+  background: linear-gradient(160deg, #fffdf7 0%, #f2e6cd 100%);
+  color: #8c6b38;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+.btn--guide:hover { border-color: rgba(168, 133, 78, 0.68); }
+
 /* wechat button: same row, still a button element */
 
 button.btn {

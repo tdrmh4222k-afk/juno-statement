@@ -904,7 +904,7 @@
     'form.tableTitle': 1, 'menu.partialTitle': 1, 'menu.partialNote': 1,
     'saved.sub': 1, 'saved.device': 1
   };
-  var SKIP_KO_KEYS = { 'form.unit': 1, 'tabs.menu': 1, 'tabs.form': 1, 'tabs.saved': 1 };
+  var SKIP_KO_KEYS = { 'form.unit': 1, 'tabs.menu': 1, 'tabs.form': 1, 'tabs.saved': 1, 'nav.menu': 1 };
 
   function applyI18n(root) {
     var showKo = state.lang !== 'ko';
