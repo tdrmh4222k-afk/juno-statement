@@ -617,8 +617,10 @@ button.btn {
 .links > *:nth-child(5) { animation-delay: .34s; }
 .links > *:nth-child(6) { animation-delay: .40s; }
 .links > *:nth-child(7) { animation-delay: .46s; }
-.staff { animation-delay: .52s; }
-.foot { animation-delay: .58s; }
+.links > *:nth-child(8) { animation-delay: .52s; }
+.links > *:nth-child(9) { animation-delay: .58s; }
+.staff { animation-delay: .64s; }
+.foot { animation-delay: .70s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
