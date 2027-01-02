@@ -44,8 +44,6 @@ body {
   margin: 0;
   min-height: 100dvh;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: clamp(8px, 2vh, 22px) 14px calc(clamp(8px, 2vh, 22px) + env(safe-area-inset-bottom));
   color: var(--ink);
   font-family: var(--sans);
@@ -102,6 +100,9 @@ h1, p { margin: 0; }
   gap: clamp(8px, 1.6vh, 14px);
   width: 100%;
   max-width: 470px;
+  /* auto margins centre the column when it fits and let it scroll from the top
+     when the review card makes the page taller than the screen */
+  margin: auto;
 }
 
 /* ---------------- the placard ---------------- */
@@ -339,6 +340,111 @@ html[lang="th"] .kicker { letter-spacing: 0.16em; margin-right: -0.16em; }
 .btn--solid:hover { background: #33291d; border-color: #33291d; }
 .btn:disabled { opacity: 0.6; cursor: default; }
 
+/* ---------------- google review card ---------------- */
+
+.review {
+  width: 100%;
+  padding: clamp(15px, 3.6vw, 20px) clamp(14px, 4vw, 24px) clamp(15px, 3.6vw, 19px);
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf5e9 100%);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 20px 36px -32px rgba(58, 42, 14, 0.5);
+}
+.rev-kicker {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.rev-title {
+  margin-top: 5px;
+  font-family: var(--display), var(--serif-cjk);
+  font-weight: 600;
+  font-size: clamp(17px, 4.6vw, 21px);
+  letter-spacing: 0.05em;
+  margin-right: -0.05em;
+  line-height: 1.3;
+  color: #1c1610;
+}
+.rev-lead {
+  margin-top: 5px;
+  font-size: clamp(12px, 3.1vw, 13px);
+  letter-spacing: 0.01em;
+  color: #6d6455;
+}
+html[lang="th"] .rev-title { letter-spacing: 0.005em; margin-right: 0; }
+
+.rev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+.rev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f8f3e7;
+  background: #241c14;
+  border: 1px solid #241c14;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.rev-btn:hover { background: #33291d; border-color: #33291d; }
+.rev-g { width: 15px; height: 15px; flex: 0 0 auto; }
+.rev-go { color: var(--gold-soft); font-size: 11px; line-height: 1; }
+
+.rev-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: #332b21;
+  background: rgba(255, 253, 248, 0.8);
+  border: 1px solid #d8cbae;
+  border-radius: 999px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.rev-toggle svg { width: 13px; height: 13px; flex: 0 0 auto; }
+.rev-toggle:hover { border-color: var(--gold); }
+.rev-toggle[aria-expanded="true"] { background: #fff; border-color: var(--gold); }
+
+.rev-qrwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+.rev-qrwrap[hidden] { display: none; }
+.rev-qrplate {
+  width: clamp(144px, 42vw, 172px);
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e9dfca;
+  border-radius: 2px;
+  box-shadow: 0 10px 18px -16px rgba(50, 36, 10, 0.5);
+}
+.rev-qrhint {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
 /* keep the placard whole on squat landscape screens */
 @media (max-height: 620px) {
   :root { --qr: clamp(130px, min(46vw, 30vh), 220px); }
@@ -362,7 +468,7 @@ html[lang="th"] .kicker { letter-spacing: 0.16em; margin-right: -0.16em; }
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  body::before, body::after, .tools, .sr-live { display: none !important; }
+  body::before, body::after, .tools, .review, .sr-live { display: none !important; }
 
   .stage { display: block; max-width: none; }
   .card {

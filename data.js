@@ -9,6 +9,7 @@ window.JUNO_I18N = {
       "stylistEn": "SAMUEL PARK"
     },
     "tabs": { "menu": "메뉴", "form": "내역서", "saved": "보관함" },
+    "nav": { "menu": "럭셔리 메뉴판" },
     "menu": {
       "kicker": "JUNO HAIR · MYEONGDONG",
       "title": "메뉴 & 가격표",
@@ -234,6 +235,7 @@ window.JUNO_I18N = {
       "stylistEn": "SAMUEL PARK"
     },
     "tabs": { "menu": "Menu", "form": "Statement", "saved": "Saved" },
+    "nav": { "menu": "Luxury Menu" },
     "menu": {
       "kicker": "JUNO HAIR · MYEONGDONG",
       "title": "Menu & Price",
@@ -459,6 +461,7 @@ window.JUNO_I18N = {
       "stylistEn": "SAMUEL PARK"
     },
     "tabs": { "menu": "菜单", "form": "明细单", "saved": "存档" },
+    "nav": { "menu": "奢华菜单" },
     "menu": {
       "kicker": "JUNO HAIR · MYEONGDONG",
       "title": "菜单与价格",
@@ -684,6 +687,7 @@ window.JUNO_I18N = {
       "stylistEn": "SAMUEL PARK"
     },
     "tabs": { "menu": "メニュー", "form": "明細書", "saved": "保存" },
+    "nav": { "menu": "ラグジュアリーメニュー" },
     "menu": {
       "kicker": "JUNO HAIR · MYEONGDONG",
       "title": "メニュー＆料金表",
