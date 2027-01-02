@@ -30,6 +30,25 @@
       wechatT: "위챗",
       wechatS: "WeChat · QR로 친구 추가",
       whatsappT: "왓츠앱",
+      kakaoT: "카카오톡",
+      kakaoS: "KakaoTalk · ID 복사해서 추가",
+      copy: "아이디 복사",
+      copied: "복사됐어요",
+      kakaoModalT: "카카오톡 아이디",
+      kakaoModalD: "아래 아이디를 복사해 카카오톡에서 친구 추가하세요.",
+      kakaoHint: "카카오톡 앱 → 친구 → 친구 추가에서 이 아이디를 검색하세요.",
+      lineT: "라인",
+      lineS: "LINE · QR 또는 ID로 친구 추가",
+      lineModalT: "LINE으로 친구 추가",
+      lineModalD: "QR 코드를 스캔하거나 LINE ID를 복사해 박사무엘 디자이너를 친구로 추가하세요.",
+      lineAdd: "LINE에서 친구 추가",
+      lineHint: "LINE 앱이 열리면 바로 친구로 추가할 수 있습니다.",
+      lineQrAlt: "박사무엘 디자이너 LINE QR 코드",
+      xhsT: "샤오홍슈",
+      xhsS: "小红书 · ID 복사해서 검색",
+      xhsModalT: "샤오홍슈 아이디",
+      xhsModalD: "아래 아이디를 복사해 샤오홍슈 앱에서 검색하세요.",
+      xhsHint: "샤오홍슈 앱 → 검색에서 이 아이디를 입력하세요.",
       staffT: "디자이너 포털",
       staffS: "STAFF ONLY",
       foot: "JUNO HAIR · 박사무엘",
@@ -67,6 +86,25 @@
       wechatT: "WeChat",
       wechatS: "Add me with a QR code",
       whatsappT: "WhatsApp",
+      kakaoT: "KakaoTalk",
+      kakaoS: "KakaoTalk · Copy my ID to add me",
+      copy: "Copy ID",
+      copied: "Copied",
+      kakaoModalT: "KakaoTalk ID",
+      kakaoModalD: "Copy the ID below and add me on KakaoTalk.",
+      kakaoHint: "In KakaoTalk, go to Friends → Add friend and search this ID.",
+      lineT: "LINE",
+      lineS: "LINE · Add me by QR or ID",
+      lineModalT: "Add me on LINE",
+      lineModalD: "Scan the QR code or copy the LINE ID to add Samuel Park as a friend.",
+      lineAdd: "Open LINE to add friend",
+      lineHint: "LINE opens on my profile — just tap Add friend.",
+      lineQrAlt: "LINE QR code for Samuel Park",
+      xhsT: "Xiaohongshu",
+      xhsS: "RedNote · Copy my ID to find me",
+      xhsModalT: "Xiaohongshu ID",
+      xhsModalD: "Copy the ID below and search for me on Xiaohongshu (RedNote).",
+      xhsHint: "Open Xiaohongshu → Search and paste this ID.",
       staffT: "Designer Portal",
       staffS: "STAFF ONLY",
       foot: "JUNO HAIR · SAMUEL PARK",
@@ -104,6 +142,25 @@
       wechatT: "微信",
       wechatS: "扫码添加好友",
       whatsappT: "WhatsApp",
+      kakaoT: "KakaoTalk",
+      kakaoS: "KakaoTalk · 复制 ID 添加好友",
+      copy: "复制 ID",
+      copied: "已复制",
+      kakaoModalT: "KakaoTalk ID",
+      kakaoModalD: "复制下方 ID，在 KakaoTalk 中添加好友。",
+      kakaoHint: "在 KakaoTalk 中依次进入「好友 → 添加好友」，搜索此 ID。",
+      lineT: "LINE",
+      lineS: "LINE · 扫码或复制 ID 添加好友",
+      lineModalT: "添加 LINE 好友",
+      lineModalD: "扫描二维码或复制 LINE ID，即可添加博萨缪尔设计师为好友。",
+      lineAdd: "打开 LINE 添加好友",
+      lineHint: "打开 LINE 后即可直接添加为好友。",
+      lineQrAlt: "博萨缪尔设计师的 LINE 二维码",
+      xhsT: "小红书",
+      xhsS: "小红书 · 复制 ID 搜索",
+      xhsModalT: "小红书号",
+      xhsModalD: "复制下方 ID，在小红书中搜索即可找到我。",
+      xhsHint: "打开小红书 → 搜索，粘贴此 ID。",
       staffT: "设计师专区",
       staffS: "STAFF ONLY",
       foot: "JUNO HAIR · 博萨缪尔",
@@ -141,6 +198,25 @@
       wechatT: "WeChat",
       wechatS: "QRコードで友だち追加",
       whatsappT: "WhatsApp",
+      kakaoT: "KakaoTalk",
+      kakaoS: "KakaoTalk · IDをコピーして追加",
+      copy: "IDをコピー",
+      copied: "コピーしました",
+      kakaoModalT: "KakaoTalk ID",
+      kakaoModalD: "下のIDをコピーして、KakaoTalkで友だち追加してください。",
+      kakaoHint: "KakaoTalkアプリ → 友だち → 友だち追加 でこのIDを検索してください。",
+      lineT: "LINE",
+      lineS: "LINE · QRまたはIDで友だち追加",
+      lineModalT: "LINEで友だち追加",
+      lineModalD: "QRコードを読み取るか、LINE IDをコピーして友だち追加できます。",
+      lineAdd: "LINEで友だち追加",
+      lineHint: "LINEアプリが開いたら、そのまま友だち追加できます。",
+      lineQrAlt: "サミュエル・パク デザイナーのLINE QRコード",
+      xhsT: "小紅書",
+      xhsS: "小紅書 · IDをコピーして検索",
+      xhsModalT: "小紅書 ID",
+      xhsModalD: "下のIDをコピーして、小紅書（RED）で検索してください。",
+      xhsHint: "小紅書アプリ → 検索 でこのIDを入力してください。",
       staffT: "デザイナーポータル",
       staffS: "STAFF ONLY",
       foot: "JUNO HAIR · SAMUEL PARK",
@@ -157,6 +233,7 @@
 
   var LANGS = ["ko", "en", "zh", "ja"];
   var STORE_KEY = "juno-bio-lang";
+  var current = "ko";
 
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang"));
   var html = document.documentElement;
@@ -182,6 +259,7 @@
 
   function apply(lang, remember) {
     var d = T[lang] || T.ko;
+    current = lang;
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -223,46 +301,54 @@
 
   apply(pickInitial(), false);
 
-  /* ---------------- WeChat dialog ---------------- */
+  /* ---------------- WeChat / KakaoTalk dialogs ---------------- */
 
-  var modal = document.getElementById("wechat");
-  var opener = null;
+  var modals = Array.prototype.slice.call(document.querySelectorAll(".modal"));
+  var opener = {};
 
-  function openModal(trigger) {
-    opener = trigger || document.activeElement;
-    modal.hidden = false;
+  function openModal(id, trigger) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    opener[id] = trigger || document.activeElement;
+    m.hidden = false;
     document.body.classList.add("is-locked");
-    var save = modal.querySelector(".modal__save");
-    if (save) save.focus({ preventScroll: true });
+    var first = m.querySelector(".modal__save, .modal__copy");
+    if (first) first.focus({ preventScroll: true });
   }
 
-  function closeModal() {
-    modal.hidden = true;
+  function closeModal(m) {
+    if (!m || m.hidden) return;
+    m.hidden = true;
     document.body.classList.remove("is-locked");
-    if (opener && typeof opener.focus === "function") opener.focus({ preventScroll: true });
+    var op = opener[m.id];
+    if (op && typeof op.focus === "function") op.focus({ preventScroll: true });
   }
 
   document.querySelectorAll("[data-modal-open]").forEach(function (b) {
-    b.addEventListener("click", function () { openModal(b); });
+    b.addEventListener("click", function () {
+      openModal(b.getAttribute("data-modal-open"), b);
+    });
   });
 
   document.querySelectorAll("[data-modal-close]").forEach(function (b) {
-    b.addEventListener("click", closeModal);
+    b.addEventListener("click", function () { closeModal(b.closest(".modal")); });
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !modal.hidden) {
+    var m = modals.filter(function (x) { return !x.hidden; })[0];
+    if (!m) return;
+    if (e.key === "Escape") {
       e.preventDefault();
-      closeModal();
+      closeModal(m);
       return;
     }
-    if (e.key !== "Tab" || modal.hidden) return;
+    if (e.key !== "Tab") return;
 
-    var focusable = modal.querySelectorAll("a[href], button:not([disabled])");
+    var focusable = m.querySelectorAll("a[href], button:not([disabled])");
     if (!focusable.length) return;
     var first = focusable[0];
     var last = focusable[focusable.length - 1];
-    if (!modal.contains(document.activeElement)) {
+    if (!m.contains(document.activeElement)) {
       e.preventDefault();
       first.focus();
     } else if (e.shiftKey && document.activeElement === first) {
@@ -272,5 +358,62 @@
       e.preventDefault();
       first.focus();
     }
+  });
+
+  /* ---------------- one-tap copy (KakaoTalk ID) ---------------- */
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    var label = b.querySelector("[data-copy-label]");
+    var timer = null;
+    b.addEventListener("click", function () {
+      var value = b.getAttribute("data-copy");
+      function done(ok) {
+        if (!label) return;
+        label.textContent = ok ? T[current].copied : value;
+        b.classList.toggle("is-done", !!ok);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          var d = T[current] || T.ko;
+          label.textContent = d.copy || "";
+          b.classList.remove("is-done");
+        }, 1900);
+      }
+      copyText(value).then(function () { done(true); }, function () {
+        /* fallback for older browsers: select the ID text */
+        var id = document.getElementById("kakao-id");
+        if (id) {
+          var r = document.createRange();
+          r.selectNodeContents(id);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
+        done(false);
+      });
+    });
   });
 })();
