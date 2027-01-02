@@ -595,6 +595,78 @@ button.btn {
   word-break: keep-all;
 }
 
+/* KakaoTalk ID card */
+
+.idbox {
+  margin: 18px auto 0;
+  padding: 15px 14px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--hair-gold);
+  background: #fff;
+  box-shadow: 0 10px 22px -16px rgba(26, 24, 22, 0.45);
+}
+.idbox__id {
+  display: block;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: var(--ink);
+  user-select: all;
+  -webkit-user-select: all;
+}
+.modal__copy.is-done {
+  border-color: rgba(201, 174, 126, 0.90);
+  background: linear-gradient(180deg, #2e2a23, #201c15);
+}
+.modal__copy.is-done svg { color: #e4cda4; }
+
+/* LINE modal */
+
+.qr--line { padding: 9px; }
+.qr--line img { background: #fff; }
+
+.idbox--line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 14px;
+}
+.idbox__k {
+  font-family: var(--serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.idbox__id--sm {
+  font-size: 24px;
+  letter-spacing: 0.05em;
+}
+.modal__line { margin-top: 12px; }
+.modal__ghost {
+  margin-top: 8px;
+  color: var(--ink);
+  border-color: rgba(201, 174, 126, 0.62);
+  background: linear-gradient(180deg, #fffdf9, #faf4e8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 16px -14px rgba(26, 24, 22, 0.35);
+}
+.modal__ghost svg { color: #8c6b38; }
+.modal__ghost:hover {
+  border-color: rgba(168, 133, 78, 0.85);
+  box-shadow: 0 10px 20px -14px rgba(26, 24, 22, 0.45);
+}
+.modal__ghost.is-done {
+  color: #2f5b3a;
+  border-color: rgba(76, 132, 92, 0.55);
+  background: linear-gradient(180deg, #f8fbf6, #eef6ec);
+}
+.modal__ghost.is-done svg { color: #3d7a50; }
+
 /* ---------------- motion ---------------- */
 
 @keyframes rise {
@@ -619,8 +691,11 @@ button.btn {
 .links > *:nth-child(7) { animation-delay: .46s; }
 .links > *:nth-child(8) { animation-delay: .52s; }
 .links > *:nth-child(9) { animation-delay: .58s; }
-.staff { animation-delay: .64s; }
-.foot { animation-delay: .70s; }
+.links > *:nth-child(10) { animation-delay: .64s; }
+.links > *:nth-child(11) { animation-delay: .70s; }
+.links > *:nth-child(12) { animation-delay: .76s; }
+.staff { animation-delay: .82s; }
+.foot { animation-delay: .88s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
