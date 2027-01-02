@@ -1,0 +1,7 @@
+# JUNO HAIR × Samuel Park — Myeongdong Arts Theater (GitHub Pages project site)
+# Note: Google reads robots.txt only from the host root, so submit the sitemap directly in Google Search Console:
+#   https://tdrmh4222k-afk.github.io/juno-statement/sitemap.xml
+User-agent: *
+Allow: /
+
+Sitemap: https://tdrmh4222k-afk.github.io/juno-statement/sitemap.xml
